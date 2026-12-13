@@ -350,7 +350,7 @@ function render(keepScroll, first) {
   const pos = {};
   if (keepScroll) for (const s of document.querySelectorAll('#wall .strip')) pos[s.closest('[data-key]')?.dataset.key] = s.scrollLeft;
   $('#wall').innerHTML = list.map(m => cardHTML(m, others)).join('');
-  if (keepScroll) for (const s of document.querySelectorAll('#wall .strip')) { const p = pos[s.closest('[data-key]').dataset.key]; if (p) s.scrollLeft = p; }
+  if (keepScroll) for (const s of document.querySelectorAll('#wall .strip')) { const p = pos[s.closest('[data-key]').dataset.key]; if (p) s.scrollTo({left: p, behavior: 'instant'}); }
   const empty = $('#empty');
   empty.hidden = !!list.length;
   empty.innerHTML = !mods.length ? '<h2>Nothing here yet</h2><p>Mods are on their way.</p>' : '<h2>No mods match</h2><p>Try a different search or filter.</p>';
@@ -365,15 +365,51 @@ function wireStrips(root) {
     const box = strip.parentElement;
     const dots = box.querySelectorAll(':scope > .dots span');
     const thumbs = box.closest('dialog') ? box.closest('dialog').querySelectorAll('.thumbs button') : [];
-    const idx = () => Math.round(strip.scrollLeft / strip.clientWidth);
-    const go = d => strip.scrollTo({left: (idx() + d) * strip.clientWidth, behavior: 'smooth'});
+    const slides = strip.children, n = slides.length;
+    const at = i => slides[i] ? slides[i].offsetLeft : 0;
+    const nearest = () => Math.max(0, Math.min(n - 1, Math.round(strip.scrollLeft / (strip.clientWidth || 1))));
+    const mark = i => {
+      dots.forEach((d, j) => d.classList.toggle('on', i === j));
+      thumbs.forEach((t, j) => t.classList.toggle('on', i === j));
+    };
+    // Arrows glide the strip with our own eased animation and always land exactly on a whole picture.
+    // Native snapping is paused while we move it, so the two can never fight and leave it half-way.
+    let cur = 0, moving = false, raf = 0, settle;
+    const glide = target => {
+      cancelAnimationFrame(raf);
+      moving = true;
+      strip.style.scrollSnapType = 'none';
+      const from = strip.scrollLeft, dist = target - from, t0 = performance.now();
+      const dur = calm.matches ? 0 : Math.min(720, 380 + Math.abs(dist) * 0.25);
+      const step = t => {
+        const p = dur ? Math.min(1, (t - t0) / dur) : 1;
+        const e = 1 - Math.pow(1 - p, 4);
+        strip.scrollLeft = from + dist * e;
+        if (p < 1) { raf = requestAnimationFrame(step); return; }
+        strip.scrollLeft = target;
+        moving = false;
+        strip.style.scrollSnapType = '';
+      };
+      raf = requestAnimationFrame(step);
+    };
+    const to = i => { cur = (i + n) % n; mark(cur); glide(at(cur)); };
+    // After a swipe or trackpad scroll comes to rest, make sure it sits exactly on a picture.
+    const rest = () => {
+      if (moving) return;
+      const i = nearest();
+      cur = i; mark(i);
+      if (Math.abs(strip.scrollLeft - at(i)) > 1) glide(at(i));
+    };
+    const go = d => to((moving ? cur : nearest()) + d);
+    strip._to = to;
     box.querySelector(':scope > .arrow.l')?.addEventListener('click', e => { e.stopPropagation(); go(-1); });
     box.querySelector(':scope > .arrow.r')?.addEventListener('click', e => { e.stopPropagation(); go(1); });
     strip.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } });
     strip.addEventListener('scroll', () => {
-      const i = idx();
-      dots.forEach((d, j) => d.classList.toggle('on', i === j));
-      thumbs.forEach((t, j) => t.classList.toggle('on', i === j));
+      if (moving) return;
+      mark(nearest());
+      clearTimeout(settle);
+      settle = setTimeout(rest, 180);
     }, {passive: true});
   }
 }
@@ -451,7 +487,7 @@ function openMod(key) {
   wireStrips(dlg);
   dlg.querySelector('.close').addEventListener('click', closeDlg);
   dlg.querySelectorAll('.thumbs button').forEach(t => t.addEventListener('click', () => {
-    const s = dlg.querySelector('.strip'); s.scrollTo({left: +t.dataset.i * s.clientWidth, behavior: 'smooth'});
+    dlg.querySelector('.strip')._to(+t.dataset.i);
   }));
   if (!dlg.open) {
     dlg.showModal();
