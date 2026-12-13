@@ -577,7 +577,7 @@ function updatesHTML(m) {
 
 // Tiny, safe markdown: everything is escaped first; only headings, bullets, bold and links become formatting.
 function mdLite(md) {
-  const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (_, a, u) => `<a href="${u}" target="_blank" rel="noopener">${a}</a>`).replace(/`([^`]+)`/g, '<code>$1</code>');
+  const inline = t => esc(t.replace(/\[([^\]]+)\]\((?!https?:)[^)]*\)/g, '$1')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (_, a, u) => `<a href="${u}" target="_blank" rel="noopener">${a}</a>`).replace(/`([^`]+)`/g, '<code>$1</code>');
   let out = '', list = false;
   for (const raw of String(md || '').replace(/\r/g, '').split('\n')) {
     const line = raw.trim();
