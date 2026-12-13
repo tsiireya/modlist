@@ -1,0 +1,7 @@
+{
+  "mods": [
+    {"modrinth": "mystics-biomes", "curseforge": "https://www.curseforge.com/minecraft/mc-mods/mystics-biomes"},
+    {"modrinth": "critters-and-companions", "curseforge": "https://www.curseforge.com/minecraft/mc-mods/critters-and-companions"},
+    {"modrinth": "cobblemon", "curseforge": "https://www.curseforge.com/minecraft/mc-mods/cobblemon", "category": "mobs"}
+  ]
+}
