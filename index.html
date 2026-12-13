@@ -7,73 +7,63 @@
 <meta name="description" content="Every Minecraft mod I love, across every loader and version, with screenshots and a pack planner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,800;100,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <div class="brand">
-      <h1>tsiireya's modlist</h1>
-      <p id="tagline">Every mod I love, on every loader and version. Loading…</p>
-    </div>
+<header class="hero" id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-in">
+    <h1>tsiireya's modlist</h1>
+    <p id="tagline">Every mod I love, on every loader and version.</p>
+    <button type="button" class="feat" id="feat" hidden></button>
   </div>
-  <div class="grass" aria-hidden="true"></div>
 </header>
 
-<section class="planner" id="planner">
-  <div class="wrap">
-    <div class="plan-row">
-      <h2>Plan a pack</h2>
-      <label>Version
-        <select id="pv"><option value="">Any</option></select>
-      </label>
-      <label>Loader
-        <select id="pl">
-          <option value="">Any</option>
-          <option value="fabric">Fabric</option>
-          <option value="neoforge">NeoForge</option>
-          <option value="forge">Forge</option>
-          <option value="quilt">Quilt</option>
-        </select>
-      </label>
-      <button id="pclear" class="ghost" type="button">Clear</button>
-      <p id="pcount" class="pcount"></p>
-    </div>
-    <div id="best" class="best"></div>
+<nav class="bar" id="bar">
+  <div class="bar-in">
+    <input id="q" type="search" placeholder="Search mods" aria-label="Search mods">
+    <button type="button" class="tog" id="tFilter" aria-expanded="false" aria-controls="pFilter">Filter</button>
+    <button type="button" class="tog" id="tPlan" aria-expanded="false" aria-controls="pPlan">Plan a pack</button>
   </div>
-</section>
-
-<section class="tools">
-  <div class="wrap">
-    <input id="q" type="search" placeholder="Search mods…" aria-label="Search mods">
-    <div id="cats" class="chips"></div>
-    <div class="tool-row">
-      <div id="stats" class="chips"></div>
-      <label class="sort">Sort
-        <select id="sort">
-          <option value="added">Newest added</option>
-          <option value="name">Name</option>
-          <option value="updated">Recently updated</option>
-          <option value="downloads">Most downloaded</option>
-        </select>
-      </label>
+  <div class="panel" id="pFilter" hidden>
+    <div class="panel-in">
+      <div class="grp"><h4>Category</h4><div id="cats" class="chips"></div></div>
+      <div class="grp"><h4>Loader</h4><div id="lds" class="chips"></div></div>
+      <div class="grp" id="stGrp"><h4>My status</h4><div id="sts" class="chips"></div></div>
+      <div class="grp"><h4>Sort by</h4><div id="sorts" class="chips"></div></div>
     </div>
   </div>
-</section>
+  <div class="panel" id="pPlan" hidden>
+    <div class="panel-in">
+      <p class="hint">Pick a Minecraft version and loader. Mods that fit stay bright, the rest fade out and say why.</p>
+      <div class="plan-row">
+        <label>Version <select id="pv"><option value="">Any</option></select></label>
+        <label>Loader
+          <select id="pl">
+            <option value="">Any</option>
+            <option value="fabric">Fabric</option>
+            <option value="neoforge">NeoForge</option>
+            <option value="forge">Forge</option>
+            <option value="quilt">Quilt</option>
+          </select>
+        </label>
+        <button id="pclear" class="link" type="button">Clear</button>
+      </div>
+      <div id="best" class="best"></div>
+    </div>
+  </div>
+  <div class="active" id="active"></div>
+</nav>
 
-<main class="wrap">
+<main>
   <div id="wall" class="wall"></div>
   <div id="empty" class="empty" hidden></div>
 </main>
 
-<footer class="foot">
-  <div class="wrap">Pictures, versions and loaders load live from Modrinth each time this page opens. CurseForge-only mods were checked by hand (date on the card).</div>
-</footer>
+<footer class="foot">Pictures, versions and loaders load live from Modrinth every time this page opens.</footer>
 
-<dialog id="dlg">
-  <div class="dlg-in" id="dlgBody"></div>
-</dialog>
+<dialog id="dlg"><div class="dlg-in" id="dlgBody"></div></dialog>
 
 <script src="app.js"></script>
 </body>

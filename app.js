@@ -4,19 +4,18 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const CATS = {
-  worldgen:    {name:'World & biomes',   c:'#6fbf3f'},
-  tech:        {name:'Tech & machines',  c:'#f0a040'},
-  magic:       {name:'Magic',            c:'#b58cf0'},
-  mobs:        {name:'Mobs & creatures', c:'#f06a7a'},
-  adventure:   {name:'Adventure',        c:'#f2cf4a'},
-  building:    {name:'Building & decor', c:'#4cc3d0'},
-  food:        {name:'Food & farming',   c:'#b6e05a'},
-  performance: {name:'Performance',      c:'#6fb0ff'},
-  visuals:     {name:'Visuals',          c:'#ff8fc8'},
-  qol:         {name:'Quality of life',  c:'#c3cbd3'},
+  worldgen:    {name:'World & biomes',   c:'#7fc46a'},
+  tech:        {name:'Tech & machines',  c:'#e9a15a'},
+  magic:       {name:'Magic',            c:'#b293ea'},
+  mobs:        {name:'Mobs & creatures', c:'#ec7f86'},
+  adventure:   {name:'Adventure',        c:'#e6c76a'},
+  building:    {name:'Building & decor', c:'#6cc4cc'},
+  food:        {name:'Food & farming',   c:'#b9d97a'},
+  performance: {name:'Performance',      c:'#7fb2f0'},
+  visuals:     {name:'Visuals',          c:'#ef9cc9'},
+  qol:         {name:'Quality of life',  c:'#c3c0c8'},
   misc:        {name:'Other',            c:'#a8a29a'},
 };
-// Modrinth category -> our category, first match wins
 const CAT_MAP = [
   ['worldgen','worldgen'],['technology','tech'],['magic','magic'],['mobs','mobs'],
   ['adventure','adventure'],['decoration','building'],['food','food'],
@@ -25,7 +24,8 @@ const CAT_MAP = [
   ['game-mechanics','qol'],['social','qol'],['library','qol'],['cursed','misc'],['minigame','misc'],
 ];
 const LOADERS = {fabric:'Fabric', neoforge:'NeoForge', forge:'Forge', quilt:'Quilt'};
-const STATUS = {loved:'❤ Loved', 'want-to-try':'Want to try', played:'Played', broken:'Caused issues'};
+const STATUS = {loved:'Loved', 'want-to-try':'Want to try', played:'Played', broken:'Caused issues'};
+const SORTS = {added:'Newest added', name:'Name', updated:'Recently updated', downloads:'Most downloaded'};
 
 const isRelease = v => /^\d+\.\d+(\.\d+)?$/.test(v);
 const vcmp = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number);
@@ -34,14 +34,15 @@ const sortV = arr => [...new Set(arr.filter(isRelease))].sort(vcmp);
 const range = vs => !vs.length ? 'no release versions' : vs.length === 1 ? vs[0] : `${vs[0]} – ${vs[vs.length-1]}`;
 const ago = d => { if (!d) return ''; const days = Math.floor((Date.now() - d) / 864e5);
   if (days < 1) return 'today'; if (days < 2) return 'yesterday'; if (days < 30) return `${days} days ago`;
-  if (days < 365) return `${Math.floor(days/30)} mo ago`; return `${Math.floor(days/365)} yr ago`; };
+  if (days < 365) return `${Math.floor(days/30)} months ago`; return `${Math.floor(days/365)} years ago`; };
 const num = n => n >= 1e6 ? (n/1e6).toFixed(1).replace('.0','') + 'M' : n >= 1e3 ? Math.round(n/1e3) + 'k' : String(n || 0);
 const hex = n => n == null ? null : '#' + n.toString(16).padStart(6, '0');
 
 let mods = [];
-const depNames = {};            // project_id -> {title, slug}
+const depNames = {};
 const state = {q:'', cat:'', loader:'', status:'', sort:'added', pv:'', pl:''};
 try { Object.assign(state, JSON.parse(localStorage.getItem('modlist-ui') || '{}')); } catch {}
+state.q = '';
 const save = () => { try { localStorage.setItem('modlist-ui', JSON.stringify(state)); } catch {} };
 
 function pickCat(cats, type) {
@@ -50,15 +51,14 @@ function pickCat(cats, type) {
   return 'misc';
 }
 
-function fromModrinth(p, entry, order) {
+function fromModrinth(p, e, order) {
   const shots = [...(p.gallery || [])].sort((a, b) => (b.featured - a.featured) || (a.ordering - b.ordering))
     .map(g => ({s: g.url, full: g.raw_url || g.url, t: g.title || ''}));
   return {
-    key: p.slug, src: 'modrinth', id: p.id, slug: p.slug, title: p.title, summary: entry.summary || p.description,
+    key: p.slug, src: 'modrinth', id: p.id, slug: p.slug, title: p.title, summary: e.summary || p.description,
     icon: p.icon_url, shots, loaders: p.loaders.filter(l => LOADERS[l]), versions: sortV(p.game_versions),
-    cat: entry.category || pickCat([...p.categories, ...(p.additional_categories || [])], p.project_type),
-    status: entry.status, note: entry.note, order,
-    url: `https://modrinth.com/${p.project_type}/${p.slug}`, cf: entry.curseforge,
+    cat: e.category || pickCat([...p.categories, ...(p.additional_categories || [])], p.project_type),
+    status: e.status, note: e.note, order, url: `https://modrinth.com/${p.project_type}/${p.slug}`, cf: e.curseforge,
     source: p.source_url, wiki: p.wiki_url, downloads: p.downloads, updated: new Date(p.updated),
     side: {client: p.client_side, server: p.server_side}, color: hex(p.color), builds: null,
   };
@@ -88,13 +88,11 @@ async function load() {
   let list;
   try { list = (await getJSON('mods.json?' + Date.now())).mods || []; }
   catch (e) { $('#tagline').textContent = 'Could not load the mod list.'; return; }
-
-  const mr = list.map((e, i) => ({e, i})).filter(x => x.e.modrinth);
+  const mr = list.filter(e => e.modrinth);
   const found = {};
   for (let i = 0; i < mr.length; i += 80) {
-    const chunk = mr.slice(i, i + 80);
     try {
-      const res = await getJSON(`${API}/projects?ids=${encodeURIComponent(JSON.stringify(chunk.map(x => x.e.modrinth)))}`);
+      const res = await getJSON(`${API}/projects?ids=${encodeURIComponent(JSON.stringify(mr.slice(i, i + 80).map(e => e.modrinth)))}`);
       for (const p of res) { found[p.slug] = p; found[p.id] = p; }
     } catch (e) { console.warn(e); }
   }
@@ -105,14 +103,13 @@ async function load() {
     }
     return fromManual(e, i);
   });
-  setupFilters();
+  hero();
+  setupControls();
   render();
   openFromHash();
   loadBuilds();
 }
 
-// Fetch every Modrinth mod's version list so we know which loader goes with which MC version,
-// plus dependencies and declared incompatibilities.
 async function loadBuilds() {
   const queue = mods.filter(m => m.src === 'modrinth');
   const work = async () => {
@@ -138,46 +135,61 @@ async function loadBuilds() {
   }
   setupPlanner();
   render(true);
+  if ($('#dlg').open) openMod(decodeURIComponent(location.hash.slice(1)));
+}
+
+/* ---------- hero ---------- */
+function hero() {
+  const withShots = mods.filter(m => m.shots && m.shots.length);
+  const n = mods.length;
+  const ls = Object.keys(LOADERS).filter(l => mods.some(m => m.loaders.includes(l))).map(l => LOADERS[l]);
+  const vs = allVersions();
+  $('#tagline').textContent = n
+    ? `${n} mod${n === 1 ? '' : 's'} I love, across ${ls.join(', ')}${vs.length ? `, from ${vs[vs.length-1]} to ${vs[0]}` : ''}.`
+    : 'Every mod I love, on every loader and version.';
+  if (!withShots.length) return;
+  const m = withShots[Math.floor(Math.random() * withShots.length)];
+  const s = m.shots[0];
+  const img = new Image();
+  img.onload = () => { $('#heroBg').style.backgroundImage = `url("${s.full.replace(/"/g, '%22')}")`; };
+  img.src = s.full;
+  const f = $('#feat');
+  f.innerHTML = `Pictured: <b>${esc(m.title)}</b>`;
+  f.dataset.key = m.key;
+  f.hidden = false;
 }
 
 /* ---------- planner logic ---------- */
 const loaderOk = (have, l) => have.includes(l) || (l === 'quilt' && have.includes('fabric'));
-
-function buildFor(m, v, l) {
-  if (!m.builds) return null;
-  return m.builds.find(b => (!l || loaderOk(b.loaders, l)) && (!v || b.gv.includes(v))) || null;
-}
+const buildFor = (m, v, l) => !m.builds ? null : m.builds.find(b => (!l || loaderOk(b.loaders, l)) && (!v || b.gv.includes(v))) || null;
 
 function fit(m, v, l) {
   if (m.missing) return {ok: false, why: ['Could not find this mod on Modrinth']};
-  if (!v && !l) return {ok: true};
+  if (!v && !l) return {ok: true, why: []};
   const why = [];
   const hasL = !l || loaderOk(m.loaders, l), hasV = !v || m.versions.includes(v);
-  if (!hasL) {
-    let w = `No ${LOADERS[l]} version`;
-    if (l === 'neoforge' && m.loaders.includes('fabric')) w += ' (might work through Sinytra Connector)';
-    why.push(w);
-  }
-  if (!hasV) why.push(`Not on ${v} (has ${range(m.versions)})`);
+  if (!hasL) why.push(`No ${LOADERS[l]} version` + (l === 'neoforge' && m.loaders.includes('fabric') ? ' (might work through Sinytra Connector)' : ''));
+  if (!hasV) why.push(`Not on ${v}, has ${range(m.versions)}`);
   if (hasL && hasV && v && l && m.builds && !buildFor(m, v, l)) why.push(`No ${LOADERS[l]} build for ${v}`);
-  let via = '';
-  if (!why.length && l === 'quilt' && !m.loaders.includes('quilt')) via = 'Runs through Quilt\'s Fabric support';
+  const via = !why.length && l === 'quilt' && !m.loaders.includes('quilt') ? 'Runs through Quilt\'s Fabric support' : '';
   return {ok: !why.length, why, via};
 }
 
-function packInfo(m, v, l, fitting) {
+function packInfo(m, v, l, others) {
   const b = buildFor(m, v, l) || (m.builds ? m.builds[0] : null);
   const needs = [], clashes = [];
   if (b) for (const d of b.deps) {
     const n = depNames[d.id];
-    if (d.type === 'required' && n) needs.push({...n, have: fitting.has(d.id)});
-    if (d.type === 'incompatible') { const other = fitting.get?.(d.id); if (other) clashes.push(other.title); else if (n && !v && !l) clashes.push(n.title); }
+    if (d.type === 'required' && n) needs.push({...n, have: others.has(d.id)});
+    if (d.type === 'incompatible' && others.has(d.id)) clashes.push(others.get(d.id).title);
   }
   if (m.src === 'manual') { for (const r of m.requires) needs.push({title: r}); for (const c of m.conflicts) clashes.push(c); }
   return {needs, clashes};
 }
 
-function allVersions() { return sortV(mods.flatMap(m => m.versions)).reverse(); }
+const allVersions = () => sortV(mods.flatMap(m => m.versions)).reverse();
+const planOn = () => !!(state.pv || state.pl);
+const planLabel = () => [state.pv, LOADERS[state.pl]].filter(Boolean).join(' ');
 
 function bestCombos() {
   const scores = [];
@@ -190,128 +202,133 @@ function bestCombos() {
 }
 
 function setupPlanner() {
-  const pv = $('#pv');
-  pv.innerHTML = '<option value="">Any</option>' + allVersions().map(v => `<option>${esc(v)}</option>`).join('');
-  pv.value = state.pv; $('#pl').value = state.pl;
+  $('#pv').innerHTML = '<option value="">Any</option>' + allVersions().map(v => `<option>${esc(v)}</option>`).join('');
+  $('#pv').value = state.pv; $('#pl').value = state.pl;
   const best = bestCombos();
   $('#best').innerHTML = mods.length > 1 && best.length
-    ? 'Fits the most mods: ' + best.map(b => `<button type="button" data-v="${esc(b.v)}" data-l="${b.l}">${esc(b.v)} ${LOADERS[b.l]} · ${b.n}/${mods.length}</button>`).join('')
+    ? '<span>Fits the most:</span>' + best.map(b => `<button type="button" class="chip" data-v="${esc(b.v)}" data-l="${b.l}">${esc(b.v)} ${LOADERS[b.l]} <small>${b.n}/${mods.length}</small></button>`).join('')
     : '';
 }
 
-/* ---------- filters ---------- */
-function setupFilters() {
-  const present = new Set(mods.map(m => m.cat));
-  $('#cats').innerHTML = `<button class="chip" data-cat="" aria-pressed="${!state.cat}">All · ${mods.length}</button>` +
-    Object.entries(CATS).filter(([k]) => present.has(k)).map(([k, c]) =>
-      `<button class="chip" data-cat="${k}" aria-pressed="${state.cat === k}"><i style="background:${c.c}"></i>${esc(c.name)} · ${mods.filter(m => m.cat === k).length}</button>`).join('');
-  const lchips = Object.entries(LOADERS).map(([k, n]) => [k, n, mods.filter(m => m.loaders.includes(k)).length]).filter(x => x[2]);
-  const schips = Object.entries(STATUS).map(([k, n]) => [k, n, mods.filter(m => m.status === k).length]).filter(x => x[2]);
-  $('#stats').innerHTML =
-    lchips.map(([k, n, c]) => `<button class="chip" data-loader="${k}" aria-pressed="${state.loader === k}"><i style="background:var(--${k})"></i>${n} · ${c}</button>`).join('') +
-    schips.map(([k, n, c]) => `<button class="chip" data-status="${k}" aria-pressed="${state.status === k}">${esc(n)} · ${c}</button>`).join('');
-  $('#q').value = state.q; $('#sort').value = state.sort;
+/* ---------- controls ---------- */
+function setupControls() {
+  const count = f => mods.filter(f).length;
+  const chip = (attr, val, label, on, dot, n) =>
+    `<button class="chip" data-${attr}="${esc(val)}" aria-pressed="${on}">${dot ? `<i style="background:${dot}"></i>` : ''}${esc(label)}${n != null ? ` <small>${n}</small>` : ''}</button>`;
+  $('#cats').innerHTML = chip('cat', '', 'All', !state.cat, '', mods.length) +
+    Object.entries(CATS).filter(([k]) => count(m => m.cat === k)).map(([k, c]) => chip('cat', k, c.name, state.cat === k, c.c, count(m => m.cat === k))).join('');
+  $('#lds').innerHTML = chip('loader', '', 'All', !state.loader) +
+    Object.entries(LOADERS).filter(([k]) => count(m => m.loaders.includes(k))).map(([k, n]) => chip('loader', k, n, state.loader === k, `var(--${k})`, count(m => m.loaders.includes(k)))).join('');
+  const st = Object.entries(STATUS).filter(([k]) => count(m => m.status === k));
+  $('#stGrp').hidden = !st.length;
+  $('#sts').innerHTML = chip('status', '', 'All', !state.status) + st.map(([k, n]) => chip('status', k, n, state.status === k, '', count(m => m.status === k))).join('');
+  $('#sorts').innerHTML = Object.entries(SORTS).map(([k, n]) => chip('sort', k, n, state.sort === k)).join('');
   setupPlanner();
+}
+
+function activePills() {
+  const out = [];
+  if (state.cat) out.push(`<button type="button" data-clear="cat">${esc(CATS[state.cat]?.name)}</button>`);
+  if (state.loader) out.push(`<button type="button" data-clear="loader">${LOADERS[state.loader]}</button>`);
+  if (state.status) out.push(`<button type="button" data-clear="status">${esc(STATUS[state.status])}</button>`);
+  if (planOn()) {
+    const n = mods.filter(m => fit(m, state.pv, state.pl).ok).length;
+    out.push(`<button type="button" data-clear="plan">Pack: ${esc(planLabel())} · <b>${n} of ${mods.length} fit</b></button>`);
+  }
+  $('#active').innerHTML = out.join('');
+  $('#tFilter').classList.toggle('on', !!(state.cat || state.loader || state.status));
+  $('#tPlan').classList.toggle('on', planOn());
 }
 
 /* ---------- render ---------- */
 function shotsHTML(m, big) {
-  const c = m.color || CATS[m.cat].c;
   const shots = big ? m.shots : m.shots.slice(0, 8);
   const items = shots.length
     ? shots.map((s, i) => `<img src="${esc(big ? s.full : s.s)}" alt="${esc(s.t || m.title + ' screenshot ' + (i + 1))}" loading="lazy" decoding="async">`).join('')
     : `<div class="noshot">${m.icon ? `<img src="${esc(m.icon)}" alt="">` : ''}</div>`;
   const multi = shots.length > 1;
-  return `<div class="${big ? 'big' : 'shots'}" style="--c:${esc(c)}">
-    <div class="strip" tabindex="${multi ? 0 : -1}" aria-label="${esc(m.title)} screenshots">${items}</div>
-    ${multi ? `<button class="arrow l" type="button" aria-label="Previous picture">‹</button><button class="arrow r" type="button" aria-label="Next picture">›</button>
-    ${big ? '' : `<div class="dots">${shots.map((_, i) => `<span class="${i ? '' : 'on'}"></span>`).join('')}</div>`}` : ''}
-    ${big ? '<button class="close" type="button" aria-label="Close">×</button>' : `<span class="cat" style="background:${CATS[m.cat].c}">${esc(CATS[m.cat].name)}</span>${m.status ? `<span class="status">${esc(STATUS[m.status] || m.status)}</span>` : ''}`}
-  </div>`;
+  return `<div class="strip" tabindex="${multi ? 0 : -1}" aria-label="${esc(m.title)} pictures">${items}</div>
+    ${multi ? `<button class="arrow l" type="button" aria-label="Previous picture">‹</button><button class="arrow r" type="button" aria-label="Next picture">›</button>` : ''}
+    ${multi && !big ? `<div class="dots">${shots.map((_, i) => `<span class="${i ? '' : 'on'}"></span>`).join('')}</div>` : ''}`;
 }
 
-const loaderPills = ls => ls.map(l => `<span class="ld" style="--lc:var(--${l})">${LOADERS[l]}</span>`).join('');
+const loaderLine = ls => `<span class="lds">${ls.map(l => `<span style="--lc:var(--${l})">${LOADERS[l]}</span>`).join('')}</span>`;
 
-function cardHTML(m, plan, fitting) {
-  if (m.missing) return `<article class="card off"><div class="err"><h3>${esc(m.title)}</h3><p class="why">Couldn't find this on Modrinth. The link may have changed.</p></div></article>`;
-  const f = plan.on ? fit(m, plan.v, plan.l) : {ok: true};
-  const fresh = m.updated && Date.now() - m.updated < 14 * 864e5;
+function cardHTML(m, others) {
+  if (m.missing) return `<article class="card miss"><div><h3 style="font-size:24px">${esc(m.title)}</h3><p class="why">Couldn't find this on Modrinth. The link may have changed.</p></div></article>`;
+  const on = planOn();
+  const f = on ? fit(m, state.pv, state.pl) : {ok: true, why: []};
   let extra = '';
-  if (plan.on && !f.ok) extra = `<p class="why">${esc(f.why.join(' · '))}</p>`;
-  if (plan.on && f.ok) {
-    const {needs, clashes} = packInfo(m, plan.v, plan.l, fitting);
+  if (on && !f.ok) extra = `<p class="why">${esc(f.why.join(' · '))}</p>`;
+  if (on && f.ok) {
+    const {needs, clashes} = packInfo(m, state.pv, state.pl, others);
+    const miss = needs.filter(n => !n.have);
     if (f.via) extra += `<p class="ok">${esc(f.via)}</p>`;
-    const missing = needs.filter(n => !n.have);
-    if (missing.length) extra += `<p class="ok">Also needs: ${esc(missing.map(n => n.title).join(', '))}</p>`;
+    if (miss.length) extra += `<p class="ok">Also needs ${esc(miss.map(n => n.title).join(', '))}</p>`;
     if (clashes.length) extra += `<p class="why">Clashes with ${esc(clashes.join(', '))}</p>`;
   }
-  return `<article class="card ${plan.on ? (f.ok ? 'fit' : 'off') : ''}" data-key="${esc(m.key)}">
+  const c = CATS[m.cat];
+  return `<article class="card ${on && !f.ok ? 'off' : ''}" data-key="${esc(m.key)}" style="--c:${esc(m.color || c.c)}">
     ${shotsHTML(m, false)}
-    <div class="body">
-      <div class="head">${m.icon ? `<img class="icon" src="${esc(m.icon)}" alt="" loading="lazy">` : '<span class="icon"></span>'}<h3 data-open>${esc(m.title)}</h3></div>
+    ${m.status ? `<span class="tag">${esc(STATUS[m.status] || m.status)}</span>` : ''}
+    <div class="scrim"></div>
+    <div class="info">
+      <span class="kick"><i style="background:${c.c}"></i>${esc(c.name)}</span>
+      <h3 data-open>${esc(m.title)}</h3>
       <p class="sum">${esc(m.summary)}</p>
-      ${m.note ? `<p class="note">📝 ${esc(m.note)}</p>` : ''}
+      ${m.note ? `<p class="note">${esc(m.note)}</p>` : ''}
       ${extra}
-      <div class="meta">${loaderPills(m.loaders)}<span class="ver">${esc(range(m.versions))}</span>${fresh ? `<span class="fresh">updated ${esc(ago(m.updated))}</span>` : ''}</div>
+      <div class="meta">${loaderLine(m.loaders)}<span>${esc(range(m.versions))}</span></div>
     </div>
   </article>`;
 }
 
 function visible() {
   const q = state.q.trim().toLowerCase();
-  let list = mods.filter(m =>
+  const list = mods.filter(m =>
     (!state.cat || m.cat === state.cat) &&
     (!state.loader || m.loaders.includes(state.loader)) &&
     (!state.status || m.status === state.status) &&
     (!q || (m.title + ' ' + (m.summary || '') + ' ' + (m.note || '')).toLowerCase().includes(q)));
-  const by = {
+  list.sort({
     added: (a, b) => b.order - a.order,
     name: (a, b) => a.title.localeCompare(b.title),
     updated: (a, b) => (b.updated || 0) - (a.updated || 0),
     downloads: (a, b) => (b.downloads || 0) - (a.downloads || 0),
-  }[state.sort];
-  list.sort(by);
+  }[state.sort] || (() => 0));
+  if (planOn()) return [...list.filter(m => fit(m, state.pv, state.pl).ok), ...list.filter(m => !fit(m, state.pv, state.pl).ok)];
   return list;
 }
 
 function render(keepScroll) {
-  const plan = {v: state.pv, l: state.pl, on: !!(state.pv || state.pl)};
-  const fitting = new Map();
-  if (plan.on) for (const m of mods) if (m.id && fit(m, plan.v, plan.l).ok) fitting.set(m.id, m);
-  let list = visible();
-  if (plan.on) list = [...list.filter(m => fit(m, plan.v, plan.l).ok), ...list.filter(m => !fit(m, plan.v, plan.l).ok)];
-
-  const pos = [...document.querySelectorAll('.strip')].reduce((o, s) => { const k = s.closest('[data-key]')?.dataset.key; if (k) o[k] = s.scrollLeft; return o; }, {});
-  $('#wall').innerHTML = list.map(m => cardHTML(m, plan, fitting)).join('');
-  if (keepScroll) for (const s of document.querySelectorAll('#wall .strip')) { const k = s.closest('[data-key]').dataset.key; if (pos[k]) s.scrollLeft = pos[k]; }
-
+  const others = new Map();
+  for (const m of mods) if (m.id && (!planOn() || fit(m, state.pv, state.pl).ok)) others.set(m.id, m);
+  const list = visible();
+  const pos = {};
+  if (keepScroll) for (const s of document.querySelectorAll('#wall .strip')) pos[s.closest('[data-key]')?.dataset.key] = s.scrollLeft;
+  $('#wall').innerHTML = list.map(m => cardHTML(m, others)).join('');
+  if (keepScroll) for (const s of document.querySelectorAll('#wall .strip')) { const p = pos[s.closest('[data-key]').dataset.key]; if (p) s.scrollLeft = p; }
   const empty = $('#empty');
-  if (!mods.length) { empty.hidden = false; empty.innerHTML = '<h2>Nothing here yet</h2><p>The collection is empty for now. Mods are on their way.</p>'; }
-  else if (!list.length) { empty.hidden = false; empty.innerHTML = '<h2>No mods match</h2><p>Try a different search or filter.</p>'; }
-  else empty.hidden = true;
-
-  const n = mods.length;
-  const vs = allVersions();
-  const ls = Object.keys(LOADERS).filter(l => mods.some(m => m.loaders.includes(l))).map(l => LOADERS[l]);
-  $('#tagline').textContent = n
-    ? `${n} mod${n === 1 ? '' : 's'} I love, across ${ls.join(', ') || 'every loader'}${vs.length ? `, from ${vs[vs.length-1]} to ${vs[0]}` : ''}. Swipe the pictures, or click a mod for details.`
-    : 'Every mod I love, on every loader and version.';
-  const fitN = plan.on ? mods.filter(m => fit(m, plan.v, plan.l).ok).length : 0;
-  $('#pcount').innerHTML = plan.on ? `<b>${fitN}</b> of ${n} fit ${esc([plan.v, LOADERS[plan.l]].filter(Boolean).join(' '))}` : '';
+  empty.hidden = !!list.length;
+  empty.innerHTML = !mods.length ? '<h2>Nothing here yet</h2><p>Mods are on their way.</p>' : '<h2>No mods match</h2><p>Try a different search or filter.</p>';
+  activePills();
   wireStrips($('#wall'));
 }
 
 function wireStrips(root) {
-  for (const box of root.querySelectorAll('.shots,.big')) {
-    const strip = box.querySelector('.strip'), dots = box.querySelectorAll('.dots span');
+  for (const strip of root.querySelectorAll('.strip')) {
+    const box = strip.parentElement;
+    const dots = box.querySelectorAll(':scope > .dots span');
+    const thumbs = box.closest('dialog') ? box.closest('dialog').querySelectorAll('.thumbs button') : [];
     const idx = () => Math.round(strip.scrollLeft / strip.clientWidth);
     const go = d => strip.scrollTo({left: (idx() + d) * strip.clientWidth, behavior: 'smooth'});
-    box.querySelector('.arrow.l')?.addEventListener('click', e => { e.stopPropagation(); go(-1); });
-    box.querySelector('.arrow.r')?.addEventListener('click', e => { e.stopPropagation(); go(1); });
+    box.querySelector(':scope > .arrow.l')?.addEventListener('click', e => { e.stopPropagation(); go(-1); });
+    box.querySelector(':scope > .arrow.r')?.addEventListener('click', e => { e.stopPropagation(); go(1); });
     strip.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } });
     strip.addEventListener('scroll', () => {
-      const i = idx(); dots.forEach((d, j) => d.classList.toggle('on', i === j));
-      box.parentElement.querySelectorAll('.thumbs button').forEach((t, j) => t.classList.toggle('on', i === j));
+      const i = idx();
+      dots.forEach((d, j) => d.classList.toggle('on', i === j));
+      thumbs.forEach((t, j) => t.classList.toggle('on', i === j));
     }, {passive: true});
   }
 }
@@ -332,43 +349,50 @@ function perLoader(m) {
       out[l] ||= new Set();
       for (const v of b.gv) out[l].add(v);
     }
-  } else {
-    for (const l of m.loaders) out[l] = new Set(m.versions);
-  }
+  } else for (const l of m.loaders) out[l] = new Set(m.versions);
   return Object.entries(out).map(([l, s]) => [l, sortV([...s])]);
 }
 
 function openMod(key) {
   const m = mods.find(x => x.key === key);
   if (!m || m.missing) return;
-  const {needs, clashes} = packInfo(m, state.pv, state.pl, new Map(mods.filter(x => x.id).map(x => [x.id, x])));
+  const others = new Map(mods.filter(x => x.id && x !== m).map(x => [x.id, x]));
+  const {needs} = packInfo(m, state.pv, state.pl, others);
+  const clash = new Set();
+  if (m.builds) for (const b of m.builds.slice(0, 8)) for (const d of b.deps) if (d.type === 'incompatible' && depNames[d.id]) clash.add(depNames[d.id].title);
+  if (m.src === 'manual') m.conflicts.forEach(c => clash.add(c));
+  const ready = m.builds || m.src === 'manual';
+  const f = planOn() ? fit(m, state.pv, state.pl) : null;
   const depLink = n => n.slug ? `<a href="https://modrinth.com/${esc(n.type || 'mod')}/${esc(n.slug)}" target="_blank" rel="noopener">${esc(n.title)}</a>` : esc(n.title);
-  const allClash = new Set(clashes);
-  if (m.builds) for (const b of m.builds.slice(0, 8)) for (const d of b.deps) if (d.type === 'incompatible' && depNames[d.id]) allClash.add(depNames[d.id].title);
-  const f = state.pv || state.pl ? fit(m, state.pv, state.pl) : null;
+  const c = CATS[m.cat];
   $('#dlgBody').innerHTML = `
-    ${shotsHTML(m, true)}
+    <div class="big">
+      ${shotsHTML(m, true)}
+      <div class="scrim"></div>
+      <div class="title"><span class="kick"><i style="background:${c.c}"></i>${esc(c.name)}</span><h2>${esc(m.title)}</h2><p>${esc(m.summary)}</p></div>
+      <button class="close" type="button" aria-label="Close">×</button>
+    </div>
     ${m.shots.length > 1 ? `<div class="thumbs">${m.shots.map((s, i) => `<button type="button" class="${i ? '' : 'on'}" data-i="${i}" aria-label="Picture ${i + 1}"><img src="${esc(s.s)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
     <div class="dinfo">
-      <div class="dtop">${m.icon ? `<img class="icon" src="${esc(m.icon)}" alt="">` : ''}<div><h2>${esc(m.title)}</h2><p>${esc(m.summary)}</p></div></div>
-      ${f ? `<p class="${f.ok ? 'ok' : 'why'}">${f.ok ? `Fits your ${esc([state.pv, LOADERS[state.pl]].filter(Boolean).join(' '))} pack` : esc(f.why.join(' · '))}</p>` : ''}
-      ${m.note ? `<p class="note">📝 ${esc(m.note)}</p>` : ''}
+      ${f ? `<p class="${f.ok ? 'ok' : 'why'}" style="font-size:15px">${f.ok ? `Fits your ${esc(planLabel())} pack` : esc(f.why.join(' · '))}</p>` : ''}
+      ${m.note ? `<p class="note" style="font-size:15px">${esc(m.note)}</p>` : ''}
       <div class="cols">
-        <div class="box"><h4>Loaders and versions</h4>${perLoader(m).map(([l, vs]) => `<p style="margin:0 0 8px">${loaderPills([l])} <span class="ver">${esc(range(vs))}</span></p><div class="vers" style="margin-bottom:12px">${vs.slice().reverse().map(v => `<span>${esc(v)}</span>`).join('')}</div>`).join('') || '<p class="ver">No release versions listed</p>'}</div>
-        <div class="box">
-          <h4>About</h4>
-          <p style="margin:0 0 6px"><span class="cat" style="position:static;background:${CATS[m.cat].c}">${esc(CATS[m.cat].name)}</span></p>
+        <div class="box"><h4>Loaders and versions</h4>
+          ${perLoader(m).map(([l, vs]) => `<div class="lrow">${loaderLine([l])} <span class="vers">${vs.slice().reverse().map(v => `<span>${esc(v)}</span>`).join('')}</span></div>`).join('') || '<p>No release versions listed</p>'}
+        </div>
+        <div class="box"><h4>About</h4>
           <ul>
             ${sideText(m.side) ? `<li>${esc(sideText(m.side))}</li>` : ''}
             ${m.downloads ? `<li>${num(m.downloads)} downloads</li>` : ''}
-            ${m.updated ? `<li>Last updated ${esc(ago(m.updated))}</li>` : ''}
+            ${m.updated ? `<li>Updated ${esc(ago(m.updated))}</li>` : ''}
             ${m.checked ? `<li>Info checked ${esc(m.checked)}</li>` : ''}
             ${m.status ? `<li>${esc(STATUS[m.status] || m.status)}</li>` : ''}
           </ul>
-          <h4 style="margin-top:16px">Needs</h4>
-          ${needs.length ? `<ul>${needs.map(n => `<li>${depLink(n)}</li>`).join('')}</ul>` : `<p class="ver" style="margin:0">${m.builds || m.src === 'manual' ? 'Nothing else' : 'Checking…'}</p>`}
-          <h4 style="margin-top:16px">Doesn't work with</h4>
-          ${allClash.size ? `<ul>${[...allClash].map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : `<p class="ver" style="margin:0">${m.builds || m.src === 'manual' ? 'Nothing listed by the author' : 'Checking…'}</p>`}
+        </div>
+        <div class="box"><h4>Needs${f && f.ok ? ` on ${esc(planLabel())}` : ''}</h4>
+          ${needs.length ? `<ul>${needs.map(n => `<li>${depLink(n)}</li>`).join('')}</ul>` : `<p>${ready ? 'Nothing else' : 'Checking…'}</p>`}
+          <h4 style="margin-top:20px">Doesn't work with</h4>
+          ${clash.size ? `<ul>${[...clash].map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${ready ? 'Nothing listed by the author' : 'Checking…'}</p>`}
         </div>
       </div>
       <div class="links">
@@ -384,37 +408,48 @@ function openMod(key) {
   dlg.querySelectorAll('.thumbs button').forEach(t => t.addEventListener('click', () => {
     const s = dlg.querySelector('.strip'); s.scrollTo({left: +t.dataset.i * s.clientWidth, behavior: 'smooth'});
   }));
-  if (!dlg.open) dlg.showModal();
-  dlg.querySelector('.dlg-in').scrollTop = 0;
+  if (!dlg.open) { dlg.showModal(); dlg.querySelector('.dlg-in').scrollTop = 0; }
   if (location.hash !== '#' + key) history.replaceState(null, '', '#' + key);
 }
 
 function openFromHash() { const k = decodeURIComponent(location.hash.slice(1)); if (k) openMod(k); }
 
 /* ---------- events ---------- */
-$('#dlg').addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
-$('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg') e.target.close(); });
+const dlg = $('#dlg');
+const PANELS = [['#tFilter', '#pFilter'], ['#tPlan', '#pPlan']];
+const closePanels = () => { for (const [t, p] of PANELS) { $(t).setAttribute('aria-expanded', 'false'); $(p).hidden = true; } };
+dlg.addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 window.addEventListener('hashchange', openFromHash);
+$('#feat').addEventListener('click', e => openMod(e.currentTarget.dataset.key));
 
 $('#wall').addEventListener('click', e => {
   if (e.target.closest('.arrow')) return;
   const card = e.target.closest('[data-key]');
-  if (card && (e.target.closest('.strip') || e.target.closest('[data-open]') || e.target.closest('.icon'))) openMod(card.dataset.key);
+  if (card && (e.target.closest('.strip') || e.target.closest('[data-open]'))) openMod(card.dataset.key);
 });
-$('#cats').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; state.cat = b.dataset.cat; save(); setupFilters(); render(); });
-$('#stats').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.loader) state.loader = state.loader === b.dataset.loader ? '' : b.dataset.loader;
-  if (b.dataset.status) state.status = state.status === b.dataset.status ? '' : b.dataset.status;
-  save(); setupFilters(); render();
+for (const [t, p] of PANELS) $(t).addEventListener('click', () => {
+  const open = $(t).getAttribute('aria-expanded') !== 'true';
+  closePanels();
+  $(t).setAttribute('aria-expanded', String(open)); $(p).hidden = !open;
+});
+$('#pFilter').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  for (const k of ['cat', 'loader', 'status', 'sort']) if (k in b.dataset) state[k] = b.dataset[k];
+  save(); setupControls(); render();
+});
+$('#active').addEventListener('click', e => {
+  const b = e.target.closest('[data-clear]'); if (!b) return;
+  if (b.dataset.clear === 'plan') { state.pv = state.pl = ''; } else state[b.dataset.clear] = '';
+  save(); setupControls(); render();
 });
 let qt;
-$('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value; save(); render(); }, 120); });
-$('#sort').addEventListener('change', e => { state.sort = e.target.value; save(); render(); });
+$('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value; render(); }, 120); });
 $('#pv').addEventListener('change', e => { state.pv = e.target.value; save(); render(); });
 $('#pl').addEventListener('change', e => { state.pl = e.target.value; save(); render(); });
 $('#pclear').addEventListener('click', () => { state.pv = state.pl = ''; save(); setupPlanner(); render(); });
 $('#best').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.pv = b.dataset.v; state.pl = b.dataset.l; save(); setupPlanner(); render(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dlg.open) closePanels(); });
 
 load();
 }
