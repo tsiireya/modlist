@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="media/hero.jpg">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header class="hero" id="hero">
@@ -27,7 +27,7 @@
 <nav class="bar" id="bar">
   <div class="pill">
     <div class="bar-in">
-      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="q" type="search" placeholder="Search" aria-label="Search mods"></label>
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search mods"></label>
       <button type="button" class="tog" id="tFilter" aria-expanded="false" aria-controls="pFilter">Filter</button>
       <button type="button" class="tog" id="tPlan" aria-expanded="false" aria-controls="pPlan">Plan a pack</button>
     </div>
@@ -51,6 +51,7 @@
           </select>
         </label>
         <button id="pclear" class="link" type="button">Clear</button>
+        <button id="pcopy" class="link" type="button" hidden>Copy pack list</button>
       </div>
       <div id="best" class="best"></div>
     </div></div></div>
@@ -67,6 +68,6 @@
 
 <dialog id="dlg"><div class="dlg-in" id="dlgBody"></div></dialog>
 
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

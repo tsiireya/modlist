@@ -104,12 +104,32 @@ async function load() {
     }
     return fromManual(e, i);
   });
+  markNews();
   hero();
   setupControls();
   render(false, true);
   openFromHash();
   loadBuilds();
 }
+
+// Flag mods that published an update since this browser last opened the page.
+// Flags stick for the rest of this visit (sessionStorage) so a reload doesn't lose them.
+function markNews() {
+  let seen = {}, news = [];
+  try { seen = JSON.parse(localStorage.getItem('modlist-seen') || '{}'); } catch {}
+  try { news = JSON.parse(sessionStorage.getItem('modlist-news') || '[]'); } catch {}
+  for (const m of mods) {
+    if (!m.updated) continue;
+    if (news.includes(m.key) || (seen[m.key] && m.updated > new Date(seen[m.key]))) { m.news = true; if (!news.includes(m.key)) news.push(m.key); }
+  }
+  try {
+    localStorage.setItem('modlist-seen', JSON.stringify(Object.fromEntries(mods.filter(m => m.updated).map(m => [m.key, m.updated.toISOString()]))));
+    sessionStorage.setItem('modlist-news', JSON.stringify(news));
+  } catch {}
+}
+
+const fmtDate = d => d ? d.toLocaleDateString(undefined, {day: 'numeric', month: 'short', year: 'numeric'}) : '';
+const daysSince = d => d ? (Date.now() - d) / 864e5 : Infinity;
 
 async function loadBuilds() {
   const queue = mods.filter(m => m.src === 'modrinth');
@@ -118,7 +138,8 @@ async function loadBuilds() {
       const m = queue.shift();
       try {
         const vs = await getJSON(`${API}/project/${m.id}/version?include_changelog=false`);
-        m.builds = vs.map(v => ({loaders: v.loaders, gv: v.game_versions.filter(isRelease),
+        m.builds = vs.map(v => ({id: v.id, num: v.version_number, name: v.name, type: v.version_type, date: new Date(v.date_published),
+          loaders: v.loaders, gv: v.game_versions.filter(isRelease), allGv: v.game_versions,
           deps: (v.dependencies || []).filter(d => d.project_id).map(d => ({id: d.project_id, type: d.dependency_type}))}));
       } catch (e) { console.warn(e); }
     }
@@ -197,6 +218,16 @@ function bestCombos() {
   return scores.slice(0, 4);
 }
 
+// Plain-text list of the planned pack, plus any extra mods they still need.
+function packText() {
+  const fits = mods.filter(m => !m.missing && fit(m, state.pv, state.pl).ok);
+  const ids = new Map(fits.filter(m => m.id).map(m => [m.id, m]));
+  const extra = new Map();
+  for (const m of fits) for (const n of packInfo(m, state.pv, state.pl, ids).needs) if (!n.have) extra.set(n.title, n.slug ? `https://modrinth.com/${n.type || 'mod'}/${n.slug}` : '');
+  return [`Minecraft ${planLabel()} pack (${fits.length} mods)`, '', ...fits.map(m => `- ${m.title}: ${m.url}`),
+    ...(extra.size ? ['', 'Also needed:', ...[...extra].map(([t, u]) => `- ${t}${u ? ': ' + u : ''}`)] : [])].join('\n');
+}
+
 function setupPlanner() {
   $('#pv').innerHTML = '<option value="">Any</option>' + allVersions().map(v => `<option>${esc(v)}</option>`).join('');
   $('#pv').value = state.pv; $('#pl').value = state.pl;
@@ -234,6 +265,7 @@ function activePills() {
   $('#active').innerHTML = out.join('');
   $('#tFilter').classList.toggle('on', !!(state.cat || state.loader || state.status));
   $('#tPlan').classList.toggle('on', planOn());
+  $('#pcopy').hidden = !planOn();
 }
 
 /* ---------- render ---------- */
@@ -264,6 +296,13 @@ document.addEventListener('error', e => {
 
 const loaderLine = ls => `<span class="lds">${ls.map(l => `<span style="--lc:var(--${l})">${LOADERS[l]}</span>`).join('')}</span>`;
 
+// "Updated 3 days ago", with a soft dot when recent and a muted tone when it's been quiet for a year+.
+const updLine = m => {
+  if (!m.updated) return m.checked ? `<span>Checked ${esc(m.checked)}</span>` : '';
+  const d = daysSince(m.updated);
+  return `<span class="upd ${d < 14 ? 'recent' : d > 365 ? 'stale' : ''}" title="${esc(fmtDate(m.updated))}">Updated ${esc(ago(m.updated))}</span>`;
+};
+
 function cardHTML(m, others) {
   if (m.missing) return `<article class="card miss"><div><h3 style="font-size:24px">${esc(m.title)}</h3><p class="why">Couldn't find this on Modrinth. The link may have changed.</p></div></article>`;
   const on = planOn();
@@ -283,12 +322,12 @@ function cardHTML(m, others) {
     ${m.status ? `<span class="tag">${esc(STATUS[m.status] || m.status)}</span>` : ''}
     <div class="scrim"></div>
     <div class="info">
-      <span class="kick"><i style="background:${c.c}"></i>${esc(c.name)}</span>
+      <span class="kick"><i style="background:${c.c}"></i>${esc(c.name)}${m.news ? '<b class="newup">New update</b>' : ''}</span>
       <div class="name" data-open>${nameHTML(m, 'h3')}</div>
       <p class="sum">${esc(m.summary)}</p>
       ${m.note ? `<p class="note">${esc(m.note)}</p>` : ''}
       ${extra}
-      <div class="meta">${loaderLine(m.loaders)}<span>${esc(range(m.versions))}</span></div>
+      <div class="meta">${loaderLine(m.loaders)}<span>${esc(range(m.versions))}</span>${updLine(m)}</div>
     </div>
   </article>`;
 }
@@ -312,7 +351,12 @@ function visible() {
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 // Re-render with a smooth morph between layouts where the browser supports it.
-const smooth = fn => (document.startViewTransition && !calm.matches) ? document.startViewTransition(fn) : fn();
+const smooth = fn => {
+  if (!document.startViewTransition || calm.matches) return fn();
+  const t = document.startViewTransition(fn);
+  // A newer change can cut an animation short; that's expected, so don't report it as an error.
+  for (const p of [t.ready, t.finished, t.updateCallbackDone]) p?.catch?.(() => {});
+};
 
 // Cards drift up into place as they scroll into view, one after another.
 const revealer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
@@ -473,16 +517,25 @@ function openMod(key) {
           ${clash.size ? `<ul>${[...clash].map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${ready ? 'Nothing listed by the author' : 'Checking…'}</p>`}
         </div>
       </div>
+      ${updatesHTML(m)}
       <div class="links">
         ${m.src === 'modrinth' ? `<a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">Open on Modrinth</a>` : ''}
         ${m.cf ? `<a class="btn ${m.src === 'modrinth' ? 'alt' : ''}" href="${esc(m.cf)}" target="_blank" rel="noopener">Open on CurseForge</a>` : ''}
         ${m.source ? `<a class="btn alt" href="${esc(m.source)}" target="_blank" rel="noopener">Source</a>` : ''}
         ${m.wiki ? `<a class="btn alt" href="${esc(m.wiki)}" target="_blank" rel="noopener">Wiki</a>` : ''}
+        <button class="btn alt" type="button" id="copyLink">Copy link</button>
+      </div>
+      <div class="stepper">
+        <button type="button" class="step" data-step="-1"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg>Previous mod</button>
+        <button type="button" class="step" data-step="1">Next mod<svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
       </div>
     </div>`;
   const dlg = $('#dlg');
   wireStrips(dlg);
   dlg.querySelector('.close').addEventListener('click', closeDlg);
+  $('#copyLink').addEventListener('click', e => copy(location.href.split('#')[0] + '#' + key, e.currentTarget, 'Link copied'));
+  dlg.querySelectorAll('.step').forEach(b => b.addEventListener('click', () => stepMod(+b.dataset.step)));
+  loadChangelog(m);
   dlg.querySelectorAll('.thumbs button').forEach(t => t.addEventListener('click', () => {
     dlg.querySelector('.strip')._to(+t.dataset.i);
   }));
@@ -492,6 +545,87 @@ function openMod(key) {
     requestAnimationFrame(() => requestAnimationFrame(() => dlg.classList.add('in')));
   }
   if (location.hash !== '#' + key) history.replaceState(null, '', '#' + key);
+}
+
+// Release history and the latest changelog, newest first.
+function updatesHTML(m) {
+  if (m.src !== 'modrinth') return m.checked ? `<div class="box"><h4>Updates</h4><p>Info last checked by hand on ${esc(m.checked)}. Open the mod page for the newest version.</p></div>` : '';
+  if (!m.builds) return `<div class="box"><h4>Updates</h4><p>Checking…</p></div>`;
+  // One row per version number, even when it was published separately for each loader.
+  const groups = [];
+  for (const b of m.builds) {
+    const g = groups.find(x => x.num === b.num);
+    if (g) { g.loaders = [...new Set([...g.loaders, ...b.loaders])]; g.gv = [...g.gv, ...b.gv]; }
+    else groups.push({...b, loaders: [...b.loaders], gv: [...b.gv]});
+  }
+  const rel = groups.slice(0, 6);
+  const latest = m.builds[0];
+  const d = daysSince(m.updated);
+  const pulse = d < 14 ? 'Recently updated' : d > 365 ? 'No updates in over a year, so it may be finished or paused' : 'Actively maintained';
+  return `<div class="box updates"><h4>Updates</h4>
+    <p class="latest">${latest ? `Latest version <b>${esc(latest.num)}</b>, published ${esc(fmtDate(latest.date))} (${esc(ago(latest.date))})` : 'No versions published yet'}</p>
+    <p class="pulse ${d < 14 ? 'recent' : d > 365 ? 'stale' : ''}">${esc(pulse)}</p>
+    <ol class="rel">${rel.map(b => `<li>
+      <span class="rd">${esc(fmtDate(b.date))}</span>
+      <span class="rn">${esc(b.num)}${b.type !== 'release' ? ` <em class="rt">${esc(b.type)}</em>` : ''}</span>
+      <span class="rm">${loaderLine(b.loaders.filter(l => LOADERS[l]))} <span>${esc(range(sortV(b.gv)))}</span></span>
+    </li>`).join('')}</ol>
+    <div class="clog-wrap"><h4>What's new in ${esc(latest ? latest.num : '')}</h4><div class="clog" id="clog"><p>Loading changelog…</p></div>
+    <button type="button" class="link more" id="clogMore" hidden>Show full changelog</button></div>
+  </div>`;
+}
+
+// Tiny, safe markdown: everything is escaped first; only headings, bullets, bold and links become formatting.
+function mdLite(md) {
+  const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (_, a, u) => `<a href="${u}" target="_blank" rel="noopener">${a}</a>`).replace(/`([^`]+)`/g, '<code>$1</code>');
+  let out = '', list = false;
+  for (const raw of String(md || '').replace(/\r/g, '').split('\n')) {
+    const line = raw.trim();
+    const li = line.match(/^[-*+]\s+(.*)/);
+    if (li) { if (!list) { out += '<ul>'; list = true; } out += `<li>${inline(li[1])}</li>`; continue; }
+    if (list) { out += '</ul>'; list = false; }
+    if (!line) continue;
+    const h = line.match(/^#{1,6}\s+(.*)/);
+    out += h ? `<h5>${inline(h[1])}</h5>` : `<p>${inline(line)}</p>`;
+  }
+  if (list) out += '</ul>';
+  return out || '<p>No changelog written for this version.</p>';
+}
+
+const clogCache = {};
+async function loadChangelog(m) {
+  const box = $('#clog'), more = $('#clogMore');
+  if (!box || !m.builds || !m.builds[0]) return;
+  const id = m.builds[0].id;
+  try {
+    clogCache[id] ??= (await getJSON(`${API}/version/${id}`)).changelog || '';
+    if (!$('#clog') || $('#clog') !== box) return;
+    box.innerHTML = mdLite(clogCache[id]);
+    if (box.scrollHeight > box.clientHeight + 8) {
+      more.hidden = false;
+      more.addEventListener('click', () => { box.classList.toggle('full'); more.textContent = box.classList.contains('full') ? 'Show less' : 'Show full changelog'; });
+    }
+  } catch { box.innerHTML = '<p>Couldn\'t load the changelog right now.</p>'; }
+}
+
+// Step to the previous/next mod in the order the wall currently shows.
+function stepMod(d) {
+  const order = visible().filter(m => !m.missing);
+  const cur = decodeURIComponent(location.hash.slice(1));
+  const i = order.findIndex(m => m.key === cur);
+  if (i < 0 || order.length < 2) return;
+  const next = order[(i + d + order.length) % order.length];
+  const inner = $('#dlg .dlg-in');
+  inner.classList.add('swap');
+  setTimeout(() => { openMod(next.key); inner.scrollTop = 0; inner.classList.remove('swap'); }, calm.matches ? 0 : 220);
+}
+
+// Copy text with a short confirmation on the button; falls back to selecting the text if blocked.
+async function copy(text, btn, done) {
+  const old = btn.textContent;
+  try { await navigator.clipboard.writeText(text); btn.textContent = done; }
+  catch { prompt('Copy this:', text); }
+  setTimeout(() => { btn.textContent = old; }, 1600);
 }
 
 function openFromHash() { const k = decodeURIComponent(location.hash.slice(1)); if (k) openMod(k); }
@@ -521,7 +655,19 @@ for (const [t, p] of PANELS) $(t).addEventListener('click', () => {
   closePanels();
   $(t).setAttribute('aria-expanded', String(open)); $(p).classList.toggle('open', open); $(p).inert = !open;
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dlg.open) closePanels(); });
+document.addEventListener('keydown', e => {
+  const typing = /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName);
+  if (e.key === 'Escape' && !dlg.open) { closePanels(); if (document.activeElement === $('#q')) $('#q').blur(); }
+  if (e.key === '/' && !typing && !dlg.open) { e.preventDefault(); $('#bar').scrollIntoView({block: 'start'}); $('#q').focus(); }
+  if (dlg.open && !typing) {
+    if (e.key === '[' || e.key === ',') stepMod(-1);
+    if (e.key === ']' || e.key === '.') stepMod(1);
+    const strip = dlg.querySelector('.big .strip');
+    if (strip && document.activeElement !== strip && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+      e.preventDefault(); strip.dispatchEvent(new KeyboardEvent('keydown', {key: e.key}));
+    }
+  }
+});
 document.addEventListener('click', e => { if (!e.target.closest('#bar')) closePanels(); });
 
 const update = fn => { fn(); save(); smooth(() => { setupControls(); render(); }); };
@@ -537,6 +683,7 @@ let qt;
 $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value; smooth(() => render()); }, 160); });
 $('#pv').addEventListener('change', e => update(() => { state.pv = e.target.value; }));
 $('#pl').addEventListener('change', e => update(() => { state.pl = e.target.value; }));
+$('#pcopy').addEventListener('click', e => copy(packText(), e.currentTarget, 'Copied'));
 $('#pclear').addEventListener('click', () => update(() => { state.pv = state.pl = ''; }));
 $('#best').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; update(() => { state.pv = b.dataset.v; state.pl = b.dataset.l; }); });
 
