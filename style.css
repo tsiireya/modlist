@@ -97,7 +97,7 @@ select option{background:#1a171b}
 .kick{font-size:12px;color:var(--soft);display:flex;align-items:center;gap:7px;letter-spacing:.02em}
 .kick i{width:6px;height:6px;border-radius:50%}
 .name{pointer-events:auto;cursor:pointer;width:fit-content;max-width:100%}
-.name h3{font-size:clamp(34px,3.4vw,44px)}
+.name h3{font-family:Figtree,system-ui,sans-serif;font-weight:600;letter-spacing:-.025em;line-height:1.05;font-size:clamp(26px,2.5vw,32px)}
 .name:hover h3{color:var(--blush)}
 .name h3{transition:color .4s var(--ease)}
 .logo{display:block;max-height:68px;max-width:min(78%,340px);width:auto;height:auto;object-fit:contain;object-position:left bottom;filter:drop-shadow(0 6px 18px rgba(0,0,0,.55));transition:transform .6s var(--slow)}
@@ -142,7 +142,7 @@ dialog.in::backdrop{background:rgba(6,5,7,.78);backdrop-filter:blur(10px);-webki
 .big .scrim{height:55%}
 .big .title{position:absolute;left:0;bottom:0;right:0;padding:0 32px 26px;z-index:1;pointer-events:none}
 .big .title .kick{margin-bottom:10px}
-.big h2{font-size:clamp(44px,6vw,80px)}
+.big h2{font-family:Figtree,system-ui,sans-serif;font-weight:600;letter-spacing:-.035em;line-height:1;font-size:clamp(36px,4.6vw,58px)}
 .big .logo{max-height:96px;max-width:min(70%,460px)}
 .big .title p{margin:12px 0 0;color:var(--soft);max-width:60ch}
 .close{position:absolute;top:16px;right:16px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(14,12,15,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .5s var(--slow),background .3s}
