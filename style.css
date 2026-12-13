@@ -19,22 +19,14 @@ a{color:inherit}
 
 /* ---------- hero ---------- */
 .hero{position:relative;height:min(78vh,760px);min-height:440px;display:flex;align-items:flex-end;overflow:hidden}
-.slides{position:absolute;inset:0}
-.slide{position:absolute;inset:0;background:#141215 center/cover no-repeat;opacity:0;transform:scale(1.1);transition:opacity 1.8s var(--ease),transform 9s linear}
-.slide.on{opacity:1;transform:scale(1)}
+.hero{background:#1a1418 url("media/hero.jpg") center/cover no-repeat}
+.hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.6s var(--ease),transform 12s var(--slow)}
+.hero-vid.on{opacity:1;transform:none}
 .hero-shade{position:absolute;inset:0;background:
-  linear-gradient(0deg,var(--bg) 0%,rgba(11,10,12,.78) 26%,rgba(11,10,12,.18) 62%,rgba(11,10,12,.5) 100%),
-  radial-gradient(120% 80% at 0% 100%,rgba(11,10,12,.75),transparent 60%)}
+  linear-gradient(0deg,var(--bg) 0%,rgba(11,10,12,.62) 20%,rgba(11,10,12,.06) 52%,rgba(11,10,12,.22) 100%),
+  radial-gradient(90% 60% at 0% 100%,rgba(11,10,12,.5),transparent 65%)}
 .hero-in{position:relative;padding:0 var(--pad) clamp(40px,7vh,72px);width:100%}
 .hero h1{font-size:clamp(56px,10vw,132px);line-height:.92;opacity:0;transform:translateY(24px);filter:blur(8px);animation:rise 1.4s var(--slow) .15s forwards}
-.now{margin-top:22px;display:inline-grid;grid-template-columns:auto auto;gap:2px 12px;align-items:baseline;background:none;border:0;padding:0;cursor:pointer;text-align:left;opacity:0;animation:rise 1.2s var(--slow) .5s forwards}
-.now-label{font-size:12px;color:var(--dim);letter-spacing:.04em}
-.now-name{font-family:"Instrument Serif",serif;font-style:italic;font-size:22px;color:var(--ink);transition:opacity .5s var(--ease)}
-.now:hover .now-name{color:var(--blush)}
-.now-bar{grid-column:1/-1;height:1px;background:var(--line2);margin-top:8px;width:180px;overflow:hidden}
-.now-bar i{display:block;height:100%;width:100%;background:var(--blush);transform-origin:left;transform:scaleX(0)}
-.now-bar i.run{animation:prog 7s linear forwards}
-@keyframes prog{to{transform:scaleX(1)}}
 @keyframes rise{to{opacity:1;transform:none;filter:none}}
 
 /* ---------- floating bar ---------- */
@@ -93,7 +85,9 @@ select option{background:#1a171b}
 .strip{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:pointer}
 .strip::-webkit-scrollbar{display:none}
 .strip>*{flex:0 0 100%;scroll-snap-align:start;height:100%;overflow:hidden}
-.strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.6s var(--slow)}
+.sl{background:#151316 center/cover no-repeat}
+.strip img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .7s var(--ease),transform 1.6s var(--slow)}
+.strip img.ok,.noshot img{opacity:1}
 .card:hover .strip img{transform:scale(1.045)}
 .noshot{display:grid;place-items:center;background:radial-gradient(circle at 50% 36%,color-mix(in srgb,var(--c) 50%,#000),#0c0b0d 72%)}
 .noshot img{width:28%;aspect-ratio:1;height:auto;object-fit:contain;filter:drop-shadow(0 12px 30px #000)}
@@ -144,6 +138,7 @@ dialog.in::backdrop{background:rgba(6,5,7,.78);backdrop-filter:blur(10px);-webki
 .big{position:relative;aspect-ratio:16/9;background:#060507}
 .big .strip{cursor:default}
 .big .strip img{object-fit:cover}
+.big .sl{background-color:#060507}
 .big .scrim{height:55%}
 .big .title{position:absolute;left:0;bottom:0;right:0;padding:0 32px 26px;z-index:1;pointer-events:none}
 .big .title .kick{margin-bottom:10px}
@@ -190,6 +185,5 @@ dialog.in::backdrop{background:rgba(6,5,7,.78);backdrop-filter:blur(10px);-webki
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .hero h1,.now{opacity:1;transform:none;filter:none}
-  .card.pre{opacity:1;transform:none;filter:none}
+  .hero h1,  .card.pre{opacity:1;transform:none;filter:none}
 }

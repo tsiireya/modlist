@@ -140,38 +140,19 @@ async function loadBuilds() {
 }
 
 /* ---------- hero ---------- */
-// Slow crossfading slideshow of screenshots from the collection.
+// Banner video: fades in once it's actually playing, stays a still picture for reduced motion,
+// and pauses while scrolled out of sight to save battery.
 function hero() {
-  const pool = mods.filter(m => m.shots && m.shots.length).sort(() => Math.random() - .5);
-  if (!pool.length) return;
-  const picks = [];
-  for (let round = 0; picks.length < 6 && round < 3; round++)
-    for (const m of pool) if (m.shots[round] && picks.length < 6) picks.push({m, s: m.shots[round]});
-  const box = $('#slides'), now = $('#now'), name = $('#nowName'), bar = $('#nowBar');
-  box.innerHTML = picks.map(() => '<div class="slide"></div>').join('');
-  const els = [...box.children];
-  let i = -1, timer;
-  const show = k => {
-    const p = picks[k], el = els[k];
-    const go = () => {
-      els.forEach(x => x.classList.remove('on'));
-      void el.offsetWidth;
-      el.classList.add('on');
-      name.style.opacity = 0;
-      setTimeout(() => { name.textContent = p.m.title; name.style.opacity = 1; }, 350);
-      now.dataset.key = p.m.key;
-      now.hidden = false;
-      bar.classList.remove('run'); void bar.offsetWidth; if (picks.length > 1) bar.classList.add('run');
-    };
-    if (el.dataset.ready) return go();
-    const img = new Image();
-    img.onload = () => { el.style.backgroundImage = `url("${p.s.full.replace(/"/g, '%22')}")`; el.dataset.ready = 1; go(); };
-    img.onerror = () => next();
-    img.src = p.s.full;
-  };
-  const next = () => { i = (i + 1) % picks.length; show(i); clearTimeout(timer); if (picks.length > 1) timer = setTimeout(next, 7000); };
-  next();
-  document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else if (picks.length > 1) timer = setTimeout(next, 7000); });
+  const v = $('#heroVid');
+  if (!v) return;
+  if (calm.matches) { v.removeAttribute('autoplay'); v.pause(); v.classList.add('on'); return; }
+  const show = () => v.classList.add('on');
+  if (!v.paused && v.readyState > 2) show();
+  v.addEventListener('playing', show, {once: true});
+  v.play()?.catch?.(() => {});
+  if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => {
+    if (en.isIntersecting) v.play()?.catch?.(() => {}); else v.pause();
+  }).observe(v);
 }
 
 /* ---------- planner logic ---------- */
@@ -259,7 +240,8 @@ function activePills() {
 function shotsHTML(m, big) {
   const shots = big ? m.shots : m.shots.slice(0, 8);
   const items = shots.length
-    ? shots.map((s, i) => `<img src="${esc(big ? s.full : s.s)}" alt="${esc(s.t || m.title + ' screenshot ' + (i + 1))}" loading="lazy" decoding="async">`).join('')
+    // Small preview shows instantly underneath; the full-resolution original fades in over it when needed.
+    ? shots.map((s, i) => `<div class="sl" style="background-image:url(&quot;${esc(s.s)}&quot;)"><img data-hi="${esc(s.full)}" alt="${esc(s.t || m.title + ' screenshot ' + (i + 1))}" decoding="async"></div>`).join('')
     : `<div class="noshot">${m.icon ? `<img src="${esc(m.icon)}" alt="">` : ''}</div>`;
   const multi = shots.length > 1;
   return `<div class="strip" tabindex="${multi ? 0 : -1}" aria-label="${esc(m.title)} pictures">${items}</div>
@@ -360,6 +342,19 @@ function render(keepScroll, first) {
     if (first || pending.has(c.dataset.key)) { c.classList.add('pre'); revealer.observe(c); }
 }
 
+// Load the sharp original for picture i (and its neighbours) only when it's about to be seen.
+function hydrate(strip, i) {
+  for (const j of [i, i + 1, i - 1]) {
+    const img = strip.children[j]?.querySelector('img[data-hi]');
+    if (!img || img.getAttribute('src')) continue;
+    img.onload = () => img.classList.add('ok');
+    img.src = img.dataset.hi;
+  }
+}
+const hiObs = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+  for (const en of entries) if (en.isIntersecting) { hiObs.unobserve(en.target); hydrate(en.target, 0); }
+}, {rootMargin: '200px'}) : null;
+
 function wireStrips(root) {
   for (const strip of root.querySelectorAll('.strip')) {
     const box = strip.parentElement;
@@ -371,7 +366,9 @@ function wireStrips(root) {
     const mark = i => {
       dots.forEach((d, j) => d.classList.toggle('on', i === j));
       thumbs.forEach((t, j) => t.classList.toggle('on', i === j));
+      hydrate(strip, i);
     };
+    if (box.closest('dialog') || !hiObs) hydrate(strip, 0); else hiObs.observe(strip);
     // Arrows glide the strip with our own eased animation and always land exactly on a whole picture.
     // Native snapping is paused while we move it, so the two can never fight and leave it half-way.
     let cur = 0, moving = false, raf = 0, settle;
@@ -510,7 +507,6 @@ dlg.addEventListener('cancel', e => { e.preventDefault(); closeDlg(); });
 dlg.addEventListener('close', () => { dlg.classList.remove('in'); history.replaceState(null, '', location.pathname + location.search); });
 dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
 window.addEventListener('hashchange', openFromHash);
-$('#now').addEventListener('click', e => openMod(e.currentTarget.dataset.key));
 
 $('#wall').addEventListener('click', e => {
   if (e.target.closest('.arrow')) return;

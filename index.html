@@ -9,15 +9,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="preload" as="image" href="media/hero.jpg">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header class="hero" id="hero">
-  <div class="slides" id="slides"></div>
+  <video class="hero-vid" id="heroVid" autoplay muted loop playsinline preload="auto" poster="media/hero.jpg" aria-hidden="true">
+    <source src="media/hero.webm" type="video/webm">
+    <source src="media/hero.mp4" type="video/mp4">
+  </video>
   <div class="hero-shade"></div>
   <div class="hero-in">
     <h1>tsiireya's <em>modlist</em></h1>
-    <button type="button" class="now" id="now" hidden><span class="now-label">Now showing</span><span class="now-name" id="nowName"></span><span class="now-bar"><i id="nowBar"></i></span></button>
   </div>
 </header>
 
@@ -64,6 +67,6 @@
 
 <dialog id="dlg"><div class="dlg-in" id="dlgBody"></div></dialog>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
