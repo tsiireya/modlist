@@ -25,7 +25,7 @@ const CAT_MAP = [
 ];
 const LOADERS = {fabric:'Fabric', neoforge:'NeoForge', forge:'Forge', quilt:'Quilt'};
 const STATUS = {loved:'Loved', 'want-to-try':'Want to try', played:'Played', broken:'Caused issues'};
-const SORTS = {added:'Newest added', name:'Name', updated:'Recently updated', downloads:'Most downloaded'};
+const SORTS = {downloads:'Most popular', updated:'Recently updated', added:'Newest added', name:'Name'};
 
 const isRelease = v => /^\d+\.\d+(\.\d+)?$/.test(v);
 const vcmp = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number);
@@ -41,8 +41,9 @@ const hex = n => n == null ? null : '#' + n.toString(16).padStart(6, '0');
 
 let mods = [];
 const depNames = {};
-const state = {q:'', cat:'', loader:'', status:'', sort:'added', pv:'', pl:''};
+const state = {q:'', cat:'', loader:'', status:'', sort:'downloads', pv:'', pl:''};
 try { Object.assign(state, JSON.parse(localStorage.getItem('modlist-ui') || '{}')); } catch {}
+state.sort = 'downloads';   // always open sorted by most popular
 state.q = '';
 const save = () => { try { localStorage.setItem('modlist-ui', JSON.stringify(state)); } catch {} };
 
