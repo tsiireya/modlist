@@ -52,14 +52,18 @@ function pickCat(cats, type) {
   return 'misc';
 }
 
+const cfLinks = v => !v ? [] : (Array.isArray(v) ? v : [v]).map(x => typeof x === 'string' ? {url: x} : x);
+const galleryOf = e => (e.gallery || []).map(u => ({s: u, full: u, t: ''}));
+
 function fromModrinth(p, e, order) {
   const shots = [...(p.gallery || [])].sort((a, b) => (b.featured - a.featured) || (a.ordering - b.ordering))
     .map(g => ({s: g.url, full: g.raw_url || g.url, t: g.title || ''}));
+  if (!shots.length) shots.push(...galleryOf(e));   // no Modrinth screenshots: use pictures we picked by hand
   return {
     key: p.slug, src: 'modrinth', id: p.id, slug: p.slug, title: p.title, summary: e.summary || p.description,
     icon: p.icon_url, logo: e.logo, shots, loaders: p.loaders.filter(l => LOADERS[l]), versions: sortV(p.game_versions),
     cat: e.category || pickCat([...p.categories, ...(p.additional_categories || [])], p.project_type),
-    status: e.status, note: e.note, order, url: `https://modrinth.com/${p.project_type}/${p.slug}`, cf: e.curseforge,
+    status: e.status, note: e.note, order, url: `https://modrinth.com/${p.project_type}/${p.slug}`, cf: cfLinks(e.curseforge),
     source: p.source_url, wiki: p.wiki_url, downloads: p.downloads, updated: new Date(p.updated),
     side: {client: p.client_side, server: p.server_side}, color: hex(p.color), builds: null,
   };
@@ -70,9 +74,9 @@ function fromManual(e, order) {
   const vers = builds ? builds.flatMap(b => b.gv) : e.versions || [];
   return {
     key: e.slug || e.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'), src: 'manual', slug: e.slug, title: e.title,
-    summary: e.summary, icon: e.icon, logo: e.logo, shots: (e.gallery || []).map(u => ({s: u, full: u, t: ''})),
+    summary: e.summary, icon: e.icon, logo: e.logo, shots: galleryOf(e), cfw: e.cfwidget, mr: e.modrinthPage, mrNote: e.modrinthNote,
     loaders: e.loaders || [...new Set((e.builds || []).map(b => b.loader))], versions: sortV(vers),
-    cat: e.category || 'misc', status: e.status, note: e.note, order, url: e.curseforge || e.url, cf: e.curseforge,
+    cat: e.category || 'misc', status: e.status, note: e.note, order, url: cfLinks(e.curseforge)[0]?.url || e.url, cf: cfLinks(e.curseforge),
     downloads: e.downloads, updated: e.updated ? new Date(e.updated) : null, checked: e.checked,
     side: e.side ? {client: e.side === 'server' ? 'unsupported' : 'required', server: e.side === 'client' ? 'unsupported' : 'required'} : null,
     color: e.color || null, builds, requires: e.requires || [], conflicts: e.conflicts || [],
@@ -110,6 +114,35 @@ async function load() {
   render(false, true);
   openFromHash();
   loadBuilds();
+  loadCurseForge();
+}
+
+// For mods whose up-to-date home is CurseForge: pull recent files, dates and downloads live,
+// layered over the full version history stored in mods.json. Falls back quietly to the stored info.
+const CF_LOADERS = {Forge: 'forge', NeoForge: 'neoforge', Fabric: 'fabric', Quilt: 'quilt'};
+async function loadCurseForge() {
+  const list = mods.filter(m => m.cfw);
+  if (!list.length) return;
+  await Promise.all(list.map(async m => {
+    try {
+      const d = await getJSON(`https://api.cfwidget.com/minecraft/mc-mods/${encodeURIComponent(m.cfw)}`);
+      const files = [...new Map([...(d.files || []), ...Object.values(d.versions || {}).flat()].map(f => [f.id, f])).values()]
+        .sort((a, b) => new Date(b.uploaded_at) - new Date(a.uploaded_at));
+      if (!files.length) return;
+      const rel = files.map(f => ({num: f.display.replace(/\.jar$/i, '').replace(/^.*?\d+\.\d+(?:\.\d+)?-(?=\d)/, ''), type: f.type, date: new Date(f.uploaded_at),
+        loaders: f.versions.map(t => CF_LOADERS[t]).filter(Boolean), gv: f.versions.filter(isRelease), deps: []}));
+      m.releases = rel;
+      m.builds = [...(m.builds || []), ...rel];
+      m.loaders = [...new Set([...m.loaders, ...rel.flatMap(r => r.loaders)])];
+      m.versions = sortV([...m.versions, ...rel.flatMap(r => r.gv)]);
+      m.updated = rel[0].date;
+      m.downloads = d.downloads?.total || m.downloads;
+      m.cfLive = true;
+    } catch (e) { console.warn(e); }
+  }));
+  setupControls();
+  render(true);
+  if ($('#dlg').open) openMod(decodeURIComponent(location.hash.slice(1)));
 }
 
 // Flag mods that published an update since this browser last opened the page.
@@ -200,7 +233,7 @@ function packInfo(m, v, l, others) {
     if (d.type === 'required' && n) needs.push({...n, have: others.has(d.id)});
     if (d.type === 'incompatible' && others.has(d.id)) clashes.push(others.get(d.id).title);
   }
-  if (m.src === 'manual') { for (const r of m.requires) needs.push({title: r}); for (const c of m.conflicts) clashes.push(c); }
+  if (m.src === 'manual') { for (const r of m.requires) needs.push(typeof r === 'string' ? {title: r} : {type: 'mod', ...r}); for (const c of m.conflicts) clashes.push(c); }
   return {needs, clashes};
 }
 
@@ -223,9 +256,9 @@ function packText() {
   const fits = mods.filter(m => !m.missing && fit(m, state.pv, state.pl).ok);
   const ids = new Map(fits.filter(m => m.id).map(m => [m.id, m]));
   const extra = new Map();
-  for (const m of fits) for (const n of packInfo(m, state.pv, state.pl, ids).needs) if (!n.have) extra.set(n.title, n.slug ? `https://modrinth.com/${n.type || 'mod'}/${n.slug}` : '');
+  for (const m of fits) for (const n of packInfo(m, state.pv, state.pl, ids).needs) if (!n.have) { const k = (n.slug || n.title).toLowerCase(); if (!extra.has(k)) extra.set(k, [n.title, n.slug ? `https://modrinth.com/${n.type || 'mod'}/${n.slug}` : '']); }
   return [`Minecraft ${planLabel()} pack (${fits.length} mods)`, '', ...fits.map(m => `- ${m.title}: ${m.url}`),
-    ...(extra.size ? ['', 'Also needed:', ...[...extra].map(([t, u]) => `- ${t}${u ? ': ' + u : ''}`)] : [])].join('\n');
+    ...(extra.size ? ['', 'Also needed:', ...[...extra.values()].map(([t, u]) => `- ${t}${u ? ': ' + u : ''}`)] : [])].join('\n');
 }
 
 function setupPlanner() {
@@ -520,7 +553,8 @@ function openMod(key) {
       ${updatesHTML(m)}
       <div class="links">
         ${m.src === 'modrinth' ? `<a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">Open on Modrinth</a>` : ''}
-        ${m.cf ? `<a class="btn ${m.src === 'modrinth' ? 'alt' : ''}" href="${esc(m.cf)}" target="_blank" rel="noopener">Open on CurseForge</a>` : ''}
+        ${m.cf.map((c, i) => `<a class="btn ${m.src === 'modrinth' || i ? 'alt' : ''}" href="${esc(c.url)}" target="_blank" rel="noopener">Open on CurseForge${c.label ? ` (${esc(c.label)})` : ''}</a>`).join('')}
+        ${m.mr ? `<a class="btn alt" href="${esc(m.mr)}" target="_blank" rel="noopener">Modrinth${m.mrNote ? ` (${esc(m.mrNote)})` : ''}</a>` : ''}
         ${m.source ? `<a class="btn alt" href="${esc(m.source)}" target="_blank" rel="noopener">Source</a>` : ''}
         ${m.wiki ? `<a class="btn alt" href="${esc(m.wiki)}" target="_blank" rel="noopener">Wiki</a>` : ''}
         <button class="btn alt" type="button" id="copyLink">Copy link</button>
@@ -549,17 +583,17 @@ function openMod(key) {
 
 // Release history and the latest changelog, newest first.
 function updatesHTML(m) {
-  if (m.src !== 'modrinth') return m.checked ? `<div class="box"><h4>Updates</h4><p>Info last checked by hand on ${esc(m.checked)}. Open the mod page for the newest version.</p></div>` : '';
+  if (m.src !== 'modrinth' && !m.cfLive) return m.checked ? `<div class="box"><h4>Updates</h4><p>Info last checked by hand on ${esc(m.checked)}. Open the mod page for the newest version.</p></div>` : '';
   if (!m.builds) return `<div class="box"><h4>Updates</h4><p>Checking…</p></div>`;
   // One row per version number, even when it was published separately for each loader.
   const groups = [];
-  for (const b of m.builds) {
+  for (const b of (m.releases || m.builds)) {
     const g = groups.find(x => x.num === b.num);
     if (g) { g.loaders = [...new Set([...g.loaders, ...b.loaders])]; g.gv = [...g.gv, ...b.gv]; }
     else groups.push({...b, loaders: [...b.loaders], gv: [...b.gv]});
   }
   const rel = groups.slice(0, 6);
-  const latest = m.builds[0];
+  const latest = (m.releases || m.builds)[0];
   const d = daysSince(m.updated);
   const pulse = d < 14 ? 'Recently updated' : d > 365 ? 'No updates in over a year, so it may be finished or paused' : 'Actively maintained';
   return `<div class="box updates"><h4>Updates</h4>
@@ -570,8 +604,8 @@ function updatesHTML(m) {
       <span class="rn">${esc(b.num)}${b.type !== 'release' ? ` <em class="rt">${esc(b.type)}</em>` : ''}</span>
       <span class="rm">${loaderLine(b.loaders.filter(l => LOADERS[l]))} <span>${esc(range(sortV(b.gv)))}</span></span>
     </li>`).join('')}</ol>
-    <div class="clog-wrap"><h4>What's new in ${esc(latest ? latest.num : '')}</h4><div class="clog" id="clog"><p>Loading changelog…</p></div>
-    <button type="button" class="link more" id="clogMore" hidden>Show full changelog</button></div>
+    ${m.cfLive ? `<p class="pulse">Live from CurseForge. Changelogs are on its <a href="${esc(m.url)}/files" target="_blank" rel="noopener">files page</a>.</p>` : `<div class="clog-wrap"><h4>What's new in ${esc(latest ? latest.num : '')}</h4><div class="clog" id="clog"><p>Loading changelog…</p></div>
+    <button type="button" class="link more" id="clogMore" hidden>Show full changelog</button></div>`}
   </div>`;
 }
 
@@ -595,7 +629,7 @@ function mdLite(md) {
 const clogCache = {};
 async function loadChangelog(m) {
   const box = $('#clog'), more = $('#clogMore');
-  if (!box || !m.builds || !m.builds[0]) return;
+  if (!box || !m.builds || !m.builds[0] || !m.builds[0].id) return;
   const id = m.builds[0].id;
   try {
     clogCache[id] ??= (await getJSON(`${API}/version/${id}`)).changelog || '';

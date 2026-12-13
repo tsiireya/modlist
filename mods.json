@@ -1,7 +1,94 @@
 {
   "mods": [
-    {"modrinth": "mystics-biomes", "curseforge": "https://www.curseforge.com/minecraft/mc-mods/mystics-biomes", "logo": "https://i.imgur.com/Y4bgOJ2.png"},
-    {"modrinth": "critters-and-companions", "curseforge": "https://www.curseforge.com/minecraft/mc-mods/critters-and-companions", "logo": "https://i.imgur.com/THxDIWa.png"},
-    {"modrinth": "cobblemon", "curseforge": "https://www.curseforge.com/minecraft/mc-mods/cobblemon", "category": "mobs", "logo": "https://gitlab.com/cable-mc/cobblemon-assets/-/raw/master/graphics/cobblemon_logomark_logotype.png"}
+    {
+      "modrinth": "mystics-biomes",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/mystics-biomes",
+      "logo": "https://i.imgur.com/Y4bgOJ2.png"
+    },
+    {
+      "modrinth": "critters-and-companions",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/critters-and-companions",
+      "logo": "https://i.imgur.com/THxDIWa.png"
+    },
+    {
+      "modrinth": "cobblemon",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/cobblemon",
+      "category": "mobs",
+      "logo": "https://gitlab.com/cable-mc/cobblemon-assets/-/raw/master/graphics/cobblemon_logomark_logotype.png"
+    },
+    {
+      "modrinth": "lootr",
+      "curseforge": [
+        {
+          "label": "Forge & NeoForge",
+          "url": "https://www.curseforge.com/minecraft/mc-mods/lootr"
+        },
+        {
+          "label": "Fabric",
+          "url": "https://www.curseforge.com/minecraft/mc-mods/lootr-fabric"
+        }
+      ]
+    },
+    {
+      "modrinth": "mermod",
+      "curseforge": [
+        {
+          "label": "Fabric",
+          "url": "https://www.curseforge.com/minecraft/mc-mods/mermod-fabric"
+        },
+        {
+          "label": "NeoForge",
+          "url": "https://www.curseforge.com/minecraft/mc-mods/mermod-neoforge"
+        }
+      ],
+      "gallery": [
+        "https://user-images.githubusercontent.com/52404366/189512244-52377ec0-6605-4202-823b-bcd32da08e1d.png"
+      ]
+    },
+    {
+      "slug": "swem",
+      "title": "Star Worm Equestrian",
+      "cfwidget": "swem",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/swem",
+      "modrinthPage": "https://modrinth.com/mod/swem",
+      "modrinthNote": "outdated",
+      "summary": "Upgrading everything Minecraft equestrian, in our love for horses.",
+      "icon": "https://media.forgecdn.net/avatars/thumbnails/896/453/256/256/638341525053284654.png",
+      "gallery": [
+        "https://wiki.swequestrian.com/uploads/images/gallery/2026-11/scaled-1680-/gl6image.png",
+        "https://wiki.swequestrian.com/uploads/images/gallery/2026-11/scaled-1680-/b9Mimage.png",
+        "https://wiki.swequestrian.com/uploads/images/gallery/2026-11/scaled-1680-/9azimage.png"
+      ],
+      "category": "mobs",
+      "side": "both",
+      "checked": "2026-12-13",
+      "builds": [
+        {
+          "loader": "forge",
+          "versions": [
+            "1.16.5",
+            "1.18.2",
+            "1.20.1"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "versions": [
+            "1.20.1",
+            "1.21.1"
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "title": "GeckoLib",
+          "slug": "geckolib"
+        },
+        {
+          "title": "playerAnimator",
+          "slug": "playeranimator"
+        }
+      ]
+    }
   ]
 }
