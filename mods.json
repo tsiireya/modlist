@@ -89,6 +89,12 @@
           "slug": "playeranimator"
         }
       ]
+    },
+    {
+      "modrinth": "book-of-dragons",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/book-of-dragons",
+      "logo": "media/book-of-dragons-logo.png",
+      "category": "mobs"
     }
   ]
 }
