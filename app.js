@@ -377,7 +377,8 @@ function visible() {
     added: (a, b) => b.order - a.order,
     name: (a, b) => a.title.localeCompare(b.title),
     updated: (a, b) => (b.updated || 0) - (a.updated || 0),
-    downloads: (a, b) => (b.downloads || 0) - (a.downloads || 0),
+    // Mods with a proper logo lead (it looks nicer on landing), then most downloaded first.
+    downloads: (a, b) => (!!b.logo - !!a.logo) || (b.downloads || 0) - (a.downloads || 0),
   }[state.sort] || (() => 0));
   if (planOn()) return [...list.filter(m => fit(m, state.pv, state.pl).ok), ...list.filter(m => !fit(m, state.pv, state.pl).ok)];
   return list;
