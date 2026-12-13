@@ -34,7 +34,8 @@ const sortV = arr => [...new Set(arr.filter(isRelease))].sort(vcmp);
 const range = vs => !vs.length ? 'no release versions' : vs.length === 1 ? vs[0] : `${vs[0]} – ${vs[vs.length-1]}`;
 const ago = d => { if (!d) return ''; const days = Math.floor((Date.now() - d) / 864e5);
   if (days < 1) return 'today'; if (days < 2) return 'yesterday'; if (days < 30) return `${days} days ago`;
-  if (days < 365) return `${Math.floor(days/30)} months ago`; return `${Math.floor(days/365)} years ago`; };
+  const mo = Math.floor(days/30), yr = Math.floor(days/365);
+  if (days < 365) return mo === 1 ? '1 month ago' : `${mo} months ago`; return yr === 1 ? '1 year ago' : `${yr} years ago`; };
 const num = n => n >= 1e6 ? (n/1e6).toFixed(1).replace('.0','') + 'M' : n >= 1e3 ? Math.round(n/1e3) + 'k' : String(n || 0);
 const hex = n => n == null ? null : '#' + n.toString(16).padStart(6, '0');
 
@@ -56,7 +57,7 @@ function fromModrinth(p, e, order) {
     .map(g => ({s: g.url, full: g.raw_url || g.url, t: g.title || ''}));
   return {
     key: p.slug, src: 'modrinth', id: p.id, slug: p.slug, title: p.title, summary: e.summary || p.description,
-    icon: p.icon_url, shots, loaders: p.loaders.filter(l => LOADERS[l]), versions: sortV(p.game_versions),
+    icon: p.icon_url, logo: e.logo, shots, loaders: p.loaders.filter(l => LOADERS[l]), versions: sortV(p.game_versions),
     cat: e.category || pickCat([...p.categories, ...(p.additional_categories || [])], p.project_type),
     status: e.status, note: e.note, order, url: `https://modrinth.com/${p.project_type}/${p.slug}`, cf: e.curseforge,
     source: p.source_url, wiki: p.wiki_url, downloads: p.downloads, updated: new Date(p.updated),
@@ -69,7 +70,7 @@ function fromManual(e, order) {
   const vers = builds ? builds.flatMap(b => b.gv) : e.versions || [];
   return {
     key: e.slug || e.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'), src: 'manual', slug: e.slug, title: e.title,
-    summary: e.summary, icon: e.icon, shots: (e.gallery || []).map(u => ({s: u, full: u, t: ''})),
+    summary: e.summary, icon: e.icon, logo: e.logo, shots: (e.gallery || []).map(u => ({s: u, full: u, t: ''})),
     loaders: e.loaders || [...new Set((e.builds || []).map(b => b.loader))], versions: sortV(vers),
     cat: e.category || 'misc', status: e.status, note: e.note, order, url: e.curseforge || e.url, cf: e.curseforge,
     downloads: e.downloads, updated: e.updated ? new Date(e.updated) : null, checked: e.checked,
@@ -87,7 +88,7 @@ async function getJSON(url) {
 async function load() {
   let list;
   try { list = (await getJSON('mods.json?' + Date.now())).mods || []; }
-  catch (e) { $('#tagline').textContent = 'Could not load the mod list.'; return; }
+  catch (e) { $('#empty').hidden = false; $('#empty').innerHTML = '<h2>Could not load the mod list</h2>'; return; }
   const mr = list.filter(e => e.modrinth);
   const found = {};
   for (let i = 0; i < mr.length; i += 80) {
@@ -105,7 +106,7 @@ async function load() {
   });
   hero();
   setupControls();
-  render();
+  render(false, true);
   openFromHash();
   loadBuilds();
 }
@@ -139,24 +140,38 @@ async function loadBuilds() {
 }
 
 /* ---------- hero ---------- */
+// Slow crossfading slideshow of screenshots from the collection.
 function hero() {
-  const withShots = mods.filter(m => m.shots && m.shots.length);
-  const n = mods.length;
-  const ls = Object.keys(LOADERS).filter(l => mods.some(m => m.loaders.includes(l))).map(l => LOADERS[l]);
-  const vs = allVersions();
-  $('#tagline').textContent = n
-    ? `${n} mod${n === 1 ? '' : 's'} I love, across ${ls.join(', ')}${vs.length ? `, from ${vs[vs.length-1]} to ${vs[0]}` : ''}.`
-    : 'Every mod I love, on every loader and version.';
-  if (!withShots.length) return;
-  const m = withShots[Math.floor(Math.random() * withShots.length)];
-  const s = m.shots[0];
-  const img = new Image();
-  img.onload = () => { $('#heroBg').style.backgroundImage = `url("${s.full.replace(/"/g, '%22')}")`; };
-  img.src = s.full;
-  const f = $('#feat');
-  f.innerHTML = `Pictured: <b>${esc(m.title)}</b>`;
-  f.dataset.key = m.key;
-  f.hidden = false;
+  const pool = mods.filter(m => m.shots && m.shots.length).sort(() => Math.random() - .5);
+  if (!pool.length) return;
+  const picks = [];
+  for (let round = 0; picks.length < 6 && round < 3; round++)
+    for (const m of pool) if (m.shots[round] && picks.length < 6) picks.push({m, s: m.shots[round]});
+  const box = $('#slides'), now = $('#now'), name = $('#nowName'), bar = $('#nowBar');
+  box.innerHTML = picks.map(() => '<div class="slide"></div>').join('');
+  const els = [...box.children];
+  let i = -1, timer;
+  const show = k => {
+    const p = picks[k], el = els[k];
+    const go = () => {
+      els.forEach(x => x.classList.remove('on'));
+      void el.offsetWidth;
+      el.classList.add('on');
+      name.style.opacity = 0;
+      setTimeout(() => { name.textContent = p.m.title; name.style.opacity = 1; }, 350);
+      now.dataset.key = p.m.key;
+      now.hidden = false;
+      bar.classList.remove('run'); void bar.offsetWidth; if (picks.length > 1) bar.classList.add('run');
+    };
+    if (el.dataset.ready) return go();
+    const img = new Image();
+    img.onload = () => { el.style.backgroundImage = `url("${p.s.full.replace(/"/g, '%22')}")`; el.dataset.ready = 1; go(); };
+    img.onerror = () => next();
+    img.src = p.s.full;
+  };
+  const next = () => { i = (i + 1) % picks.length; show(i); clearTimeout(timer); if (picks.length > 1) timer = setTimeout(next, 7000); };
+  next();
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else if (picks.length > 1) timer = setTimeout(next, 7000); });
 }
 
 /* ---------- planner logic ---------- */
@@ -248,9 +263,22 @@ function shotsHTML(m, big) {
     : `<div class="noshot">${m.icon ? `<img src="${esc(m.icon)}" alt="">` : ''}</div>`;
   const multi = shots.length > 1;
   return `<div class="strip" tabindex="${multi ? 0 : -1}" aria-label="${esc(m.title)} pictures">${items}</div>
-    ${multi ? `<button class="arrow l" type="button" aria-label="Previous picture">‹</button><button class="arrow r" type="button" aria-label="Next picture">›</button>` : ''}
+    ${multi ? `<button class="arrow l" type="button" aria-label="Previous picture"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button><button class="arrow r" type="button" aria-label="Next picture"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>` : ''}
     ${multi && !big ? `<div class="dots">${shots.map((_, i) => `<span class="${i ? '' : 'on'}"></span>`).join('')}</div>` : ''}`;
 }
+
+// A mod's name: its logo artwork if it has one (falls back to text if the image fails), else icon + name.
+const nameHTML = (m, tag) => m.logo
+  ? `<img class="logo" src="${esc(m.logo)}" alt="${esc(m.title)}" data-title="${esc(m.title)}" data-tag="${tag}">`
+  : `<span class="titlebar">${m.icon ? `<img class="ico" src="${esc(m.icon)}" alt="" loading="lazy">` : ''}<${tag}>${esc(m.title)}</${tag}></span>`;
+document.addEventListener('error', e => {
+  const img = e.target;
+  if (img.classList?.contains('logo')) {
+    const h = document.createElement(img.dataset.tag || 'h3');
+    h.textContent = img.dataset.title;
+    img.replaceWith(h);
+  }
+}, true);
 
 const loaderLine = ls => `<span class="lds">${ls.map(l => `<span style="--lc:var(--${l})">${LOADERS[l]}</span>`).join('')}</span>`;
 
@@ -268,13 +296,13 @@ function cardHTML(m, others) {
     if (clashes.length) extra += `<p class="why">Clashes with ${esc(clashes.join(', '))}</p>`;
   }
   const c = CATS[m.cat];
-  return `<article class="card ${on && !f.ok ? 'off' : ''}" data-key="${esc(m.key)}" style="--c:${esc(m.color || c.c)}">
+  return `<article class="card ${on && !f.ok ? 'off' : ''}" data-key="${esc(m.key)}" style="--c:${esc(m.color || c.c)};view-transition-name:c-${esc(m.key.replace(/[^a-z0-9-]/gi, ''))}">
     ${shotsHTML(m, false)}
     ${m.status ? `<span class="tag">${esc(STATUS[m.status] || m.status)}</span>` : ''}
     <div class="scrim"></div>
     <div class="info">
       <span class="kick"><i style="background:${c.c}"></i>${esc(c.name)}</span>
-      <h3 data-open>${esc(m.title)}</h3>
+      <div class="name" data-open>${nameHTML(m, 'h3')}</div>
       <p class="sum">${esc(m.summary)}</p>
       ${m.note ? `<p class="note">${esc(m.note)}</p>` : ''}
       ${extra}
@@ -300,10 +328,25 @@ function visible() {
   return list;
 }
 
-function render(keepScroll) {
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+// Re-render with a smooth morph between layouts where the browser supports it.
+const smooth = fn => (document.startViewTransition && !calm.matches) ? document.startViewTransition(fn) : fn();
+
+// Cards drift up into place as they scroll into view, one after another.
+const revealer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+  let k = 0;
+  for (const en of entries) if (en.isIntersecting) {
+    const el = en.target;
+    revealer.unobserve(el);
+    setTimeout(() => el.classList.remove('pre'), 90 * k++);
+  }
+}, {rootMargin: '0px 0px -8% 0px'}) : null;
+
+function render(keepScroll, first) {
   const others = new Map();
   for (const m of mods) if (m.id && (!planOn() || fit(m, state.pv, state.pl).ok)) others.set(m.id, m);
   const list = visible();
+  const pending = new Set([...document.querySelectorAll('#wall .card.pre')].map(c => { revealer?.unobserve(c); return c.dataset.key; }));
   const pos = {};
   if (keepScroll) for (const s of document.querySelectorAll('#wall .strip')) pos[s.closest('[data-key]')?.dataset.key] = s.scrollLeft;
   $('#wall').innerHTML = list.map(m => cardHTML(m, others)).join('');
@@ -313,6 +356,8 @@ function render(keepScroll) {
   empty.innerHTML = !mods.length ? '<h2>Nothing here yet</h2><p>Mods are on their way.</p>' : '<h2>No mods match</h2><p>Try a different search or filter.</p>';
   activePills();
   wireStrips($('#wall'));
+  if (revealer && !calm.matches) for (const c of document.querySelectorAll('#wall .card'))
+    if (first || pending.has(c.dataset.key)) { c.classList.add('pre'); revealer.observe(c); }
 }
 
 function wireStrips(root) {
@@ -369,8 +414,8 @@ function openMod(key) {
     <div class="big">
       ${shotsHTML(m, true)}
       <div class="scrim"></div>
-      <div class="title"><span class="kick"><i style="background:${c.c}"></i>${esc(c.name)}</span><h2>${esc(m.title)}</h2><p>${esc(m.summary)}</p></div>
-      <button class="close" type="button" aria-label="Close">×</button>
+      <div class="title"><span class="kick"><i style="background:${c.c}"></i>${esc(c.name)}</span>${nameHTML(m, 'h2')}<p>${esc(m.summary)}</p></div>
+      <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 16 16"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
     </div>
     ${m.shots.length > 1 ? `<div class="thumbs">${m.shots.map((s, i) => `<button type="button" class="${i ? '' : 'on'}" data-i="${i}" aria-label="Picture ${i + 1}"><img src="${esc(s.s)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
     <div class="dinfo">
@@ -404,11 +449,15 @@ function openMod(key) {
     </div>`;
   const dlg = $('#dlg');
   wireStrips(dlg);
-  dlg.querySelector('.close').addEventListener('click', () => dlg.close());
+  dlg.querySelector('.close').addEventListener('click', closeDlg);
   dlg.querySelectorAll('.thumbs button').forEach(t => t.addEventListener('click', () => {
     const s = dlg.querySelector('.strip'); s.scrollTo({left: +t.dataset.i * s.clientWidth, behavior: 'smooth'});
   }));
-  if (!dlg.open) { dlg.showModal(); dlg.querySelector('.dlg-in').scrollTop = 0; }
+  if (!dlg.open) {
+    dlg.showModal();
+    dlg.querySelector('.dlg-in').scrollTop = 0;
+    requestAnimationFrame(() => requestAnimationFrame(() => dlg.classList.add('in')));
+  }
   if (location.hash !== '#' + key) history.replaceState(null, '', '#' + key);
 }
 
@@ -416,40 +465,48 @@ function openFromHash() { const k = decodeURIComponent(location.hash.slice(1)); 
 
 /* ---------- events ---------- */
 const dlg = $('#dlg');
-const PANELS = [['#tFilter', '#pFilter'], ['#tPlan', '#pPlan']];
-const closePanels = () => { for (const [t, p] of PANELS) { $(t).setAttribute('aria-expanded', 'false'); $(p).hidden = true; } };
-dlg.addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
-dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+function closeDlg() {
+  if (!dlg.open) return;
+  dlg.classList.remove('in');
+  setTimeout(() => dlg.close(), calm.matches ? 0 : 420);
+}
+dlg.addEventListener('cancel', e => { e.preventDefault(); closeDlg(); });
+dlg.addEventListener('close', () => { dlg.classList.remove('in'); history.replaceState(null, '', location.pathname + location.search); });
+dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
 window.addEventListener('hashchange', openFromHash);
-$('#feat').addEventListener('click', e => openMod(e.currentTarget.dataset.key));
+$('#now').addEventListener('click', e => openMod(e.currentTarget.dataset.key));
 
 $('#wall').addEventListener('click', e => {
   if (e.target.closest('.arrow')) return;
   const card = e.target.closest('[data-key]');
   if (card && (e.target.closest('.strip') || e.target.closest('[data-open]'))) openMod(card.dataset.key);
 });
+
+const PANELS = [['#tFilter', '#pFilter'], ['#tPlan', '#pPlan']];
+const closePanels = () => { for (const [t, p] of PANELS) { $(t).setAttribute('aria-expanded', 'false'); $(p).classList.remove('open'); $(p).inert = true; } };
 for (const [t, p] of PANELS) $(t).addEventListener('click', () => {
   const open = $(t).getAttribute('aria-expanded') !== 'true';
   closePanels();
-  $(t).setAttribute('aria-expanded', String(open)); $(p).hidden = !open;
+  $(t).setAttribute('aria-expanded', String(open)); $(p).classList.toggle('open', open); $(p).inert = !open;
 });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dlg.open) closePanels(); });
+document.addEventListener('click', e => { if (!e.target.closest('#bar')) closePanels(); });
+
+const update = fn => { fn(); save(); smooth(() => { setupControls(); render(); }); };
 $('#pFilter').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
-  for (const k of ['cat', 'loader', 'status', 'sort']) if (k in b.dataset) state[k] = b.dataset[k];
-  save(); setupControls(); render();
+  update(() => { for (const k of ['cat', 'loader', 'status', 'sort']) if (k in b.dataset) state[k] = b.dataset[k]; });
 });
 $('#active').addEventListener('click', e => {
   const b = e.target.closest('[data-clear]'); if (!b) return;
-  if (b.dataset.clear === 'plan') { state.pv = state.pl = ''; } else state[b.dataset.clear] = '';
-  save(); setupControls(); render();
+  update(() => { if (b.dataset.clear === 'plan') state.pv = state.pl = ''; else state[b.dataset.clear] = ''; });
 });
 let qt;
-$('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value; render(); }, 120); });
-$('#pv').addEventListener('change', e => { state.pv = e.target.value; save(); render(); });
-$('#pl').addEventListener('change', e => { state.pl = e.target.value; save(); render(); });
-$('#pclear').addEventListener('click', () => { state.pv = state.pl = ''; save(); setupPlanner(); render(); });
-$('#best').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.pv = b.dataset.v; state.pl = b.dataset.l; save(); setupPlanner(); render(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dlg.open) closePanels(); });
+$('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value; smooth(() => render()); }, 160); });
+$('#pv').addEventListener('change', e => update(() => { state.pv = e.target.value; }));
+$('#pl').addEventListener('change', e => update(() => { state.pl = e.target.value; }));
+$('#pclear').addEventListener('click', () => update(() => { state.pv = state.pl = ''; }));
+$('#best').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; update(() => { state.pv = b.dataset.v; state.pl = b.dataset.l; }); });
 
 load();
 }

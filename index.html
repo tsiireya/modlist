@@ -5,38 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tsiireya's modlist</title>
 <meta name="description" content="Every Minecraft mod I love, across every loader and version, with screenshots and a pack planner.">
+<meta name="theme-color" content="#0b0a0c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,800;100,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="hero" id="hero">
-  <div class="hero-bg" id="heroBg"></div>
+  <div class="slides" id="slides"></div>
+  <div class="hero-shade"></div>
   <div class="hero-in">
-    <h1>tsiireya's modlist</h1>
-    <p id="tagline">Every mod I love, on every loader and version.</p>
-    <button type="button" class="feat" id="feat" hidden></button>
+    <h1>tsiireya's <em>modlist</em></h1>
+    <button type="button" class="now" id="now" hidden><span class="now-label">Now showing</span><span class="now-name" id="nowName"></span><span class="now-bar"><i id="nowBar"></i></span></button>
   </div>
 </header>
 
 <nav class="bar" id="bar">
-  <div class="bar-in">
-    <input id="q" type="search" placeholder="Search mods" aria-label="Search mods">
-    <button type="button" class="tog" id="tFilter" aria-expanded="false" aria-controls="pFilter">Filter</button>
-    <button type="button" class="tog" id="tPlan" aria-expanded="false" aria-controls="pPlan">Plan a pack</button>
-  </div>
-  <div class="panel" id="pFilter" hidden>
-    <div class="panel-in">
+  <div class="pill">
+    <div class="bar-in">
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="q" type="search" placeholder="Search" aria-label="Search mods"></label>
+      <button type="button" class="tog" id="tFilter" aria-expanded="false" aria-controls="pFilter">Filter</button>
+      <button type="button" class="tog" id="tPlan" aria-expanded="false" aria-controls="pPlan">Plan a pack</button>
+    </div>
+    <div class="drawer" id="pFilter" inert><div class="drawer-clip"><div class="drawer-in">
       <div class="grp"><h4>Category</h4><div id="cats" class="chips"></div></div>
       <div class="grp"><h4>Loader</h4><div id="lds" class="chips"></div></div>
       <div class="grp" id="stGrp"><h4>My status</h4><div id="sts" class="chips"></div></div>
       <div class="grp"><h4>Sort by</h4><div id="sorts" class="chips"></div></div>
-    </div>
-  </div>
-  <div class="panel" id="pPlan" hidden>
-    <div class="panel-in">
-      <p class="hint">Pick a Minecraft version and loader. Mods that fit stay bright, the rest fade out and say why.</p>
+    </div></div></div>
+    <div class="drawer" id="pPlan" inert><div class="drawer-clip"><div class="drawer-in plan">
+      <p class="hint">Choose a version and loader. Mods that fit stay lit; the rest fade back and tell you why.</p>
       <div class="plan-row">
         <label>Version <select id="pv"><option value="">Any</option></select></label>
         <label>Loader
@@ -51,7 +50,7 @@
         <button id="pclear" class="link" type="button">Clear</button>
       </div>
       <div id="best" class="best"></div>
-    </div>
+    </div></div></div>
   </div>
   <div class="active" id="active"></div>
 </nav>
@@ -65,6 +64,6 @@
 
 <dialog id="dlg"><div class="dlg-in" id="dlgBody"></div></dialog>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

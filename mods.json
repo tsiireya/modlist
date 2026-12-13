@@ -1,7 +1,7 @@
 {
   "mods": [
-    {"modrinth": "mystics-biomes", "curseforge": "https://www.curseforge.com/minecraft/mc-mods/mystics-biomes"},
-    {"modrinth": "critters-and-companions", "curseforge": "https://www.curseforge.com/minecraft/mc-mods/critters-and-companions"},
-    {"modrinth": "cobblemon", "curseforge": "https://www.curseforge.com/minecraft/mc-mods/cobblemon", "category": "mobs"}
+    {"modrinth": "mystics-biomes", "curseforge": "https://www.curseforge.com/minecraft/mc-mods/mystics-biomes", "logo": "https://i.imgur.com/Y4bgOJ2.png"},
+    {"modrinth": "critters-and-companions", "curseforge": "https://www.curseforge.com/minecraft/mc-mods/critters-and-companions", "logo": "https://i.imgur.com/THxDIWa.png"},
+    {"modrinth": "cobblemon", "curseforge": "https://www.curseforge.com/minecraft/mc-mods/cobblemon", "category": "mobs", "logo": "https://gitlab.com/cable-mc/cobblemon-assets/-/raw/master/graphics/cobblemon_logomark_logotype.png"}
   ]
 }
