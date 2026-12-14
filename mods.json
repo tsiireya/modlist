@@ -95,6 +95,187 @@
       "curseforge": "https://www.curseforge.com/minecraft/mc-mods/book-of-dragons",
       "logo": "media/book-of-dragons-logo.png",
       "category": "mobs"
+    },
+    {
+      "modrinth": "punchy-fpa",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/punchy",
+      "logo": "media/punchy-logo.png",
+      "category": "visuals"
+    },
+    {
+      "modrinth": "handson-delight",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/hands-on-delight",
+      "category": "food",
+      "gallery": [
+        "https://raw.githubusercontent.com/Pocky-l/handson-delight/main/docs/showcase/pot.gif",
+        "https://raw.githubusercontent.com/Pocky-l/handson-delight/main/docs/showcase/board.gif",
+        "https://raw.githubusercontent.com/Pocky-l/handson-delight/main/docs/showcase/skillet_toss.gif",
+        "https://raw.githubusercontent.com/Pocky-l/handson-delight/main/docs/showcase/sandwich_build.gif",
+        "https://raw.githubusercontent.com/Pocky-l/handson-delight/main/docs/showcase/keg.gif"
+      ]
+    },
+    {
+      "modrinth": "inventory-particles",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/inventory-particles",
+      "category": "visuals"
+    },
+    {
+      "modrinth": "afk-cinematics",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/afk-cinematics",
+      "category": "visuals"
+    },
+    {
+      "modrinth": "ping-wheel",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/ping-wheel",
+      "category": "qol"
+    },
+    {
+      "modrinth": "gtp",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/grand-teleport-gtp",
+      "gallery": [
+        "https://i.ytimg.com/vi/VU99CEmt75U/maxresdefault.jpg"
+      ],
+      "category": "visuals"
+    },
+    {
+      "slug": "backpacked",
+      "title": "Backpacked",
+      "cfwidget": "backpacked",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/backpacked",
+      "logo": "media/backpacked-logo.png",
+      "summary": "A vanilla-friendly backpack mod with unlock-based progression, augments, customisation and pickpocketing.",
+      "icon": "https://media.forgecdn.net/avatars/thumbnails/1623/383/256/256/639043293014076242.png",
+      "gallery": [
+        "https://media.forgecdn.net/attachments/1474/815/screenshot_0-png.png",
+        "https://media.forgecdn.net/attachments/1474/816/screenshot_1-png.png",
+        "https://media.forgecdn.net/attachments/1474/817/screenshot_2-png.png",
+        "https://media.forgecdn.net/attachments/1474/818/screenshot_3-png.png",
+        "https://media.forgecdn.net/attachments/1474/819/screenshot_4-png.png",
+        "https://media.forgecdn.net/attachments/1474/820/screenshot_5-png.png"
+      ],
+      "category": "gear",
+      "side": "both",
+      "checked": "2026-12-13",
+      "builds": [
+        {
+          "loader": "forge",
+          "versions": [
+            "1.12.2",
+            "1.14.4",
+            "1.15.2",
+            "1.16.5",
+            "1.18.2",
+            "1.19.2",
+            "1.19.4",
+            "1.20.1",
+            "1.20.4",
+            "1.20.6"
+          ]
+        },
+        {
+          "loader": "fabric",
+          "versions": [
+            "1.20.1",
+            "1.20.4",
+            "1.20.6",
+            "1.21.1",
+            "1.21.11",
+            "26.1.1",
+            "26.1.2"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "versions": [
+            "1.20.4",
+            "1.20.6",
+            "1.21.1",
+            "1.21.11",
+            "26.1.1",
+            "26.1.2"
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "title": "Framework",
+          "url": "https://www.curseforge.com/minecraft/mc-mods/framework"
+        }
+      ]
+    },
+    {
+      "slug": "cozycore-aesthetics",
+      "title": "Cozycore Aesthetics",
+      "cfwidget": "cozycore-aesthetics",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/cozycore-aesthetics",
+      "logo": "media/cozycore-logo.png",
+      "summary": "Cute, cozy, kawaii and powerful armor with cool powers.",
+      "gallery": [
+        "https://media.forgecdn.net/attachments/2150/411/cozycore_showcase-jpg.jpg",
+        "https://media.forgecdn.net/attachments/2156/593/cozycore_wigs_lineup_850-png.png",
+        "https://media.forgecdn.net/attachments/2156/600/cherry_amber_gear_850-png.png",
+        "https://media.forgecdn.net/attachments/2156/599/cherry_amber_ef_weapons_850-png.png",
+        "https://media.forgecdn.net/attachments/2150/506/bonus-png.png"
+      ],
+      "category": "gear",
+      "side": "both",
+      "checked": "2026-12-13",
+      "builds": [
+        {
+          "loader": "forge",
+          "versions": [
+            "1.20.1"
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "title": "Curios API",
+          "slug": "curios"
+        }
+      ],
+      "icon": "https://media.forgecdn.net/avatars/thumbnails/2175/823/256/256/639294474811906073.png"
+    },
+    {
+      "slug": "kaleidoscope-flora",
+      "title": "Kaleidoscope Flora",
+      "cfwidget": "kaleidoscope-flora",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/kaleidoscope-flora",
+      "summary": "An addon for Kaleidoscope Cookery that turns vanilla flowers into teas with magical effects.",
+      "icon": "https://media.forgecdn.net/avatars/thumbnails/2259/683/256/256/639317255351198349.png",
+      "gallery": [
+        "https://media.forgecdn.net/attachments/2337/487/hanami-tale-png.png",
+        "https://media.forgecdn.net/attachments/2337/490/lullaby-png.png",
+        "https://media.forgecdn.net/attachments/2337/485/first-bloom-png.png",
+        "https://media.forgecdn.net/attachments/2337/491/may-kiss-png.png",
+        "https://media.forgecdn.net/attachments/2337/493/spring-waltz-png.png",
+        "https://media.forgecdn.net/attachments/2337/482/crimson-heartbeat-png.png",
+        "https://media.forgecdn.net/attachments/2337/479/autumn-serenade-png.png",
+        "https://media.forgecdn.net/attachments/2337/504/when-the-wind-rises-png.png"
+      ],
+      "category": "food",
+      "side": "both",
+      "checked": "2026-12-13",
+      "builds": [
+        {
+          "loader": "forge",
+          "versions": [
+            "1.20.1"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "versions": [
+            "1.21.1"
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "title": "Kaleidoscope Cookery",
+          "slug": "kaleidoscope-cookery"
+        }
+      ]
     }
   ]
 }

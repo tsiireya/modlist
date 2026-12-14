@@ -13,6 +13,7 @@ const CATS = {
   food:        {name:'Food & farming',   c:'#b9d97a'},
   performance: {name:'Performance',      c:'#7fb2f0'},
   visuals:     {name:'Visuals',          c:'#ef9cc9'},
+  gear:        {name:'Gear & storage',   c:'#e0a8f0'},
   qol:         {name:'Quality of life',  c:'#c3c0c8'},
   misc:        {name:'Other',            c:'#a8a29a'},
 };
@@ -257,7 +258,7 @@ function packText() {
   const fits = mods.filter(m => !m.missing && fit(m, state.pv, state.pl).ok);
   const ids = new Map(fits.filter(m => m.id).map(m => [m.id, m]));
   const extra = new Map();
-  for (const m of fits) for (const n of packInfo(m, state.pv, state.pl, ids).needs) if (!n.have) { const k = (n.slug || n.title).toLowerCase(); if (!extra.has(k)) extra.set(k, [n.title, n.slug ? `https://modrinth.com/${n.type || 'mod'}/${n.slug}` : '']); }
+  for (const m of fits) for (const n of packInfo(m, state.pv, state.pl, ids).needs) if (!n.have) { const k = (n.slug || n.title).toLowerCase(); if (!extra.has(k)) extra.set(k, [n.title, n.url ? n.url : n.slug ? `https://modrinth.com/${n.type || 'mod'}/${n.slug}` : '']); }
   return [`Minecraft ${planLabel()} pack (${fits.length} mods)`, '', ...fits.map(m => `- ${m.title}: ${m.url}`),
     ...(extra.size ? ['', 'Also needed:', ...[...extra.values()].map(([t, u]) => `- ${t}${u ? ': ' + u : ''}`)] : [])].join('\n');
 }
@@ -520,7 +521,7 @@ function openMod(key) {
   if (m.src === 'manual') m.conflicts.forEach(c => clash.add(c));
   const ready = m.builds || m.src === 'manual';
   const f = planOn() ? fit(m, state.pv, state.pl) : null;
-  const depLink = n => n.slug ? `<a href="https://modrinth.com/${esc(n.type || 'mod')}/${esc(n.slug)}" target="_blank" rel="noopener">${esc(n.title)}</a>` : esc(n.title);
+  const depLink = n => n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a>` : n.slug ? `<a href="https://modrinth.com/${esc(n.type || 'mod')}/${esc(n.slug)}" target="_blank" rel="noopener">${esc(n.title)}</a>` : esc(n.title);
   const c = CATS[m.cat];
   $('#dlgBody').innerHTML = `
     <div class="big">
