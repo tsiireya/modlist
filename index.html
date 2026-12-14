@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="media/hero.jpg">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header class="hero" id="hero">
@@ -30,6 +30,7 @@
       <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="q" type="search" placeholder="Search  ( / )" aria-label="Search mods"></label>
       <button type="button" class="tog" id="tFilter" aria-expanded="false" aria-controls="pFilter">Filter</button>
       <button type="button" class="tog" id="tPlan" aria-expanded="false" aria-controls="pPlan">Plan a pack</button>
+      <button type="button" class="tog favtog" id="tFav" aria-pressed="false" aria-label="Show favourites only" title="Favourites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.1 4c2 0 3.6 1.1 4.9 2.9C13.3 5.1 14.9 4 16.9 4c3.5 0 5.7 3.6 4.4 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><small></small></button>
     </div>
     <div class="drawer" id="pFilter" inert><div class="drawer-clip"><div class="drawer-in">
       <div class="grp"><h4>Category</h4><div id="cats" class="chips"></div></div>
@@ -68,6 +69,6 @@
 
 <dialog id="dlg"><div class="dlg-in" id="dlgBody"></div></dialog>
 
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>

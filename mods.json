@@ -276,6 +276,415 @@
           "slug": "kaleidoscope-cookery"
         }
       ]
+    },
+    {
+      "modrinth": "offgrid",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/offgrid",
+      "category": "building"
+    },
+    {
+      "modrinth": "having-a-blast",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/having-a-blast",
+      "category": "visuals"
+    },
+    {
+      "modrinth": "fwa",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/fwa",
+      "category": "visuals"
+    },
+    {
+      "modrinth": "snow-real-magic",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/snow-real-magic",
+      "category": "worldgen",
+      "gallery": [
+        "https://media.forgecdn.net/attachments/242/429/snowdemo2.gif",
+        "https://media.forgecdn.net/attachments/258/820/2019-08-07_12.png",
+        "https://media.forgecdn.net/attachments/242/427/snowdemo1.gif",
+        "https://media.forgecdn.net/attachments/242/433/snowdemo3.gif"
+      ]
+    },
+    {
+      "modrinth": "eating-animation",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/eating-animation-fabric",
+      "category": "visuals",
+      "gallery": [
+        "media/eating-animation-1.webp",
+        "media/eating-animation-2.webp"
+      ]
+    },
+    {
+      "modrinth": "the-sound-of-rain",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/the-sound-of-rain",
+      "category": "sound"
+    },
+    {
+      "modrinth": "itemphysic",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/itemphysic",
+      "category": "visuals",
+      "gallery": [
+        "https://i.ytimg.com/vi/2olVXdjduJw/maxresdefault.jpg"
+      ]
+    },
+    {
+      "modrinth": "mc2-interactive-foliage",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/mc2-interactive-foliage",
+      "category": "visuals"
+    },
+    {
+      "modrinth": "do-a-barrel-roll",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/do-a-barrel-roll",
+      "category": "adventure"
+    },
+    {
+      "modrinth": "enchanted-fishing-line",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/enchanted-fishing-line",
+      "category": "visuals"
+    },
+    {
+      "modrinth": "epic-fight",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/epic-fight-mod",
+      "category": "adventure"
+    },
+    {
+      "modrinth": "spatial-gui",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/spatial-gui",
+      "category": "visuals"
+    },
+    {
+      "modrinth": "fa-player-extension",
+      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/fa-player-extension",
+      "category": "visuals",
+      "requires": [
+        {
+          "title": "Fresh Animations",
+          "url": "https://modrinth.com/resourcepack/fresh-animations"
+        },
+        {
+          "title": "Entity Model Features",
+          "slug": "entity-model-features"
+        },
+        {
+          "title": "Entity Texture Features",
+          "slug": "entitytexturefeatures"
+        }
+      ]
+    },
+    {
+      "modrinth": "regions-unexplored",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/regions-unexplored",
+      "category": "worldgen"
+    },
+    {
+      "modrinth": "jade",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/jade",
+      "category": "qol"
+    },
+    {
+      "modrinth": "what-are-they-up-to",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/what-are-they-up-to",
+      "category": "visuals"
+    },
+    {
+      "modrinth": "connected-glass",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/connected-glass",
+      "category": "building",
+      "logo": "media/connected-glass-logo.png"
+    },
+    {
+      "modrinth": "adorable-hamster-pets",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/adorable-hamster-pets",
+      "category": "mobs"
+    },
+    {
+      "modrinth": "ambientsounds",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/ambientsounds",
+      "category": "sound",
+      "gallery": [
+        "https://i.ytimg.com/vi/2Z1QIyxFUas/maxresdefault.jpg"
+      ]
+    },
+    {
+      "modrinth": "bartering-station",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/bartering-station",
+      "category": "qol"
+    },
+    {
+      "modrinth": "blur-perfected",
+      "category": "visuals"
+    },
+    {
+      "modrinth": "blahaj-of-undying",
+      "category": "visuals"
+    },
+    {
+      "modrinth": "borderless-fullscreen",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/borderless-fullscreen",
+      "category": "qol"
+    },
+    {
+      "modrinth": "chatanimation",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/chatanimation",
+      "category": "visuals"
+    },
+    {
+      "modrinth": "chat-heads",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/chat-heads",
+      "category": "qol"
+    },
+    {
+      "modrinth": "chimes",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/chimes",
+      "category": "building"
+    },
+    {
+      "modrinth": "comforts",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/comforts",
+      "category": "gear"
+    },
+    {
+      "modrinth": "coolrain",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/cool-rain",
+      "category": "sound"
+    },
+    {
+      "modrinth": "countereds-terrain-slabs",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/countereds-terrain-slabs",
+      "category": "worldgen"
+    },
+    {
+      "modrinth": "crop-critters",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/cropcritter",
+      "category": "food"
+    },
+    {
+      "modrinth": "cut-through",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/cut-through",
+      "category": "qol"
+    },
+    {
+      "modrinth": "dense-flowers",
+      "category": "visuals"
+    },
+    {
+      "modrinth": "dripsounds",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/dripsounds",
+      "category": "sound"
+    },
+    {
+      "modrinth": "dynamiccrosshair",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/dynamic-crosshair",
+      "category": "qol"
+    },
+    {
+      "modrinth": "eternal-starlight",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/eternal-starlight",
+      "category": "adventure"
+    },
+    {
+      "modrinth": "fancy-toasts",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/fancy-toasts",
+      "category": "visuals"
+    },
+    {
+      "modrinth": "farmers-delight",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/farmers-delight",
+      "category": "food",
+      "logo": "media/farmers-delight-logo.png"
+    },
+    {
+      "modrinth": "ghost",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/ghost",
+      "category": "mobs"
+    },
+    {
+      "modrinth": "golem-overhaul",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/golem-overhaul",
+      "category": "mobs",
+      "logo": "media/golem-overhaul-logo.png"
+    },
+    {
+      "modrinth": "grindy-elytras",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/grindy-elytras",
+      "category": "adventure"
+    },
+    {
+      "modrinth": "immersivethunder",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/immersivethunder",
+      "category": "sound"
+    },
+    {
+      "modrinth": "invmove",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/invmove",
+      "category": "qol",
+      "gallery": [
+        "media/invmove-demo.webp"
+      ]
+    },
+    {
+      "modrinth": "jei",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/jei",
+      "category": "qol"
+    },
+    {
+      "modrinth": "lukis-grand-capitals",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/lukis-grand-capitals",
+      "category": "worldgen"
+    },
+    {
+      "modrinth": "lukis-ancient-cities",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/lukis-ancient-cities",
+      "category": "worldgen"
+    },
+    {
+      "modrinth": "lukis-strongholds",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/lukis-strongholds",
+      "category": "worldgen"
+    },
+    {
+      "modrinth": "presence-footsteps",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/presence-footsteps",
+      "category": "sound"
+    },
+    {
+      "modrinth": "puresmores",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/puresmores",
+      "category": "food"
+    },
+    {
+      "modrinth": "pyrotechnic-elytra",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/pyrotechnic-elytra",
+      "category": "adventure",
+      "logo": "media/pyrotechnic-elytra-logo.png"
+    },
+    {
+      "modrinth": "reactive-music",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/reactive-music",
+      "category": "sound",
+      "gallery": [
+        "https://i.ytimg.com/vi/jwvqhKYaUWQ/maxresdefault.jpg"
+      ]
+    },
+    {
+      "modrinth": "simple-voice-chat",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/simple-voice-chat",
+      "category": "qol"
+    },
+    {
+      "modrinth": "sound-physics-perfected",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/sound-physics-perfected",
+      "category": "sound"
+    },
+    {
+      "modrinth": "too-many-bows",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/too-many-bows",
+      "category": "adventure",
+      "logo": "media/too-many-bows-logo.png"
+    },
+    {
+      "modrinth": "tree-harvester",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/tree-harvester",
+      "category": "qol"
+    },
+    {
+      "slug": "cinematic-interactions",
+      "title": "Cinematic Interactions",
+      "cfwidget": "cinematic-interactions",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/cinematic-interactions",
+      "summary": "Craft, forge, enchant and read through animated first-person interactions with Minecraft's workstations.",
+      "icon": "https://media.forgecdn.net/avatars/thumbnails/2116/190/256/256/639275140883581429.png",
+      "gallery": [
+        "https://media.forgecdn.net/attachments/2050/302/banner-poster-jpg.jpg",
+        "https://media.forgecdn.net/attachments/2050/303/showcase-three-scenes-poster-jpg.jpg",
+        "https://media.forgecdn.net/attachments/2050/304/showcase-station-transition-poster-jpg.jpg"
+      ],
+      "category": "visuals",
+      "side": "both",
+      "checked": "2026-12-14",
+      "builds": [
+        {
+          "loader": "fabric",
+          "versions": [
+            "1.20.1",
+            "1.21.1",
+            "1.21.11",
+            "26.1.1",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "versions": [
+            "1.21.1"
+          ]
+        },
+        {
+          "loader": "forge",
+          "versions": [
+            "1.20.1"
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "title": "Fabric API (Fabric only)",
+          "slug": "fabric-api"
+        }
+      ]
+    },
+    {
+      "slug": "kaleidoscope-immersive-eating",
+      "title": "Kaleidoscope: Immersive Eating",
+      "cfwidget": "kaleidoscope-immersive-eating",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/kaleidoscope-immersive-eating",
+      "summary": "New first-person eating animations for Kaleidoscope Cookery's dishes.",
+      "icon": "https://media.forgecdn.net/avatars/thumbnails/1994/495/256/256/639227573533211203.png",
+      "gallery": [
+        "https://media.forgecdn.net/attachments/1906/37/34-z4ewi9z-nk4x-rt-ej6i-png.png",
+        "https://media.forgecdn.net/attachments/1906/40/jj-qhvuu-5-y-e6c7xb5-png.png",
+        "https://media.forgecdn.net/attachments/1906/46/f-1485szq-bq-57whon7nqy-png.png",
+        "https://media.forgecdn.net/attachments/1906/42/ue-1aq8b-pd9z-ajzcse-a-png.png",
+        "https://media.forgecdn.net/attachments/1906/41/y_wi-9-98-w-o-ur11wq-png.png",
+        "https://media.forgecdn.net/attachments/1906/55/s_hvq5gdie4-d-nao4-_n-0-png.png"
+      ],
+      "category": "food",
+      "side": "both",
+      "checked": "2026-12-14",
+      "builds": [
+        {
+          "loader": "fabric",
+          "versions": [
+            "1.20.1",
+            "1.21.1",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ]
+        },
+        {
+          "loader": "forge",
+          "versions": [
+            "1.20.1"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "versions": [
+            "1.21.1"
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "title": "Kaleidoscope Cookery",
+          "slug": "kaleidoscope-cookery"
+        },
+        {
+          "title": "GeckoLib",
+          "slug": "geckolib"
+        }
+      ]
     }
   ]
 }

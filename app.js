@@ -14,6 +14,7 @@ const CATS = {
   performance: {name:'Performance',      c:'#7fb2f0'},
   visuals:     {name:'Visuals',          c:'#ef9cc9'},
   gear:        {name:'Gear & storage',   c:'#e0a8f0'},
+  sound:       {name:'Sound & music',    c:'#f2b8a0'},
   qol:         {name:'Quality of life',  c:'#c3c0c8'},
   misc:        {name:'Other',            c:'#a8a29a'},
 };
@@ -42,11 +43,21 @@ const hex = n => n == null ? null : '#' + n.toString(16).padStart(6, '0');
 
 let mods = [];
 const depNames = {};
-const state = {q:'', cat:'', loader:'', status:'', sort:'downloads', pv:'', pl:''};
+const state = {q:'', cat:'', loader:'', status:'', sort:'downloads', pv:'', pl:'', fav:false};
 try { Object.assign(state, JSON.parse(localStorage.getItem('modlist-ui') || '{}')); } catch {}
 state.sort = 'downloads';   // always open sorted by most popular
+state.fav = false;          // and always open showing every mod
 state.q = '';
 const save = () => { try { localStorage.setItem('modlist-ui', JSON.stringify(state)); } catch {} };
+
+// Favourites: hearts saved in mods.json (fav: true) are the starting point; hearts clicked here are
+// remembered in this browser and win over the saved ones. "Copy favourites" turns them into a list to send.
+let favLocal = {};
+try { favLocal = JSON.parse(localStorage.getItem('modlist-favs') || '{}'); } catch {}
+const isFav = m => m.key in favLocal ? favLocal[m.key] : !!m.favBase;
+const favCount = () => mods.filter(m => !m.missing && isFav(m)).length;
+const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.1 4c2 0 3.6 1.1 4.9 2.9C13.3 5.1 14.9 4 16.9 4c3.5 0 5.7 3.6 4.4 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>';
+const favBtn = (m, cls) => `<button type="button" class="${cls}" data-fav="${esc(m.key)}" aria-pressed="${isFav(m)}" aria-label="Favourite ${esc(m.title)}" title="Favourite">${heart}${cls === 'favbtn btn alt' ? '<span>Favourite</span>' : ''}</button>`;
 
 function pickCat(cats, type) {
   if (type === 'shader' || type === 'resourcepack') return 'visuals';
@@ -67,7 +78,7 @@ function fromModrinth(p, e, order) {
     cat: e.category || pickCat([...p.categories, ...(p.additional_categories || [])], p.project_type),
     status: e.status, note: e.note, order, url: `https://modrinth.com/${p.project_type}/${p.slug}`, cf: cfLinks(e.curseforge),
     source: p.source_url, wiki: p.wiki_url, downloads: p.downloads, updated: new Date(p.updated),
-    side: {client: p.client_side, server: p.server_side}, color: hex(p.color), builds: null,
+    side: {client: p.client_side, server: p.server_side}, color: hex(p.color), builds: null, favBase: !!e.fav, anyLoader: !['mod', 'modpack'].includes(p.project_type), kind: {resourcepack: 'Resource pack', shader: 'Shader', datapack: 'Data pack'}[p.project_type], requires: e.requires || [],
   };
 }
 
@@ -81,7 +92,7 @@ function fromManual(e, order) {
     cat: e.category || 'misc', status: e.status, note: e.note, order, url: cfLinks(e.curseforge)[0]?.url || e.url, cf: cfLinks(e.curseforge),
     downloads: e.downloads, updated: e.updated ? new Date(e.updated) : null, checked: e.checked,
     side: e.side ? {client: e.side === 'server' ? 'unsupported' : 'required', server: e.side === 'client' ? 'unsupported' : 'required'} : null,
-    color: e.color || null, builds, requires: e.requires || [], conflicts: e.conflicts || [],
+    color: e.color || null, builds, requires: e.requires || [], conflicts: e.conflicts || [], favBase: !!e.fav,
   };
 }
 
@@ -213,13 +224,13 @@ function hero() {
 
 /* ---------- planner logic ---------- */
 const loaderOk = (have, l) => have.includes(l) || (l === 'quilt' && have.includes('fabric'));
-const buildFor = (m, v, l) => !m.builds ? null : m.builds.find(b => (!l || loaderOk(b.loaders, l)) && (!v || b.gv.includes(v))) || null;
+const buildFor = (m, v, l) => !m.builds ? null : m.builds.find(b => (!l || m.anyLoader || loaderOk(b.loaders, l)) && (!v || b.gv.includes(v))) || null;
 
 function fit(m, v, l) {
   if (m.missing) return {ok: false, why: ['Could not find this mod on Modrinth']};
   if (!v && !l) return {ok: true, why: []};
   const why = [];
-  const hasL = !l || loaderOk(m.loaders, l), hasV = !v || m.versions.includes(v);
+  const hasL = !l || m.anyLoader || loaderOk(m.loaders, l), hasV = !v || m.versions.includes(v);
   if (!hasL) why.push(`No ${LOADERS[l]} version` + (l === 'neoforge' && m.loaders.includes('fabric') ? ' (might work through Sinytra Connector)' : ''));
   if (!hasV) why.push(`Not on ${v}, has ${range(m.versions)}`);
   if (hasL && hasV && v && l && m.builds && !buildFor(m, v, l)) why.push(`No ${LOADERS[l]} build for ${v}`);
@@ -235,7 +246,8 @@ function packInfo(m, v, l, others) {
     if (d.type === 'required' && n) needs.push({...n, have: others.has(d.id)});
     if (d.type === 'incompatible' && others.has(d.id)) clashes.push(others.get(d.id).title);
   }
-  if (m.src === 'manual') { for (const r of m.requires) needs.push(typeof r === 'string' ? {title: r} : {type: 'mod', ...r}); for (const c of m.conflicts) clashes.push(c); }
+  for (const r of m.requires || []) needs.push(typeof r === 'string' ? {title: r} : {type: 'mod', ...r});
+  if (m.src === 'manual') for (const c of m.conflicts) clashes.push(c);
   return {needs, clashes};
 }
 
@@ -259,7 +271,7 @@ function packText() {
   const ids = new Map(fits.filter(m => m.id).map(m => [m.id, m]));
   const extra = new Map();
   for (const m of fits) for (const n of packInfo(m, state.pv, state.pl, ids).needs) if (!n.have) { const k = (n.slug || n.title).toLowerCase(); if (!extra.has(k)) extra.set(k, [n.title, n.url ? n.url : n.slug ? `https://modrinth.com/${n.type || 'mod'}/${n.slug}` : '']); }
-  return [`Minecraft ${planLabel()} pack (${fits.length} mods)`, '', ...fits.map(m => `- ${m.title}: ${m.url}`),
+  return [`Minecraft ${planLabel()} pack (${fits.length} mods)`, '', ...fits.map(m => `- ${isFav(m) ? '♥ ' : ''}${m.title}: ${m.url}`),
     ...(extra.size ? ['', 'Also needed:', ...[...extra.values()].map(([t, u]) => `- ${t}${u ? ': ' + u : ''}`)] : [])].join('\n');
 }
 
@@ -293,6 +305,7 @@ function activePills() {
   if (state.cat) out.push(`<button type="button" data-clear="cat">${esc(CATS[state.cat]?.name)}</button>`);
   if (state.loader) out.push(`<button type="button" data-clear="loader">${LOADERS[state.loader]}</button>`);
   if (state.status) out.push(`<button type="button" data-clear="status">${esc(STATUS[state.status])}</button>`);
+  if (state.fav) out.push(`<button type="button" data-clear="fav">Favourites only</button>`, `<button type="button" class="fcopy" id="fcopy">Copy favourites list</button>`);
   if (planOn()) {
     const n = mods.filter(m => fit(m, state.pv, state.pl).ok).length;
     out.push(`<button type="button" data-clear="plan">Pack: ${esc(planLabel())} · <b>${n} of ${mods.length} fit</b></button>`);
@@ -300,6 +313,7 @@ function activePills() {
   $('#active').innerHTML = out.join('');
   $('#tFilter').classList.toggle('on', !!(state.cat || state.loader || state.status));
   $('#tPlan').classList.toggle('on', planOn());
+  favBar();
   $('#pcopy').hidden = !planOn();
 }
 
@@ -355,6 +369,7 @@ function cardHTML(m, others) {
   return `<article class="card ${on && !f.ok ? 'off' : ''}" data-key="${esc(m.key)}" style="--c:${esc(m.color || c.c)};view-transition-name:c-${esc(m.key.replace(/[^a-z0-9-]/gi, ''))}">
     ${shotsHTML(m, false)}
     ${m.status ? `<span class="tag">${esc(STATUS[m.status] || m.status)}</span>` : ''}
+    ${favBtn(m, 'fav')}
     <div class="scrim"></div>
     <div class="info">
       <span class="kick"><i style="background:${c.c}"></i>${esc(c.name)}${m.news ? '<b class="newup">New update</b>' : ''}</span>
@@ -362,7 +377,7 @@ function cardHTML(m, others) {
       <p class="sum">${esc(m.summary)}</p>
       ${m.note ? `<p class="note">${esc(m.note)}</p>` : ''}
       ${extra}
-      <div class="meta">${loaderLine(m.loaders)}<span>${esc(range(m.versions))}</span>${updLine(m)}</div>
+      <div class="meta">${m.anyLoader ? `<span>${esc(m.kind || 'Pack')}</span>` : loaderLine(m.loaders)}<span>${esc(range(m.versions))}</span>${updLine(m)}</div>
     </div>
   </article>`;
 }
@@ -373,6 +388,7 @@ function visible() {
     (!state.cat || m.cat === state.cat) &&
     (!state.loader || m.loaders.includes(state.loader)) &&
     (!state.status || m.status === state.status) &&
+    (!state.fav || isFav(m)) &&
     (!q || (m.title + ' ' + (m.summary || '') + ' ' + (m.note || '')).toLowerCase().includes(q)));
   list.sort({
     added: (a, b) => b.order - a.order,
@@ -536,7 +552,7 @@ function openMod(key) {
       ${m.note ? `<p class="note" style="font-size:15px">${esc(m.note)}</p>` : ''}
       <div class="cols">
         <div class="box"><h4>Loaders and versions</h4>
-          ${perLoader(m).map(([l, vs]) => `<div class="lrow">${loaderLine([l])} <span class="vers">${vs.slice().reverse().map(v => `<span>${esc(v)}</span>`).join('')}</span></div>`).join('') || '<p>No release versions listed</p>'}
+          ${perLoader(m).map(([l, vs]) => `<div class="lrow">${loaderLine([l])} <span class="vers">${vs.slice().reverse().map(v => `<span>${esc(v)}</span>`).join('')}</span></div>`).join('') || (m.anyLoader ? `<p>${esc(m.kind || 'Pack')} for any loader</p><div class="lrow"><span class="vers">${m.versions.slice().reverse().map(v => `<span>${esc(v)}</span>`).join('')}</span></div>` : '<p>No release versions listed</p>')}
         </div>
         <div class="box"><h4>About</h4>
           <ul>
@@ -555,6 +571,7 @@ function openMod(key) {
       </div>
       ${updatesHTML(m)}
       <div class="links">
+        ${favBtn(m, 'favbtn btn alt')}
         ${m.src === 'modrinth' ? `<a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">Open on Modrinth</a>` : ''}
         ${m.cf.map((c, i) => `<a class="btn ${m.src === 'modrinth' || i ? 'alt' : ''}" href="${esc(c.url)}" target="_blank" rel="noopener">Open on CurseForge${c.label ? ` (${esc(c.label)})` : ''}</a>`).join('')}
         ${m.mr ? `<a class="btn alt" href="${esc(m.mr)}" target="_blank" rel="noopener">Modrinth${m.mrNote ? ` (${esc(m.mrNote)})` : ''}</a>` : ''}
@@ -661,7 +678,7 @@ function stepMod(d) {
 async function copy(text, btn, done) {
   const old = btn.textContent;
   try { await navigator.clipboard.writeText(text); btn.textContent = done; }
-  catch { prompt('Copy this:', text); }
+  catch { try { prompt('Copy this:', text); } catch {} }
   setTimeout(() => { btn.textContent = old; }, 1600);
 }
 
@@ -713,9 +730,37 @@ $('#pFilter').addEventListener('click', e => {
   update(() => { for (const k of ['cat', 'loader', 'status', 'sort']) if (k in b.dataset) state[k] = b.dataset[k]; });
 });
 $('#active').addEventListener('click', e => {
+  if (e.target.closest('#fcopy')) return copy(favText(), e.target.closest('#fcopy'), 'Copied. Paste it to Claude');
   const b = e.target.closest('[data-clear]'); if (!b) return;
-  update(() => { if (b.dataset.clear === 'plan') state.pv = state.pl = ''; else state[b.dataset.clear] = ''; });
+  update(() => { if (b.dataset.clear === 'plan') state.pv = state.pl = ''; else if (b.dataset.clear === 'fav') state.fav = false; else state[b.dataset.clear] = ''; });
 });
+
+/* ---------- favourites ---------- */
+function favBar() {
+  const n = favCount(), t = $('#tFav');
+  t.classList.toggle('on', state.fav); t.setAttribute('aria-pressed', String(state.fav));
+  t.querySelector('small').textContent = n || '';
+}
+function favText() {
+  const list = mods.filter(m => !m.missing && isFav(m)).sort((a, b) => a.title.localeCompare(b.title));
+  return [`My favourite mods (${list.length}):`, ...list.map(m => `- ${m.title} [${m.key}]`)].join('\n');
+}
+$('#tFav').addEventListener('click', () => update(() => { state.fav = !state.fav; }));
+// Capture phase so a heart click never also opens the mod or moves its pictures.
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-fav]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const m = mods.find(x => x.key === b.dataset.fav); if (!m) return;
+  const on = !isFav(m);
+  if (on === !!m.favBase) delete favLocal[m.key]; else favLocal[m.key] = on;
+  try { localStorage.setItem('modlist-favs', JSON.stringify(favLocal)); } catch {}
+  for (const x of document.querySelectorAll(`[data-fav="${CSS.escape(m.key)}"]`)) {
+    x.setAttribute('aria-pressed', String(on));
+    if (on && !calm.matches) { x.classList.remove('pop'); void x.offsetWidth; x.classList.add('pop'); }
+  }
+  favBar();
+  if (state.fav && !on) smooth(() => render(true));
+}, true);
 let qt;
 $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value; smooth(() => render()); }, 160); });
 $('#pv').addEventListener('change', e => update(() => { state.pv = e.target.value; }));
