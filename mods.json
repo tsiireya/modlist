@@ -295,7 +295,7 @@
     {
       "modrinth": "snow-real-magic",
       "curseforge": "https://www.curseforge.com/minecraft/mc-mods/snow-real-magic",
-      "category": "worldgen",
+      "category": "weather",
       "gallery": [
         "https://media.forgecdn.net/attachments/242/429/snowdemo2.gif",
         "https://media.forgecdn.net/attachments/258/820/2019-08-07_12.png",
@@ -685,6 +685,267 @@
           "slug": "geckolib"
         }
       ]
+    },
+    {
+      "modrinth": "rustling-leaves",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/rustling-leaves",
+      "category": "weather",
+      "gallery": [
+        "media/rustling-leaves-title.webp",
+        "media/rustling-leaves-forest.webp",
+        "media/rustling-leaves-lake.webp",
+        "media/rustling-leaves-taiga.webp"
+      ]
+    },
+    {
+      "modrinth": "tempestra",
+      "category": "weather"
+    },
+    {
+      "modrinth": "dynamicsurroundingsfabric",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/dynamic-surroundings",
+      "category": "sound",
+      "gallery": [
+        "https://i.ytimg.com/vi/guMuLeG3lck/maxresdefault.jpg",
+        "https://i.ytimg.com/vi/KGFZ1zf9R2s/maxresdefault.jpg",
+        "https://i.ytimg.com/vi/GbwaGX3JWeM/maxresdefault.jpg"
+      ]
+    },
+    {
+      "modrinth": "physicsmod",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/physics-mod",
+      "category": "visuals"
+    },
+    {
+      "slug": "weather-glass",
+      "title": "Weather Glass",
+      "cfwidget": "weather-glass",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/weather-glass",
+      "summary": "Rain, snow and frost on your windows: raindrops running down the glass, snowflakes and frost. Pixel art, client side.",
+      "icon": "https://media.forgecdn.net/avatars/thumbnails/2136/745/256/256/639281718178037273.png",
+      "gallery": [
+        "https://media.forgecdn.net/attachments/2085/76/01_cover-jpg.jpg",
+        "https://media.forgecdn.net/attachments/2085/63/04_rain_close-png.png",
+        "https://media.forgecdn.net/attachments/2085/64/05_frost_close-png.png",
+        "https://media.forgecdn.net/attachments/2085/79/06_rainy_night-jpg.jpg",
+        "https://media.forgecdn.net/attachments/2085/80/07_snowy_cottage-jpg.jpg",
+        "https://media.forgecdn.net/attachments/2085/81/08_rainy_evening-jpg.jpg",
+        "https://media.forgecdn.net/attachments/2085/67/11_overhangs-png.png"
+      ],
+      "category": "weather",
+      "side": "client",
+      "checked": "2026-12-15",
+      "builds": [
+        {
+          "loader": "fabric",
+          "versions": [
+            "1.20.1",
+            "1.21.1",
+            "1.21.11",
+            "26.2",
+            "26.3"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "versions": [
+            "1.21.1",
+            "1.21.11",
+            "26.2",
+            "26.3"
+          ]
+        },
+        {
+          "loader": "forge",
+          "versions": [
+            "1.20.1"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "realistic-waves",
+      "title": "Realistic Waves",
+      "cfwidget": "realistic-waves",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/realistic-waves",
+      "summary": "Rolling ocean swell, surf on the beaches and boats that ride the waves.",
+      "icon": "https://media.forgecdn.net/avatars/thumbnails/2078/831/256/256/639262688560599324.png",
+      "gallery": [
+        "https://media.forgecdn.net/attachments/2024/869/01-sunset-over-the-swell-png.png",
+        "https://media.forgecdn.net/attachments/2024/871/03-surf-along-a-sand-beach-png.png",
+        "https://media.forgecdn.net/attachments/2024/886/04-the-wash-on-the-sand-png.png",
+        "https://media.forgecdn.net/attachments/2024/876/05-clear-water-around-an-island-jpg.jpg",
+        "https://media.forgecdn.net/attachments/2024/877/06-boats-ride-the-swell-png.png",
+        "https://media.forgecdn.net/attachments/2024/878/07-swell-at-golden-hour-png.png",
+        "https://media.forgecdn.net/attachments/2024/880/09-thunderstorm-png.png",
+        "https://media.forgecdn.net/attachments/2024/881/10-moonrise-png.png",
+        "https://media.forgecdn.net/attachments/2024/870/02-without-and-with-png.png"
+      ],
+      "category": "weather",
+      "side": "client",
+      "checked": "2026-12-15",
+      "builds": [
+        {
+          "loader": "neoforge",
+          "versions": [
+            "1.21.1",
+            "26.2",
+            "26.3"
+          ]
+        },
+        {
+          "loader": "fabric",
+          "versions": [
+            "1.20.1",
+            "1.21.1",
+            "1.21.11",
+            "26.2",
+            "26.3"
+          ]
+        },
+        {
+          "loader": "forge",
+          "versions": [
+            "1.20.1"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "living-horizons",
+      "title": "Living Horizons",
+      "cfwidget": "living-horizons",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/living-horizons",
+      "summary": "Vanilla-style atmosphere without shaders: depth haze, sun glare, swaying grass, water ripples and ambient wildlife.",
+      "icon": "https://media.forgecdn.net/avatars/thumbnails/2155/999/256/256/639288048287203418.png",
+      "gallery": [
+        "https://media.forgecdn.net/attachments/2114/377/3-sunset-jpg.jpg",
+        "https://media.forgecdn.net/attachments/2122/64/1-taiga-sunrise-jpg.jpg",
+        "https://media.forgecdn.net/attachments/2114/371/2-depth-haze-jpg.jpg",
+        "https://media.forgecdn.net/attachments/2114/372/1-sun-glare-jpg.jpg",
+        "https://media.forgecdn.net/attachments/2114/378/4-flower-forest-jpg.jpg",
+        "https://media.forgecdn.net/attachments/2122/65/2-badlands-haze-jpg.jpg",
+        "https://media.forgecdn.net/attachments/2122/67/4-snowy-cliffs-jpg.jpg",
+        "https://media.forgecdn.net/attachments/2122/69/6-pale-garden-jpg.jpg",
+        "https://media.forgecdn.net/attachments/2122/70/7-shore-surf-jpg.jpg"
+      ],
+      "category": "weather",
+      "side": "client",
+      "checked": "2026-12-15",
+      "builds": [
+        {
+          "loader": "forge",
+          "versions": [
+            "1.12.2",
+            "1.16.5",
+            "1.18.2",
+            "1.19.2",
+            "1.20.1",
+            "1.21.1",
+            "1.7.10",
+            "26.3"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "versions": [
+            "1.20.1",
+            "1.21.1",
+            "26.3"
+          ]
+        },
+        {
+          "loader": "fabric",
+          "versions": [
+            "1.16.5",
+            "1.18.2",
+            "1.19.2",
+            "1.20.1",
+            "1.21.1",
+            "26.3"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "immersivevfx",
+      "title": "ImmersiveVFX",
+      "cfwidget": "immersivevfx",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/immersivevfx",
+      "summary": "A light vanilla-plus visual overhaul: gentle shader effects, particles and animations that keep the vanilla feel and your frame rate.",
+      "icon": "https://media.forgecdn.net/avatars/thumbnails/2148/993/256/256/639285601353372862.png",
+      "gallery": [
+        "https://i.imgur.com/QhMjJ55.jpeg",
+        "https://i.imgur.com/lLN3ewH.png",
+        "https://i.imgur.com/ZaOBO2h.png",
+        "https://i.imgur.com/1ndGKl8.png"
+      ],
+      "category": "weather",
+      "side": "client",
+      "checked": "2026-12-15",
+      "builds": [
+        {
+          "loader": "fabric",
+          "versions": [
+            "26.3"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "versions": [
+            "26.3"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "living-wind",
+      "title": "Living Wind",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/living-wind",
+      "summary": "A full wind system: gusts and breezy days, drifting leaves and petals, wind-blown particles, pinwheels, kites and flags.",
+      "icon": "https://media.forgecdn.net/avatars/1070/13/638605220544214742.webp",
+      "gallery": [
+        "https://i.ibb.co/Pz6wQKt7/Living-Wind-Showcase-Cozy-Indoor.webp",
+        "https://i.ibb.co/HDmLY7SL/Living-Wind-Showcase-Blocks.webp",
+        "https://i.ibb.co/ZRB1Q5nR/Showcase-Items-Pinwheels.webp",
+        "https://i.ibb.co/bjtq9fGx/Showcase-Items-Balloons.webp",
+        "https://i.ibb.co/NdmcyWFS/Showcase-Items-Kite.webp",
+        "https://i.ibb.co/7t76LHST/Showcase-Items-Flag.webp"
+      ],
+      "category": "weather",
+      "side": "both",
+      "checked": "2026-12-15",
+      "builds": [
+        {
+          "loader": "fabric",
+          "versions": [
+            "1.20.1",
+            "1.21.1",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "versions": [
+            "1.21.1",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        },
+        {
+          "loader": "forge",
+          "versions": [
+            "1.20.1"
+          ]
+        }
+      ],
+      "updated": "2026-12-15",
+      "downloads": 338300
     }
   ]
 }

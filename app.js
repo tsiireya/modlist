@@ -14,6 +14,7 @@ const CATS = {
   performance: {name:'Performance',      c:'#7fb2f0'},
   visuals:     {name:'Visuals',          c:'#ef9cc9'},
   gear:        {name:'Gear & storage',   c:'#e0a8f0'},
+  weather:     {name:'Weather & atmosphere', c:'#9cc8ec'},
   sound:       {name:'Sound & music',    c:'#f2b8a0'},
   qol:         {name:'Quality of life',  c:'#c3c0c8'},
   misc:        {name:'Other',            c:'#a8a29a'},
