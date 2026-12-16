@@ -1,1714 +1,2057 @@
 {
-  "mods": [
-    {
-      "modrinth": "mystics-biomes",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/mystics-biomes",
-      "logo": "https://i.imgur.com/Y4bgOJ2.png"
-    },
-    {
-      "modrinth": "critters-and-companions",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/critters-and-companions",
-      "logo": "https://i.imgur.com/THxDIWa.png"
-    },
-    {
-      "modrinth": "cobblemon",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/cobblemon",
-      "category": "mobs",
-      "logo": "https://gitlab.com/cable-mc/cobblemon-assets/-/raw/master/graphics/cobblemon_logomark_logotype.png"
-    },
-    {
-      "modrinth": "lootr",
-      "curseforge": [
-        {
-          "label": "Forge & NeoForge",
-          "url": "https://www.curseforge.com/minecraft/mc-mods/lootr"
-        },
-        {
-          "label": "Fabric",
-          "url": "https://www.curseforge.com/minecraft/mc-mods/lootr-fabric"
-        }
-      ]
-    },
-    {
-      "modrinth": "mermod",
-      "curseforge": [
-        {
-          "label": "Fabric",
-          "url": "https://www.curseforge.com/minecraft/mc-mods/mermod-fabric"
-        },
-        {
-          "label": "NeoForge",
-          "url": "https://www.curseforge.com/minecraft/mc-mods/mermod-neoforge"
-        }
-      ],
-      "gallery": [
-        "https://user-images.githubusercontent.com/52404366/189512244-52377ec0-6605-4202-823b-bcd32da08e1d.png"
-      ]
-    },
-    {
-      "slug": "swem",
-      "title": "Star Worm Equestrian",
-      "cfwidget": "swem",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/swem",
-      "modrinthPage": "https://modrinth.com/mod/swem",
-      "modrinthNote": "outdated",
-      "summary": "Upgrading everything Minecraft equestrian, in our love for horses.",
-      "icon": "https://media.forgecdn.net/avatars/thumbnails/896/453/256/256/638341525053284654.png",
-      "gallery": [
-        "https://wiki.swequestrian.com/uploads/images/gallery/2026-11/scaled-1680-/gl6image.png",
-        "https://wiki.swequestrian.com/uploads/images/gallery/2026-11/scaled-1680-/b9Mimage.png",
-        "https://wiki.swequestrian.com/uploads/images/gallery/2026-11/scaled-1680-/9azimage.png"
-      ],
-      "category": "mobs",
-      "side": "both",
-      "checked": "2026-12-13",
-      "builds": [
-        {
-          "loader": "forge",
-          "versions": [
-            "1.16.5",
-            "1.18.2",
-            "1.20.1"
-          ]
-        },
-        {
-          "loader": "neoforge",
-          "versions": [
-            "1.20.1",
-            "1.21.1"
-          ]
-        }
-      ],
-      "requires": [
-        {
-          "title": "GeckoLib",
-          "slug": "geckolib"
-        },
-        {
-          "title": "playerAnimator",
-          "slug": "playeranimator"
-        }
-      ]
-    },
-    {
-      "modrinth": "book-of-dragons",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/book-of-dragons",
-      "logo": "media/book-of-dragons-logo.png",
-      "category": "mobs"
-    },
-    {
-      "modrinth": "punchy-fpa",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/punchy",
-      "logo": "media/punchy-logo.png",
-      "category": "visuals"
-    },
-    {
-      "modrinth": "handson-delight",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/hands-on-delight",
-      "category": "food",
-      "gallery": [
-        "https://raw.githubusercontent.com/Pocky-l/handson-delight/main/docs/showcase/pot.gif",
-        "https://raw.githubusercontent.com/Pocky-l/handson-delight/main/docs/showcase/board.gif",
-        "https://raw.githubusercontent.com/Pocky-l/handson-delight/main/docs/showcase/skillet_toss.gif",
-        "https://raw.githubusercontent.com/Pocky-l/handson-delight/main/docs/showcase/sandwich_build.gif",
-        "https://raw.githubusercontent.com/Pocky-l/handson-delight/main/docs/showcase/keg.gif"
-      ]
-    },
-    {
-      "modrinth": "inventory-particles",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/inventory-particles",
-      "category": "visuals"
-    },
-    {
-      "modrinth": "afk-cinematics",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/afk-cinematics",
-      "category": "visuals"
-    },
-    {
-      "modrinth": "ping-wheel",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/ping-wheel",
-      "category": "qol"
-    },
-    {
-      "modrinth": "gtp",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/grand-teleport-gtp",
-      "gallery": [
-        "https://i.ytimg.com/vi/VU99CEmt75U/maxresdefault.jpg"
-      ],
-      "category": "visuals"
-    },
-    {
-      "slug": "backpacked",
-      "title": "Backpacked",
-      "cfwidget": "backpacked",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/backpacked",
-      "logo": "media/backpacked-logo.png",
-      "summary": "A vanilla-friendly backpack mod with unlock-based progression, augments, customisation and pickpocketing.",
-      "icon": "https://media.forgecdn.net/avatars/thumbnails/1623/383/256/256/639043293014076242.png",
-      "gallery": [
-        "https://media.forgecdn.net/attachments/1474/815/screenshot_0-png.png",
-        "https://media.forgecdn.net/attachments/1474/816/screenshot_1-png.png",
-        "https://media.forgecdn.net/attachments/1474/817/screenshot_2-png.png",
-        "https://media.forgecdn.net/attachments/1474/818/screenshot_3-png.png",
-        "https://media.forgecdn.net/attachments/1474/819/screenshot_4-png.png",
-        "https://media.forgecdn.net/attachments/1474/820/screenshot_5-png.png"
-      ],
-      "category": "gear",
-      "side": "both",
-      "checked": "2026-12-13",
-      "builds": [
-        {
-          "loader": "forge",
-          "versions": [
-            "1.12.2",
-            "1.14.4",
-            "1.15.2",
-            "1.16.5",
-            "1.18.2",
-            "1.19.2",
-            "1.19.4",
-            "1.20.1",
-            "1.20.4",
-            "1.20.6"
-          ]
-        },
-        {
-          "loader": "fabric",
-          "versions": [
-            "1.20.1",
-            "1.20.4",
-            "1.20.6",
-            "1.21.1",
-            "1.21.11",
-            "26.1.1",
-            "26.1.2"
-          ]
-        },
-        {
-          "loader": "neoforge",
-          "versions": [
-            "1.20.4",
-            "1.20.6",
-            "1.21.1",
-            "1.21.11",
-            "26.1.1",
-            "26.1.2"
-          ]
-        }
-      ],
-      "requires": [
-        {
-          "title": "Framework",
-          "url": "https://www.curseforge.com/minecraft/mc-mods/framework"
-        }
-      ]
-    },
-    {
-      "slug": "cozycore-aesthetics",
-      "title": "Cozycore Aesthetics",
-      "cfwidget": "cozycore-aesthetics",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/cozycore-aesthetics",
-      "logo": "media/cozycore-logo.png",
-      "summary": "Cute, cozy, kawaii and powerful armor with cool powers.",
-      "gallery": [
-        "https://media.forgecdn.net/attachments/2150/411/cozycore_showcase-jpg.jpg",
-        "https://media.forgecdn.net/attachments/2156/593/cozycore_wigs_lineup_850-png.png",
-        "https://media.forgecdn.net/attachments/2156/600/cherry_amber_gear_850-png.png",
-        "https://media.forgecdn.net/attachments/2156/599/cherry_amber_ef_weapons_850-png.png",
-        "https://media.forgecdn.net/attachments/2150/506/bonus-png.png"
-      ],
-      "category": "gear",
-      "side": "both",
-      "checked": "2026-12-13",
-      "builds": [
-        {
-          "loader": "forge",
-          "versions": [
-            "1.20.1"
-          ]
-        }
-      ],
-      "requires": [
-        {
-          "title": "Curios API",
-          "slug": "curios"
-        }
-      ],
-      "icon": "https://media.forgecdn.net/avatars/thumbnails/2175/823/256/256/639294474811906073.png"
-    },
-    {
-      "slug": "kaleidoscope-flora",
-      "title": "Kaleidoscope Flora",
-      "cfwidget": "kaleidoscope-flora",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/kaleidoscope-flora",
-      "summary": "An addon for Kaleidoscope Cookery that turns vanilla flowers into teas with magical effects.",
-      "icon": "https://media.forgecdn.net/avatars/thumbnails/2259/683/256/256/639317255351198349.png",
-      "gallery": [
-        "https://media.forgecdn.net/attachments/2337/487/hanami-tale-png.png",
-        "https://media.forgecdn.net/attachments/2337/490/lullaby-png.png",
-        "https://media.forgecdn.net/attachments/2337/485/first-bloom-png.png",
-        "https://media.forgecdn.net/attachments/2337/491/may-kiss-png.png",
-        "https://media.forgecdn.net/attachments/2337/493/spring-waltz-png.png",
-        "https://media.forgecdn.net/attachments/2337/482/crimson-heartbeat-png.png",
-        "https://media.forgecdn.net/attachments/2337/479/autumn-serenade-png.png",
-        "https://media.forgecdn.net/attachments/2337/504/when-the-wind-rises-png.png"
-      ],
-      "category": "food",
-      "side": "both",
-      "checked": "2026-12-13",
-      "builds": [
-        {
-          "loader": "forge",
-          "versions": [
-            "1.20.1"
-          ]
-        },
-        {
-          "loader": "neoforge",
-          "versions": [
-            "1.21.1"
-          ]
-        }
-      ],
-      "requires": [
-        {
-          "title": "Kaleidoscope Cookery",
-          "slug": "kaleidoscope-cookery"
-        }
-      ]
-    },
-    {
-      "modrinth": "offgrid",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/offgrid",
-      "category": "building"
-    },
-    {
-      "modrinth": "fwa",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/fwa",
-      "category": "visuals"
-    },
-    {
-      "modrinth": "snow-real-magic",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/snow-real-magic",
-      "category": "weather",
-      "gallery": [
-        "https://media.forgecdn.net/attachments/242/429/snowdemo2.gif",
-        "https://media.forgecdn.net/attachments/258/820/2019-08-07_12.png",
-        "https://media.forgecdn.net/attachments/242/427/snowdemo1.gif",
-        "https://media.forgecdn.net/attachments/242/433/snowdemo3.gif"
-      ]
-    },
-    {
-      "modrinth": "eating-animation",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/eating-animation-fabric",
-      "category": "visuals",
-      "gallery": [
-        "media/eating-animation-1.webp",
-        "media/eating-animation-2.webp"
-      ]
-    },
-    {
-      "modrinth": "the-sound-of-rain",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/the-sound-of-rain",
-      "category": "sound"
-    },
-    {
-      "modrinth": "itemphysic",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/itemphysic",
-      "category": "visuals",
-      "gallery": [
-        "https://i.ytimg.com/vi/2olVXdjduJw/maxresdefault.jpg"
-      ]
-    },
-    {
-      "modrinth": "mc2-interactive-foliage",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/mc2-interactive-foliage",
-      "category": "visuals"
-    },
-    {
-      "modrinth": "do-a-barrel-roll",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/do-a-barrel-roll",
-      "category": "adventure"
-    },
-    {
-      "modrinth": "enchanted-fishing-line",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/enchanted-fishing-line",
-      "category": "visuals"
-    },
-    {
-      "modrinth": "epic-fight",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/epic-fight-mod",
-      "category": "adventure"
-    },
-    {
-      "modrinth": "spatial-gui",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/spatial-gui",
-      "category": "visuals"
-    },
-    {
-      "modrinth": "fa-player-extension",
-      "curseforge": "https://www.curseforge.com/minecraft/texture-packs/fa-player-extension",
-      "category": "visuals",
-      "requires": [
-        {
-          "title": "Fresh Animations",
-          "url": "https://modrinth.com/resourcepack/fresh-animations"
-        },
-        {
-          "title": "Entity Model Features",
-          "slug": "entity-model-features"
-        },
-        {
-          "title": "Entity Texture Features",
-          "slug": "entitytexturefeatures"
-        }
-      ]
-    },
-    {
-      "modrinth": "regions-unexplored",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/regions-unexplored",
-      "category": "worldgen"
-    },
-    {
-      "modrinth": "jade",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/jade",
-      "category": "qol"
-    },
-    {
-      "modrinth": "what-are-they-up-to",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/what-are-they-up-to",
-      "category": "visuals"
-    },
-    {
-      "modrinth": "connected-glass",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/connected-glass",
-      "category": "building",
-      "logo": "media/connected-glass-logo.png"
-    },
-    {
-      "modrinth": "adorable-hamster-pets",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/adorable-hamster-pets",
-      "category": "mobs"
-    },
-    {
-      "modrinth": "ambientsounds",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/ambientsounds",
-      "category": "sound",
-      "gallery": [
-        "https://i.ytimg.com/vi/2Z1QIyxFUas/maxresdefault.jpg"
-      ]
-    },
-    {
-      "modrinth": "bartering-station",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/bartering-station",
-      "category": "qol"
-    },
-    {
-      "modrinth": "blur-perfected",
-      "category": "visuals"
-    },
-    {
-      "modrinth": "blahaj-of-undying",
-      "category": "visuals"
-    },
-    {
-      "modrinth": "borderless-fullscreen",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/borderless-fullscreen",
-      "category": "qol"
-    },
-    {
-      "modrinth": "chatanimation",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/chatanimation",
-      "category": "visuals"
-    },
-    {
-      "modrinth": "chat-heads",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/chat-heads",
-      "category": "qol"
-    },
-    {
-      "modrinth": "chimes",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/chimes",
-      "category": "building"
-    },
-    {
-      "modrinth": "comforts",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/comforts",
-      "category": "gear"
-    },
-    {
-      "modrinth": "coolrain",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/cool-rain",
-      "category": "sound"
-    },
-    {
-      "modrinth": "countereds-terrain-slabs",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/countereds-terrain-slabs",
-      "category": "worldgen"
-    },
-    {
-      "modrinth": "crop-critters",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/cropcritter",
-      "category": "food"
-    },
-    {
-      "modrinth": "cut-through",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/cut-through",
-      "category": "qol"
-    },
-    {
-      "modrinth": "dense-flowers",
-      "category": "visuals"
-    },
-    {
-      "modrinth": "dripsounds",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/dripsounds",
-      "category": "sound"
-    },
-    {
-      "modrinth": "dynamiccrosshair",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/dynamic-crosshair",
-      "category": "qol"
-    },
-    {
-      "modrinth": "eternal-starlight",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/eternal-starlight",
-      "category": "adventure"
-    },
-    {
-      "modrinth": "fancy-toasts",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/fancy-toasts",
-      "category": "visuals"
-    },
-    {
-      "modrinth": "farmers-delight",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/farmers-delight",
-      "category": "food",
-      "logo": "media/farmers-delight-logo.png"
-    },
-    {
-      "modrinth": "ghost",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/ghost",
-      "category": "mobs"
-    },
-    {
-      "modrinth": "golem-overhaul",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/golem-overhaul",
-      "category": "mobs",
-      "logo": "media/golem-overhaul-logo.png"
-    },
-    {
-      "modrinth": "grindy-elytras",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/grindy-elytras",
-      "category": "adventure"
-    },
-    {
-      "modrinth": "immersivethunder",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/immersivethunder",
-      "category": "sound"
-    },
-    {
-      "modrinth": "invmove",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/invmove",
-      "category": "qol",
-      "gallery": [
-        "media/invmove-demo.webp"
-      ]
-    },
-    {
-      "modrinth": "jei",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/jei",
-      "category": "qol"
-    },
-    {
-      "modrinth": "lukis-grand-capitals",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/lukis-grand-capitals",
-      "category": "worldgen"
-    },
-    {
-      "modrinth": "lukis-ancient-cities",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/lukis-ancient-cities",
-      "category": "worldgen"
-    },
-    {
-      "modrinth": "lukis-strongholds",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/lukis-strongholds",
-      "category": "worldgen"
-    },
-    {
-      "modrinth": "presence-footsteps",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/presence-footsteps",
-      "category": "sound"
-    },
-    {
-      "modrinth": "puresmores",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/puresmores",
-      "category": "food"
-    },
-    {
-      "modrinth": "pyrotechnic-elytra",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/pyrotechnic-elytra",
-      "category": "adventure",
-      "logo": "media/pyrotechnic-elytra-logo.png"
-    },
-    {
-      "modrinth": "reactive-music",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/reactive-music",
-      "category": "sound",
-      "gallery": [
-        "https://i.ytimg.com/vi/jwvqhKYaUWQ/maxresdefault.jpg"
-      ]
-    },
-    {
-      "modrinth": "simple-voice-chat",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/simple-voice-chat",
-      "category": "qol"
-    },
-    {
-      "modrinth": "sound-physics-perfected",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/sound-physics-perfected",
-      "category": "sound"
-    },
-    {
-      "modrinth": "too-many-bows",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/too-many-bows",
-      "category": "adventure",
-      "logo": "media/too-many-bows-logo.png"
-    },
-    {
-      "slug": "cinematic-interactions",
-      "title": "Cinematic Interactions",
-      "cfwidget": "cinematic-interactions",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/cinematic-interactions",
-      "summary": "Craft, forge, enchant and read through animated first-person interactions with Minecraft's workstations.",
-      "icon": "https://media.forgecdn.net/avatars/thumbnails/2116/190/256/256/639275140883581429.png",
-      "gallery": [
-        "https://media.forgecdn.net/attachments/2050/302/banner-poster-jpg.jpg",
-        "https://media.forgecdn.net/attachments/2050/303/showcase-three-scenes-poster-jpg.jpg",
-        "https://media.forgecdn.net/attachments/2050/304/showcase-station-transition-poster-jpg.jpg"
-      ],
-      "category": "visuals",
-      "side": "both",
-      "checked": "2026-12-14",
-      "builds": [
-        {
-          "loader": "fabric",
-          "versions": [
-            "1.20.1",
-            "1.21.1",
-            "1.21.11",
-            "26.1.1",
-            "26.1.2",
-            "26.2",
-            "26.3"
-          ]
-        },
-        {
-          "loader": "neoforge",
-          "versions": [
-            "1.21.1"
-          ]
-        },
-        {
-          "loader": "forge",
-          "versions": [
-            "1.20.1"
-          ]
-        }
-      ],
-      "requires": [
-        {
-          "title": "Fabric API (Fabric only)",
-          "slug": "fabric-api"
-        }
-      ]
-    },
-    {
-      "slug": "kaleidoscope-immersive-eating",
-      "title": "Kaleidoscope: Immersive Eating",
-      "cfwidget": "kaleidoscope-immersive-eating",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/kaleidoscope-immersive-eating",
-      "summary": "New first-person eating animations for Kaleidoscope Cookery's dishes.",
-      "icon": "https://media.forgecdn.net/avatars/thumbnails/1994/495/256/256/639227573533211203.png",
-      "gallery": [
-        "https://media.forgecdn.net/attachments/1906/37/34-z4ewi9z-nk4x-rt-ej6i-png.png",
-        "https://media.forgecdn.net/attachments/1906/40/jj-qhvuu-5-y-e6c7xb5-png.png",
-        "https://media.forgecdn.net/attachments/1906/46/f-1485szq-bq-57whon7nqy-png.png",
-        "https://media.forgecdn.net/attachments/1906/42/ue-1aq8b-pd9z-ajzcse-a-png.png",
-        "https://media.forgecdn.net/attachments/1906/41/y_wi-9-98-w-o-ur11wq-png.png",
-        "https://media.forgecdn.net/attachments/1906/55/s_hvq5gdie4-d-nao4-_n-0-png.png"
-      ],
-      "category": "food",
-      "side": "both",
-      "checked": "2026-12-14",
-      "builds": [
-        {
-          "loader": "fabric",
-          "versions": [
-            "1.20.1",
-            "1.21.1",
-            "26.1.2",
-            "26.2",
-            "26.3"
-          ]
-        },
-        {
-          "loader": "forge",
-          "versions": [
-            "1.20.1"
-          ]
-        },
-        {
-          "loader": "neoforge",
-          "versions": [
-            "1.21.1"
-          ]
-        }
-      ],
-      "requires": [
-        {
-          "title": "Kaleidoscope Cookery",
-          "slug": "kaleidoscope-cookery"
-        },
-        {
-          "title": "GeckoLib",
-          "slug": "geckolib"
-        }
-      ]
-    },
-    {
-      "modrinth": "rustling-leaves",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/rustling-leaves",
-      "category": "weather",
-      "gallery": [
-        "media/rustling-leaves-title.webp",
-        "media/rustling-leaves-forest.webp",
-        "media/rustling-leaves-lake.webp",
-        "media/rustling-leaves-taiga.webp"
-      ]
-    },
-    {
-      "modrinth": "tempestra",
-      "category": "weather"
-    },
-    {
-      "modrinth": "dynamicsurroundingsfabric",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/dynamic-surroundings",
-      "category": "sound",
-      "gallery": [
-        "https://i.ytimg.com/vi/guMuLeG3lck/maxresdefault.jpg",
-        "https://i.ytimg.com/vi/KGFZ1zf9R2s/maxresdefault.jpg",
-        "https://i.ytimg.com/vi/GbwaGX3JWeM/maxresdefault.jpg"
-      ]
-    },
-    {
-      "modrinth": "physicsmod",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/physics-mod",
-      "category": "visuals"
-    },
-    {
-      "slug": "weather-glass",
-      "title": "Weather Glass",
-      "cfwidget": "weather-glass",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/weather-glass",
-      "summary": "Rain, snow and frost on your windows: raindrops running down the glass, snowflakes and frost. Pixel art, client side.",
-      "icon": "https://media.forgecdn.net/avatars/thumbnails/2136/745/256/256/639281718178037273.png",
-      "gallery": [
-        "https://media.forgecdn.net/attachments/2085/76/01_cover-jpg.jpg",
-        "https://media.forgecdn.net/attachments/2085/63/04_rain_close-png.png",
-        "https://media.forgecdn.net/attachments/2085/64/05_frost_close-png.png",
-        "https://media.forgecdn.net/attachments/2085/79/06_rainy_night-jpg.jpg",
-        "https://media.forgecdn.net/attachments/2085/80/07_snowy_cottage-jpg.jpg",
-        "https://media.forgecdn.net/attachments/2085/81/08_rainy_evening-jpg.jpg",
-        "https://media.forgecdn.net/attachments/2085/67/11_overhangs-png.png"
-      ],
-      "category": "weather",
-      "side": "client",
-      "checked": "2026-12-15",
-      "builds": [
-        {
-          "loader": "fabric",
-          "versions": [
-            "1.20.1",
-            "1.21.1",
-            "1.21.11",
-            "26.2",
-            "26.3"
-          ]
-        },
-        {
-          "loader": "neoforge",
-          "versions": [
-            "1.21.1",
-            "1.21.11",
-            "26.2",
-            "26.3"
-          ]
-        },
-        {
-          "loader": "forge",
-          "versions": [
-            "1.20.1"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "realistic-waves",
-      "title": "Realistic Waves",
-      "cfwidget": "realistic-waves",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/realistic-waves",
-      "summary": "Rolling ocean swell, surf on the beaches and boats that ride the waves.",
-      "icon": "https://media.forgecdn.net/avatars/thumbnails/2078/831/256/256/639262688560599324.png",
-      "gallery": [
-        "https://media.forgecdn.net/attachments/2024/869/01-sunset-over-the-swell-png.png",
-        "https://media.forgecdn.net/attachments/2024/871/03-surf-along-a-sand-beach-png.png",
-        "https://media.forgecdn.net/attachments/2024/886/04-the-wash-on-the-sand-png.png",
-        "https://media.forgecdn.net/attachments/2024/876/05-clear-water-around-an-island-jpg.jpg",
-        "https://media.forgecdn.net/attachments/2024/877/06-boats-ride-the-swell-png.png",
-        "https://media.forgecdn.net/attachments/2024/878/07-swell-at-golden-hour-png.png",
-        "https://media.forgecdn.net/attachments/2024/880/09-thunderstorm-png.png",
-        "https://media.forgecdn.net/attachments/2024/881/10-moonrise-png.png",
-        "https://media.forgecdn.net/attachments/2024/870/02-without-and-with-png.png"
-      ],
-      "category": "weather",
-      "side": "client",
-      "checked": "2026-12-15",
-      "builds": [
-        {
-          "loader": "neoforge",
-          "versions": [
-            "1.21.1",
-            "26.2",
-            "26.3"
-          ]
-        },
-        {
-          "loader": "fabric",
-          "versions": [
-            "1.20.1",
-            "1.21.1",
-            "1.21.11",
-            "26.2",
-            "26.3"
-          ]
-        },
-        {
-          "loader": "forge",
-          "versions": [
-            "1.20.1"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "living-horizons",
-      "title": "Living Horizons",
-      "cfwidget": "living-horizons",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/living-horizons",
-      "summary": "Vanilla-style atmosphere without shaders: depth haze, sun glare, swaying grass, water ripples and ambient wildlife.",
-      "icon": "https://media.forgecdn.net/avatars/thumbnails/2155/999/256/256/639288048287203418.png",
-      "gallery": [
-        "https://media.forgecdn.net/attachments/2114/377/3-sunset-jpg.jpg",
-        "https://media.forgecdn.net/attachments/2122/64/1-taiga-sunrise-jpg.jpg",
-        "https://media.forgecdn.net/attachments/2114/371/2-depth-haze-jpg.jpg",
-        "https://media.forgecdn.net/attachments/2114/372/1-sun-glare-jpg.jpg",
-        "https://media.forgecdn.net/attachments/2114/378/4-flower-forest-jpg.jpg",
-        "https://media.forgecdn.net/attachments/2122/65/2-badlands-haze-jpg.jpg",
-        "https://media.forgecdn.net/attachments/2122/67/4-snowy-cliffs-jpg.jpg",
-        "https://media.forgecdn.net/attachments/2122/69/6-pale-garden-jpg.jpg",
-        "https://media.forgecdn.net/attachments/2122/70/7-shore-surf-jpg.jpg"
-      ],
-      "category": "weather",
-      "side": "client",
-      "checked": "2026-12-15",
-      "builds": [
-        {
-          "loader": "forge",
-          "versions": [
-            "1.12.2",
-            "1.16.5",
-            "1.18.2",
-            "1.19.2",
-            "1.20.1",
-            "1.21.1",
-            "1.7.10",
-            "26.3"
-          ]
-        },
-        {
-          "loader": "neoforge",
-          "versions": [
-            "1.20.1",
-            "1.21.1",
-            "26.3"
-          ]
-        },
-        {
-          "loader": "fabric",
-          "versions": [
-            "1.16.5",
-            "1.18.2",
-            "1.19.2",
-            "1.20.1",
-            "1.21.1",
-            "26.3"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "immersivevfx",
-      "title": "ImmersiveVFX",
-      "cfwidget": "immersivevfx",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/immersivevfx",
-      "summary": "A light vanilla-plus visual overhaul: gentle shader effects, particles and animations that keep the vanilla feel and your frame rate.",
-      "icon": "https://media.forgecdn.net/avatars/thumbnails/2148/993/256/256/639285601353372862.png",
-      "gallery": [
-        "https://i.imgur.com/QhMjJ55.jpeg",
-        "https://i.imgur.com/lLN3ewH.png",
-        "https://i.imgur.com/ZaOBO2h.png",
-        "https://i.imgur.com/1ndGKl8.png"
-      ],
-      "category": "weather",
-      "side": "client",
-      "checked": "2026-12-15",
-      "builds": [
-        {
-          "loader": "fabric",
-          "versions": [
-            "26.3"
-          ]
-        },
-        {
-          "loader": "neoforge",
-          "versions": [
-            "26.3"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "living-wind",
-      "title": "Living Wind",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/living-wind",
-      "summary": "A full wind system: gusts and breezy days, drifting leaves and petals, wind-blown particles, pinwheels, kites and flags.",
-      "icon": "https://media.forgecdn.net/avatars/1070/13/638605220544214742.webp",
-      "gallery": [
-        "https://i.ibb.co/Pz6wQKt7/Living-Wind-Showcase-Cozy-Indoor.webp",
-        "https://i.ibb.co/HDmLY7SL/Living-Wind-Showcase-Blocks.webp",
-        "https://i.ibb.co/ZRB1Q5nR/Showcase-Items-Pinwheels.webp",
-        "https://i.ibb.co/bjtq9fGx/Showcase-Items-Balloons.webp",
-        "https://i.ibb.co/NdmcyWFS/Showcase-Items-Kite.webp",
-        "https://i.ibb.co/7t76LHST/Showcase-Items-Flag.webp"
-      ],
-      "category": "weather",
-      "side": "both",
-      "checked": "2026-12-15",
-      "builds": [
-        {
-          "loader": "fabric",
-          "versions": [
-            "1.20.1",
-            "1.21.1",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        },
-        {
-          "loader": "neoforge",
-          "versions": [
-            "1.21.1",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        },
-        {
-          "loader": "forge",
-          "versions": [
-            "1.20.1"
-          ]
-        }
-      ],
-      "updated": "2026-12-15",
-      "downloads": 338300
-    },
-    {
-      "modrinth": "envelope",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/envelope",
-      "category": "qol",
-      "logo": "media/envelope-logo.png"
-    },
-    {
-      "modrinth": "scholar",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/scholar",
-      "category": "qol",
-      "logo": "media/scholar-logo.png"
-    },
-    {
-      "modrinth": "hadean-breathe",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/hadean-breathe",
-      "category": "adventure"
-    },
-    {
-      "modrinth": "sizeable-foliage",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/sizeable-foliage",
-      "category": "worldgen"
-    },
-    {
-      "modrinth": "craft-find",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/craft-find",
-      "category": "gear"
-    },
-    {
-      "modrinth": "betterend",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/betterend",
-      "category": "worldgen"
-    },
-    {
-      "modrinth": "oneconfig",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/oneconfig",
-      "category": "qol"
-    },
-    {
-      "modrinth": "entityculling",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/entityculling",
-      "category": "performance"
-    },
-    {
-      "modrinth": "show-me-your-skin",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/show-me-your-skin",
-      "category": "visuals"
-    },
-    {
-      "slug": "popping-leaves",
-      "title": "Popping Leaves",
-      "cfwidget": "1824283",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/popping-leaves",
-      "summary": "Cut a tree and its leaves pop away in a fast wave: each leaf squashes out in a spray of pixel chips instead of lingering for a minute.",
-      "icon": "https://media.forgecdn.net/avatars/2232/343/639309658144993968.webp",
-      "gallery": [
-        "https://media.forgecdn.net/attachments/2257/254/banner-webp.webp",
-        "https://media.forgecdn.net/attachments/2257/255/oak-plain-webp.webp",
-        "https://media.forgecdn.net/attachments/2257/256/giant-spruce-webp.webp",
-        "https://media.forgecdn.net/attachments/2257/257/birch-fell-webp.webp",
-        "https://media.forgecdn.net/attachments/2257/258/oak-fell-webp.webp"
-      ],
-      "category": "visuals",
-      "side": "client",
-      "checked": "2026-12-16",
-      "builds": [
-        {
-          "loader": "forge",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        },
-        {
-          "loader": "neoforge",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        },
-        {
-          "loader": "fabric",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "tidy-pockets",
-      "title": "Tidy Pockets",
-      "cfwidget": "1709849",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/tidy-pockets",
-      "summary": "Instant inventory sorting, slot locking, hotbar refill, tool-break protection and mouse shortcuts, all client-side, with quick cartoon animations.",
-      "icon": "https://media.forgecdn.net/avatars/2099/53/639269549862271754.webp",
-      "gallery": [
-        "https://media.forgecdn.net/attachments/1972/555/banner-animated-gif.gif",
-        "https://media.forgecdn.net/attachments/1979/783/tp_sort-gif.gif",
-        "https://media.forgecdn.net/attachments/1979/781/tp_refill-gif.gif",
-        "https://media.forgecdn.net/attachments/1979/780/tp_protect-gif.gif",
-        "https://media.forgecdn.net/attachments/1979/784/tp_locks-gif.gif",
-        "https://media.forgecdn.net/attachments/1979/786/tp_drag-gif.gif",
-        "https://media.forgecdn.net/attachments/1979/787/tp_hotbar-gif.gif",
-        "https://media.forgecdn.net/attachments/1979/791/tp_open-gif.gif"
-      ],
-      "category": "qol",
-      "side": "both",
-      "checked": "2026-12-16",
-      "builds": [
-        {
-          "loader": "forge",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        },
-        {
-          "loader": "neoforge",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        },
-        {
-          "loader": "fabric",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "1.21.4",
-            "1.21.7",
-            "1.21.8",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        }
-      ],
-      "modrinthPage": "https://modrinth.com/mod/tidy-pockets",
-      "modrinthNote": "fewer versions"
-    },
-    {
-      "slug": "let-it-snow",
-      "title": "Let it snow!",
-      "cfwidget": "1868173",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/let-it-snow",
-      "summary": "Snow that settles on everything: caps, drifts, icicles, frosted windows, snowy animals, footprints and cold breath.",
-      "icon": "https://media.forgecdn.net/avatars/2292/249/639326184424855872.webp",
-      "gallery": [
-        "https://media.forgecdn.net/attachments/2381/298/banner-webp.webp",
-        "https://media.forgecdn.net/attachments/2381/299/aurora-webp.webp",
-        "https://media.forgecdn.net/attachments/2381/301/settings-webp.webp"
-      ],
-      "category": "weather",
-      "side": "client",
-      "checked": "2026-12-16",
-      "builds": [
-        {
-          "loader": "forge",
-          "versions": [
-            "1.20.1",
-            "1.21.1",
-            "26.3",
-            "26.4"
-          ]
-        },
-        {
-          "loader": "neoforge",
-          "versions": [
-            "1.20.1",
-            "1.21.1",
-            "26.3",
-            "26.4"
-          ]
-        },
-        {
-          "loader": "fabric",
-          "versions": [
-            "1.20.1",
-            "1.21.1",
-            "26.3",
-            "26.4"
-          ]
-        }
-      ],
-      "requires": [
-        {
-          "title": "Fabric API (Fabric only)",
-          "slug": "fabric-api"
-        }
-      ]
-    },
-    {
-      "slug": "harvest-sweep",
-      "title": "Harvest Sweep",
-      "cfwidget": "1844526",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/harvest-sweep",
-      "summary": "Right-click a ripe crop to pick and replant it; swing a hoe and a band of the field falls in one scythe pass.",
-      "icon": "https://media.forgecdn.net/avatars/2259/788/639317287153470740.webp",
-      "gallery": [
-        "https://media.forgecdn.net/attachments/2311/963/gallery-banner-webp.webp",
-        "https://media.forgecdn.net/attachments/2311/964/gallery-hero-webp.webp",
-        "https://media.forgecdn.net/attachments/2311/965/gallery-hoes-webp.webp",
-        "https://media.forgecdn.net/attachments/2311/966/gallery-hand-webp.webp",
-        "https://media.forgecdn.net/attachments/2311/967/gallery-cane-webp.webp"
-      ],
-      "category": "food",
-      "side": "both",
-      "checked": "2026-12-16",
-      "builds": [
-        {
-          "loader": "fabric",
-          "versions": [
-            "1.20.1",
-            "1.21.1",
-            "1.21.11",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        },
-        {
-          "loader": "forge",
-          "versions": [
-            "1.20.1",
-            "1.21.1",
-            "1.21.11",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        },
-        {
-          "loader": "neoforge",
-          "versions": [
-            "1.20.1",
-            "1.21.1",
-            "1.21.11",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "travelers-lantern",
-      "title": "Traveler's Lantern",
-      "cfwidget": "1717907",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/travelers-lantern",
-      "summary": "Hang a lantern on your belt: it lights your way hands-free with smooth moving light and swings as you move. Works client-only on any server.",
-      "icon": "https://media.forgecdn.net/avatars/2099/22/639269541561442186.webp",
-      "gallery": [
-        "https://media.forgecdn.net/attachments/1989/614/banner-gif.gif",
-        "https://raw.githubusercontent.com/ProfetGit/travelers-lantern/main/docs/page/hero-95440168.webp"
-      ],
-      "category": "gear",
-      "side": "both",
-      "checked": "2026-12-16",
-      "builds": [
-        {
-          "loader": "fabric",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        },
-        {
-          "loader": "forge",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "26.1.2",
-            "26.2",
-            "26.3"
-          ]
-        },
-        {
-          "loader": "neoforge",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        }
-      ],
-      "modrinthPage": "https://modrinth.com/mod/travelers-lantern",
-      "modrinthNote": "fewer versions"
-    },
-    {
-      "slug": "far-out-zoom",
-      "title": "Far Out Zoom",
-      "cfwidget": "1717893",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/far-out-zoom",
-      "summary": "Zoom into the horizon with C: springy zoom, scroll up to 64x, steady aim, far mobs that stay visible and a rangefinder. Client-side.",
-      "icon": "https://media.forgecdn.net/avatars/2099/55/639269550211060394.webp",
-      "gallery": [
-        "https://media.forgecdn.net/attachments/1989/606/banner-gif.gif",
-        "https://media.forgecdn.net/attachments/1989/607/camp-gif.gif",
-        "https://media.forgecdn.net/attachments/1989/608/creeper-gif.gif",
-        "https://media.forgecdn.net/attachments/1989/609/village-gif.gif"
-      ],
-      "category": "qol",
-      "side": "client",
-      "checked": "2026-12-16",
-      "builds": [
-        {
-          "loader": "fabric",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        },
-        {
-          "loader": "forge",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        },
-        {
-          "loader": "neoforge",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        }
-      ],
-      "modrinthPage": "https://modrinth.com/mod/far-out-zoom",
-      "modrinthNote": "fewer versions"
-    },
-    {
-      "slug": "profets-timber",
-      "title": "Profet's Timber",
-      "cfwidget": "1709833",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/profets-timber",
-      "summary": "Chop one log and the whole tree comes down, cartoon style: it creaks, tips over, bursts into leaves and pops apart into its drops. Only needed on the server.",
-      "icon": "https://media.forgecdn.net/avatars/2098/897/639269479294806095.webp",
-      "gallery": [
-        "https://media.forgecdn.net/attachments/1972/527/banner-animated-gif.gif",
-        "https://media.forgecdn.net/attachments/1974/845/timber_spruce-gif.gif",
-        "https://media.forgecdn.net/attachments/1974/849/timber_cherry-gif.gif",
-        "https://media.forgecdn.net/attachments/1974/850/timber_birch-gif.gif",
-        "https://media.forgecdn.net/attachments/1974/851/timber_oak-gif.gif"
-      ],
-      "category": "qol",
-      "side": "both",
-      "checked": "2026-12-16",
-      "builds": [
-        {
-          "loader": "fabric",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "1.21.4",
-            "1.21.7",
-            "1.21.8",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        },
-        {
-          "loader": "forge",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "1.21.4",
-            "1.21.7",
-            "1.21.8",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        },
-        {
-          "loader": "neoforge",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "1.21.4",
-            "1.21.7",
-            "1.21.8",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "enchanted-timber",
-      "title": "Enchanted Timber",
-      "cfwidget": "1709840",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/enchanted-timber",
-      "summary": "Add-on for Timber: only axes with the new Timber enchantment fell the whole tree. Find it at the enchanting table, from librarians or in loot.",
-      "icon": "https://media.forgecdn.net/avatars/2099/28/639269542798617743.webp",
-      "gallery": [
-        "https://media.forgecdn.net/attachments/1972/536/banner-animated-gif.gif",
-        "https://media.forgecdn.net/attachments/1974/861/timber_spruce-gif.gif",
-        "https://media.forgecdn.net/attachments/1974/862/timber_cherry-gif.gif",
-        "https://media.forgecdn.net/attachments/1974/863/timber_birch-gif.gif",
-        "https://media.forgecdn.net/attachments/1974/864/timber_oak-gif.gif"
-      ],
-      "category": "qol",
-      "side": "both",
-      "checked": "2026-12-16",
-      "builds": [
-        {
-          "loader": "forge",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "1.21.4",
-            "1.21.7",
-            "1.21.8",
-            "26.1.2",
-            "26.2",
-            "26.3"
-          ]
-        },
-        {
-          "loader": "neoforge",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "1.21.4",
-            "1.21.7",
-            "1.21.8",
-            "26.1.2",
-            "26.2",
-            "26.3"
-          ]
-        },
-        {
-          "loader": "fabric",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "1.21.4",
-            "1.21.7",
-            "1.21.8",
-            "26.1.2",
-            "26.2",
-            "26.3"
-          ]
-        }
-      ],
-      "modrinthPage": "https://modrinth.com/mod/enchanted-timber",
-      "modrinthNote": "fewer versions",
-      "requires": [
-        {
-          "title": "Profet's Timber",
-          "url": "https://www.curseforge.com/minecraft/mc-mods/profets-timber"
-        }
-      ]
-    },
-    {
-      "slug": "profets-veinminer",
-      "title": "Profet's Veinminer",
-      "cfwidget": "1709829",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/profets-veinminer",
-      "summary": "Sneak, mine one ore, and the whole vein comes out in a chain reaction. Respects Fortune, Silk Touch, tool tier and durability. Only needed on the server.",
-      "icon": "https://media.forgecdn.net/avatars/2099/4/639269534237128443.webp",
-      "gallery": [
-        "https://media.forgecdn.net/attachments/1972/469/banner-animated-gif.gif",
-        "https://media.forgecdn.net/attachments/1978/355/veinminer_diamond-gif.gif",
-        "https://media.forgecdn.net/attachments/1978/356/veinminer_copper-gif.gif",
-        "https://media.forgecdn.net/attachments/2190/497/settings-screen-png.png"
-      ],
-      "category": "qol",
-      "side": "both",
-      "checked": "2026-12-16",
-      "builds": [
-        {
-          "loader": "forge",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "1.21.4",
-            "1.21.7",
-            "1.21.8",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        },
-        {
-          "loader": "neoforge",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "1.21.4",
-            "1.21.7",
-            "1.21.8",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        },
-        {
-          "loader": "fabric",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "1.21.4",
-            "1.21.7",
-            "1.21.8",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "enchanted-veinminer",
-      "title": "Enchanted Veinminer",
-      "cfwidget": "1709837",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/enchanted-veinminer",
-      "summary": "Add-on for Veinminer: only pickaxes with the new Veinminer enchantment break the whole vein. Find it at the enchanting table, from librarians or in loot.",
-      "icon": "https://media.forgecdn.net/avatars/2099/26/639269542588277700.webp",
-      "gallery": [
-        "https://media.forgecdn.net/attachments/1972/530/banner-animated-gif.gif",
-        "https://media.forgecdn.net/attachments/1978/358/veinminer_diamond-gif.gif",
-        "https://media.forgecdn.net/attachments/1978/359/veinminer_copper-gif.gif"
-      ],
-      "category": "qol",
-      "side": "both",
-      "checked": "2026-12-16",
-      "builds": [
-        {
-          "loader": "forge",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "1.21.4",
-            "1.21.7",
-            "1.21.8",
-            "26.1.2",
-            "26.2",
-            "26.3"
-          ]
-        },
-        {
-          "loader": "neoforge",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "1.21.4",
-            "1.21.7",
-            "1.21.8",
-            "26.1.2",
-            "26.2",
-            "26.3"
-          ]
-        },
-        {
-          "loader": "fabric",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "1.21.4",
-            "1.21.7",
-            "1.21.8",
-            "26.1.2",
-            "26.2",
-            "26.3"
-          ]
-        }
-      ],
-      "modrinthPage": "https://modrinth.com/mod/enchanted-veinminer",
-      "modrinthNote": "fewer versions",
-      "requires": [
-        {
-          "title": "Profet's Veinminer",
-          "url": "https://www.curseforge.com/minecraft/mc-mods/profets-veinminer"
-        }
-      ]
-    },
-    {
-      "slug": "profets-build-buddy",
-      "title": "Profet's Build Buddy",
-      "cfwidget": "1742553",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/profets-build-buddy",
-      "summary": "Blueprints, made easy. See a build as a ghost in your world and put it up block by block, with hints that tell you what to do next. Client side.",
-      "icon": "https://media.forgecdn.net/avatars/2114/880/639274683499135114.webp",
-      "gallery": [
-        "https://media.forgecdn.net/attachments/2047/703/01-finished-house-jpg.jpg",
-        "https://media.forgecdn.net/attachments/2047/704/02-ghost-jpg.jpg",
-        "https://media.forgecdn.net/attachments/2047/715/ghost-lock-webp.webp",
-        "https://media.forgecdn.net/attachments/2047/716/auto-build-webp.webp",
-        "https://media.forgecdn.net/attachments/2047/705/03-tool-wheel-jpg.jpg",
-        "https://media.forgecdn.net/attachments/2047/706/04-materials-jpg.jpg",
-        "https://media.forgecdn.net/attachments/2047/708/06-library-jpg.jpg"
-      ],
-      "category": "building",
-      "side": "client",
-      "checked": "2026-12-16",
-      "builds": [
-        {
-          "loader": "fabric",
-          "versions": [
-            "26.2",
-            "26.3"
-          ]
-        }
-      ],
-      "requires": [
-        {
-          "title": "Fabric API (Fabric only)",
-          "slug": "fabric-api"
-        }
-      ]
-    },
-    {
-      "slug": "having-a-blast",
-      "title": "Having a Blast",
-      "cfwidget": "1715908",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/having-a-blast",
-      "summary": "Cartoon explosions: blasted blocks fly, bounce and pop into their drops, and craters can rebuild themselves.",
-      "icon": "https://media.forgecdn.net/avatars/2099/33/639269543707156221.webp",
-      "gallery": [
-        "https://media.forgecdn.net/attachments/1984/817/banner-animated-gif.gif",
-        "https://media.forgecdn.net/attachments/1985/588/hab_boom-gif.gif",
-        "https://media.forgecdn.net/attachments/1985/589/hab_repair-gif.gif"
-      ],
-      "category": "visuals",
-      "side": "both",
-      "checked": "2026-12-16",
-      "builds": [
-        {
-          "loader": "forge",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        },
-        {
-          "loader": "neoforge",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        },
-        {
-          "loader": "fabric",
-          "versions": [
-            "1.20.1",
-            "1.21",
-            "1.21.1",
-            "1.21.11",
-            "1.21.4",
-            "1.21.7",
-            "1.21.8",
-            "26.1.2",
-            "26.2",
-            "26.3",
-            "26.4"
-          ]
-        }
-      ],
-      "modrinthPage": "https://modrinth.com/mod/having-a-blast",
-      "modrinthNote": "fewer versions"
+ "mods": [
+  {
+   "modrinth": "mystics-biomes",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/mystics-biomes",
+   "logo": "https://i.imgur.com/Y4bgOJ2.png"
+  },
+  {
+   "modrinth": "critters-and-companions",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/critters-and-companions",
+   "logo": "https://i.imgur.com/THxDIWa.png"
+  },
+  {
+   "modrinth": "cobblemon",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/cobblemon",
+   "category": "mobs",
+   "logo": "https://gitlab.com/cable-mc/cobblemon-assets/-/raw/master/graphics/cobblemon_logomark_logotype.png"
+  },
+  {
+   "modrinth": "lootr",
+   "curseforge": [
+    {
+     "label": "Forge & NeoForge",
+     "url": "https://www.curseforge.com/minecraft/mc-mods/lootr"
+    },
+    {
+     "label": "Fabric",
+     "url": "https://www.curseforge.com/minecraft/mc-mods/lootr-fabric"
     }
-  ]
+   ]
+  },
+  {
+   "modrinth": "mermod",
+   "curseforge": [
+    {
+     "label": "Fabric",
+     "url": "https://www.curseforge.com/minecraft/mc-mods/mermod-fabric"
+    },
+    {
+     "label": "NeoForge",
+     "url": "https://www.curseforge.com/minecraft/mc-mods/mermod-neoforge"
+    }
+   ],
+   "gallery": [
+    "https://user-images.githubusercontent.com/52404366/189512244-52377ec0-6605-4202-823b-bcd32da08e1d.png"
+   ]
+  },
+  {
+   "slug": "swem",
+   "title": "Star Worm Equestrian",
+   "cfwidget": "swem",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/swem",
+   "modrinthPage": "https://modrinth.com/mod/swem",
+   "modrinthNote": "outdated",
+   "summary": "Upgrading everything Minecraft equestrian, in our love for horses.",
+   "icon": "https://media.forgecdn.net/avatars/thumbnails/896/453/256/256/638341525053284654.png",
+   "gallery": [
+    "https://wiki.swequestrian.com/uploads/images/gallery/2026-11/scaled-1680-/gl6image.png",
+    "https://wiki.swequestrian.com/uploads/images/gallery/2026-11/scaled-1680-/b9Mimage.png",
+    "https://wiki.swequestrian.com/uploads/images/gallery/2026-11/scaled-1680-/9azimage.png"
+   ],
+   "category": "mobs",
+   "side": "both",
+   "checked": "2026-12-13",
+   "builds": [
+    {
+     "loader": "forge",
+     "versions": [
+      "1.16.5",
+      "1.18.2",
+      "1.20.1"
+     ]
+    },
+    {
+     "loader": "neoforge",
+     "versions": [
+      "1.20.1",
+      "1.21.1"
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "title": "GeckoLib",
+     "slug": "geckolib"
+    },
+    {
+     "title": "playerAnimator",
+     "slug": "playeranimator"
+    }
+   ]
+  },
+  {
+   "modrinth": "book-of-dragons",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/book-of-dragons",
+   "logo": "media/book-of-dragons-logo.png",
+   "category": "mobs"
+  },
+  {
+   "modrinth": "punchy-fpa",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/punchy",
+   "logo": "media/punchy-logo.png",
+   "category": "visuals"
+  },
+  {
+   "modrinth": "handson-delight",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/hands-on-delight",
+   "category": "food",
+   "gallery": [
+    "https://raw.githubusercontent.com/Pocky-l/handson-delight/main/docs/showcase/pot.gif",
+    "https://raw.githubusercontent.com/Pocky-l/handson-delight/main/docs/showcase/board.gif",
+    "https://raw.githubusercontent.com/Pocky-l/handson-delight/main/docs/showcase/skillet_toss.gif",
+    "https://raw.githubusercontent.com/Pocky-l/handson-delight/main/docs/showcase/sandwich_build.gif",
+    "https://raw.githubusercontent.com/Pocky-l/handson-delight/main/docs/showcase/keg.gif"
+   ]
+  },
+  {
+   "modrinth": "inventory-particles",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/inventory-particles",
+   "category": "visuals"
+  },
+  {
+   "modrinth": "afk-cinematics",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/afk-cinematics",
+   "category": "visuals"
+  },
+  {
+   "modrinth": "ping-wheel",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/ping-wheel",
+   "category": "qol"
+  },
+  {
+   "modrinth": "gtp",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/grand-teleport-gtp",
+   "gallery": [
+    "https://i.ytimg.com/vi/VU99CEmt75U/maxresdefault.jpg"
+   ],
+   "category": "visuals"
+  },
+  {
+   "slug": "backpacked",
+   "title": "Backpacked",
+   "cfwidget": "backpacked",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/backpacked",
+   "logo": "media/backpacked-logo.png",
+   "summary": "A vanilla-friendly backpack mod with unlock-based progression, augments, customisation and pickpocketing.",
+   "icon": "https://media.forgecdn.net/avatars/thumbnails/1623/383/256/256/639043293014076242.png",
+   "gallery": [
+    "https://media.forgecdn.net/attachments/1474/815/screenshot_0-png.png",
+    "https://media.forgecdn.net/attachments/1474/816/screenshot_1-png.png",
+    "https://media.forgecdn.net/attachments/1474/817/screenshot_2-png.png",
+    "https://media.forgecdn.net/attachments/1474/818/screenshot_3-png.png",
+    "https://media.forgecdn.net/attachments/1474/819/screenshot_4-png.png",
+    "https://media.forgecdn.net/attachments/1474/820/screenshot_5-png.png"
+   ],
+   "category": "gear",
+   "side": "both",
+   "checked": "2026-12-13",
+   "builds": [
+    {
+     "loader": "forge",
+     "versions": [
+      "1.12.2",
+      "1.14.4",
+      "1.15.2",
+      "1.16.5",
+      "1.18.2",
+      "1.19.2",
+      "1.19.4",
+      "1.20.1",
+      "1.20.4",
+      "1.20.6"
+     ]
+    },
+    {
+     "loader": "fabric",
+     "versions": [
+      "1.20.1",
+      "1.20.4",
+      "1.20.6",
+      "1.21.1",
+      "1.21.11",
+      "26.1.1",
+      "26.1.2"
+     ]
+    },
+    {
+     "loader": "neoforge",
+     "versions": [
+      "1.20.4",
+      "1.20.6",
+      "1.21.1",
+      "1.21.11",
+      "26.1.1",
+      "26.1.2"
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "title": "Framework",
+     "url": "https://www.curseforge.com/minecraft/mc-mods/framework"
+    }
+   ]
+  },
+  {
+   "slug": "cozycore-aesthetics",
+   "title": "Cozycore Aesthetics",
+   "cfwidget": "cozycore-aesthetics",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/cozycore-aesthetics",
+   "logo": "media/cozycore-logo.png",
+   "summary": "Cute, cozy, kawaii and powerful armor with cool powers.",
+   "gallery": [
+    "https://media.forgecdn.net/attachments/2150/411/cozycore_showcase-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2156/593/cozycore_wigs_lineup_850-png.png",
+    "https://media.forgecdn.net/attachments/2156/600/cherry_amber_gear_850-png.png",
+    "https://media.forgecdn.net/attachments/2156/599/cherry_amber_ef_weapons_850-png.png",
+    "https://media.forgecdn.net/attachments/2150/506/bonus-png.png"
+   ],
+   "category": "gear",
+   "side": "both",
+   "checked": "2026-12-13",
+   "builds": [
+    {
+     "loader": "forge",
+     "versions": [
+      "1.20.1"
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "title": "Curios API",
+     "slug": "curios"
+    }
+   ],
+   "icon": "https://media.forgecdn.net/avatars/thumbnails/2175/823/256/256/639294474811906073.png"
+  },
+  {
+   "slug": "kaleidoscope-flora",
+   "title": "Kaleidoscope Flora",
+   "cfwidget": "kaleidoscope-flora",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/kaleidoscope-flora",
+   "summary": "An addon for Kaleidoscope Cookery that turns vanilla flowers into teas with magical effects.",
+   "icon": "https://media.forgecdn.net/avatars/thumbnails/2259/683/256/256/639317255351198349.png",
+   "gallery": [
+    "https://media.forgecdn.net/attachments/2337/487/hanami-tale-png.png",
+    "https://media.forgecdn.net/attachments/2337/490/lullaby-png.png",
+    "https://media.forgecdn.net/attachments/2337/485/first-bloom-png.png",
+    "https://media.forgecdn.net/attachments/2337/491/may-kiss-png.png",
+    "https://media.forgecdn.net/attachments/2337/493/spring-waltz-png.png",
+    "https://media.forgecdn.net/attachments/2337/482/crimson-heartbeat-png.png",
+    "https://media.forgecdn.net/attachments/2337/479/autumn-serenade-png.png",
+    "https://media.forgecdn.net/attachments/2337/504/when-the-wind-rises-png.png"
+   ],
+   "category": "food",
+   "side": "both",
+   "checked": "2026-12-13",
+   "builds": [
+    {
+     "loader": "forge",
+     "versions": [
+      "1.20.1"
+     ]
+    },
+    {
+     "loader": "neoforge",
+     "versions": [
+      "1.21.1"
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "title": "Kaleidoscope Cookery",
+     "slug": "kaleidoscope-cookery"
+    }
+   ]
+  },
+  {
+   "modrinth": "offgrid",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/offgrid",
+   "category": "building"
+  },
+  {
+   "modrinth": "fwa",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/fwa",
+   "category": "visuals"
+  },
+  {
+   "modrinth": "snow-real-magic",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/snow-real-magic",
+   "category": "weather",
+   "gallery": [
+    "https://media.forgecdn.net/attachments/242/429/snowdemo2.gif",
+    "https://media.forgecdn.net/attachments/258/820/2019-08-07_12.png",
+    "https://media.forgecdn.net/attachments/242/427/snowdemo1.gif",
+    "https://media.forgecdn.net/attachments/242/433/snowdemo3.gif"
+   ]
+  },
+  {
+   "modrinth": "eating-animation",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/eating-animation-fabric",
+   "category": "visuals",
+   "gallery": [
+    "media/eating-animation-1.webp",
+    "media/eating-animation-2.webp"
+   ]
+  },
+  {
+   "modrinth": "the-sound-of-rain",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/the-sound-of-rain",
+   "category": "sound"
+  },
+  {
+   "modrinth": "itemphysic",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/itemphysic",
+   "category": "visuals",
+   "gallery": [
+    "https://i.ytimg.com/vi/2olVXdjduJw/maxresdefault.jpg"
+   ]
+  },
+  {
+   "modrinth": "mc2-interactive-foliage",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/mc2-interactive-foliage",
+   "category": "visuals"
+  },
+  {
+   "modrinth": "do-a-barrel-roll",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/do-a-barrel-roll",
+   "category": "adventure"
+  },
+  {
+   "modrinth": "enchanted-fishing-line",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/enchanted-fishing-line",
+   "category": "visuals"
+  },
+  {
+   "modrinth": "epic-fight",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/epic-fight-mod",
+   "category": "adventure"
+  },
+  {
+   "modrinth": "spatial-gui",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/spatial-gui",
+   "category": "visuals"
+  },
+  {
+   "modrinth": "fa-player-extension",
+   "curseforge": "https://www.curseforge.com/minecraft/texture-packs/fa-player-extension",
+   "category": "visuals",
+   "requires": [
+    {
+     "title": "Fresh Animations",
+     "url": "https://modrinth.com/resourcepack/fresh-animations"
+    },
+    {
+     "title": "Entity Model Features",
+     "slug": "entity-model-features"
+    },
+    {
+     "title": "Entity Texture Features",
+     "slug": "entitytexturefeatures"
+    }
+   ]
+  },
+  {
+   "modrinth": "regions-unexplored",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/regions-unexplored",
+   "category": "worldgen"
+  },
+  {
+   "modrinth": "jade",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/jade",
+   "category": "qol"
+  },
+  {
+   "modrinth": "what-are-they-up-to",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/what-are-they-up-to",
+   "category": "visuals"
+  },
+  {
+   "modrinth": "connected-glass",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/connected-glass",
+   "category": "building",
+   "logo": "media/connected-glass-logo.png"
+  },
+  {
+   "modrinth": "adorable-hamster-pets",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/adorable-hamster-pets",
+   "category": "mobs"
+  },
+  {
+   "modrinth": "ambientsounds",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/ambientsounds",
+   "category": "sound",
+   "gallery": [
+    "https://i.ytimg.com/vi/2Z1QIyxFUas/maxresdefault.jpg"
+   ]
+  },
+  {
+   "modrinth": "bartering-station",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/bartering-station",
+   "category": "qol"
+  },
+  {
+   "modrinth": "blur-perfected",
+   "category": "visuals"
+  },
+  {
+   "modrinth": "blahaj-of-undying",
+   "category": "visuals"
+  },
+  {
+   "modrinth": "borderless-fullscreen",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/borderless-fullscreen",
+   "category": "qol"
+  },
+  {
+   "modrinth": "chatanimation",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/chatanimation",
+   "category": "visuals"
+  },
+  {
+   "modrinth": "chat-heads",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/chat-heads",
+   "category": "qol"
+  },
+  {
+   "modrinth": "chimes",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/chimes",
+   "category": "building"
+  },
+  {
+   "modrinth": "comforts",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/comforts",
+   "category": "gear"
+  },
+  {
+   "modrinth": "coolrain",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/cool-rain",
+   "category": "sound"
+  },
+  {
+   "modrinth": "countereds-terrain-slabs",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/countereds-terrain-slabs",
+   "category": "worldgen"
+  },
+  {
+   "modrinth": "crop-critters",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/cropcritter",
+   "category": "food"
+  },
+  {
+   "modrinth": "cut-through",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/cut-through",
+   "category": "qol"
+  },
+  {
+   "modrinth": "dense-flowers",
+   "category": "visuals"
+  },
+  {
+   "modrinth": "dripsounds",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/dripsounds",
+   "category": "sound"
+  },
+  {
+   "modrinth": "dynamiccrosshair",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/dynamic-crosshair",
+   "category": "qol"
+  },
+  {
+   "modrinth": "eternal-starlight",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/eternal-starlight",
+   "category": "adventure"
+  },
+  {
+   "modrinth": "fancy-toasts",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/fancy-toasts",
+   "category": "visuals"
+  },
+  {
+   "modrinth": "farmers-delight",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/farmers-delight",
+   "category": "food",
+   "logo": "media/farmers-delight-logo.png"
+  },
+  {
+   "modrinth": "ghost",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/ghost",
+   "category": "mobs"
+  },
+  {
+   "modrinth": "golem-overhaul",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/golem-overhaul",
+   "category": "mobs",
+   "logo": "media/golem-overhaul-logo.png"
+  },
+  {
+   "modrinth": "grindy-elytras",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/grindy-elytras",
+   "category": "adventure"
+  },
+  {
+   "modrinth": "immersivethunder",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/immersivethunder",
+   "category": "sound"
+  },
+  {
+   "modrinth": "invmove",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/invmove",
+   "category": "qol",
+   "gallery": [
+    "media/invmove-demo.webp"
+   ]
+  },
+  {
+   "modrinth": "jei",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/jei",
+   "category": "qol"
+  },
+  {
+   "modrinth": "lukis-grand-capitals",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/lukis-grand-capitals",
+   "category": "worldgen"
+  },
+  {
+   "modrinth": "lukis-ancient-cities",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/lukis-ancient-cities",
+   "category": "worldgen"
+  },
+  {
+   "modrinth": "lukis-strongholds",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/lukis-strongholds",
+   "category": "worldgen"
+  },
+  {
+   "modrinth": "presence-footsteps",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/presence-footsteps",
+   "category": "sound"
+  },
+  {
+   "modrinth": "puresmores",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/puresmores",
+   "category": "food"
+  },
+  {
+   "modrinth": "pyrotechnic-elytra",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/pyrotechnic-elytra",
+   "category": "adventure",
+   "logo": "media/pyrotechnic-elytra-logo.png"
+  },
+  {
+   "modrinth": "reactive-music",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/reactive-music",
+   "category": "sound",
+   "gallery": [
+    "https://i.ytimg.com/vi/jwvqhKYaUWQ/maxresdefault.jpg"
+   ]
+  },
+  {
+   "modrinth": "simple-voice-chat",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/simple-voice-chat",
+   "category": "qol"
+  },
+  {
+   "modrinth": "sound-physics-perfected",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/sound-physics-perfected",
+   "category": "sound"
+  },
+  {
+   "modrinth": "too-many-bows",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/too-many-bows",
+   "category": "adventure",
+   "logo": "media/too-many-bows-logo.png"
+  },
+  {
+   "slug": "cinematic-interactions",
+   "title": "Cinematic Interactions",
+   "cfwidget": "cinematic-interactions",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/cinematic-interactions",
+   "summary": "Craft, forge, enchant and read through animated first-person interactions with Minecraft's workstations.",
+   "icon": "https://media.forgecdn.net/avatars/thumbnails/2116/190/256/256/639275140883581429.png",
+   "gallery": [
+    "https://media.forgecdn.net/attachments/2050/302/banner-poster-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2050/303/showcase-three-scenes-poster-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2050/304/showcase-station-transition-poster-jpg.jpg"
+   ],
+   "category": "visuals",
+   "side": "both",
+   "checked": "2026-12-14",
+   "builds": [
+    {
+     "loader": "fabric",
+     "versions": [
+      "1.20.1",
+      "1.21.1",
+      "1.21.11",
+      "26.1.1",
+      "26.1.2",
+      "26.2",
+      "26.3"
+     ]
+    },
+    {
+     "loader": "neoforge",
+     "versions": [
+      "1.21.1"
+     ]
+    },
+    {
+     "loader": "forge",
+     "versions": [
+      "1.20.1"
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "title": "Fabric API (Fabric only)",
+     "slug": "fabric-api"
+    }
+   ]
+  },
+  {
+   "slug": "kaleidoscope-immersive-eating",
+   "title": "Kaleidoscope: Immersive Eating",
+   "cfwidget": "kaleidoscope-immersive-eating",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/kaleidoscope-immersive-eating",
+   "summary": "New first-person eating animations for Kaleidoscope Cookery's dishes.",
+   "icon": "https://media.forgecdn.net/avatars/thumbnails/1994/495/256/256/639227573533211203.png",
+   "gallery": [
+    "https://media.forgecdn.net/attachments/1906/37/34-z4ewi9z-nk4x-rt-ej6i-png.png",
+    "https://media.forgecdn.net/attachments/1906/40/jj-qhvuu-5-y-e6c7xb5-png.png",
+    "https://media.forgecdn.net/attachments/1906/46/f-1485szq-bq-57whon7nqy-png.png",
+    "https://media.forgecdn.net/attachments/1906/42/ue-1aq8b-pd9z-ajzcse-a-png.png",
+    "https://media.forgecdn.net/attachments/1906/41/y_wi-9-98-w-o-ur11wq-png.png",
+    "https://media.forgecdn.net/attachments/1906/55/s_hvq5gdie4-d-nao4-_n-0-png.png"
+   ],
+   "category": "food",
+   "side": "both",
+   "checked": "2026-12-14",
+   "builds": [
+    {
+     "loader": "fabric",
+     "versions": [
+      "1.20.1",
+      "1.21.1",
+      "26.1.2",
+      "26.2",
+      "26.3"
+     ]
+    },
+    {
+     "loader": "forge",
+     "versions": [
+      "1.20.1"
+     ]
+    },
+    {
+     "loader": "neoforge",
+     "versions": [
+      "1.21.1"
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "title": "Kaleidoscope Cookery",
+     "slug": "kaleidoscope-cookery"
+    },
+    {
+     "title": "GeckoLib",
+     "slug": "geckolib"
+    }
+   ]
+  },
+  {
+   "modrinth": "rustling-leaves",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/rustling-leaves",
+   "category": "weather",
+   "gallery": [
+    "media/rustling-leaves-title.webp",
+    "media/rustling-leaves-forest.webp",
+    "media/rustling-leaves-lake.webp",
+    "media/rustling-leaves-taiga.webp"
+   ]
+  },
+  {
+   "modrinth": "tempestra",
+   "category": "weather"
+  },
+  {
+   "modrinth": "dynamicsurroundingsfabric",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/dynamic-surroundings",
+   "category": "sound",
+   "gallery": [
+    "https://i.ytimg.com/vi/guMuLeG3lck/maxresdefault.jpg",
+    "https://i.ytimg.com/vi/KGFZ1zf9R2s/maxresdefault.jpg",
+    "https://i.ytimg.com/vi/GbwaGX3JWeM/maxresdefault.jpg"
+   ]
+  },
+  {
+   "modrinth": "physicsmod",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/physics-mod",
+   "category": "visuals"
+  },
+  {
+   "slug": "weather-glass",
+   "title": "Weather Glass",
+   "cfwidget": "weather-glass",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/weather-glass",
+   "summary": "Rain, snow and frost on your windows: raindrops running down the glass, snowflakes and frost. Pixel art, client side.",
+   "icon": "https://media.forgecdn.net/avatars/thumbnails/2136/745/256/256/639281718178037273.png",
+   "gallery": [
+    "https://media.forgecdn.net/attachments/2085/76/01_cover-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2085/63/04_rain_close-png.png",
+    "https://media.forgecdn.net/attachments/2085/64/05_frost_close-png.png",
+    "https://media.forgecdn.net/attachments/2085/79/06_rainy_night-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2085/80/07_snowy_cottage-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2085/81/08_rainy_evening-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2085/67/11_overhangs-png.png"
+   ],
+   "category": "weather",
+   "side": "client",
+   "checked": "2026-12-15",
+   "builds": [
+    {
+     "loader": "fabric",
+     "versions": [
+      "1.20.1",
+      "1.21.1",
+      "1.21.11",
+      "26.2",
+      "26.3"
+     ]
+    },
+    {
+     "loader": "neoforge",
+     "versions": [
+      "1.21.1",
+      "1.21.11",
+      "26.2",
+      "26.3"
+     ]
+    },
+    {
+     "loader": "forge",
+     "versions": [
+      "1.20.1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "realistic-waves",
+   "title": "Realistic Waves",
+   "cfwidget": "realistic-waves",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/realistic-waves",
+   "summary": "Rolling ocean swell, surf on the beaches and boats that ride the waves.",
+   "icon": "https://media.forgecdn.net/avatars/thumbnails/2078/831/256/256/639262688560599324.png",
+   "gallery": [
+    "https://media.forgecdn.net/attachments/2024/869/01-sunset-over-the-swell-png.png",
+    "https://media.forgecdn.net/attachments/2024/871/03-surf-along-a-sand-beach-png.png",
+    "https://media.forgecdn.net/attachments/2024/886/04-the-wash-on-the-sand-png.png",
+    "https://media.forgecdn.net/attachments/2024/876/05-clear-water-around-an-island-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2024/877/06-boats-ride-the-swell-png.png",
+    "https://media.forgecdn.net/attachments/2024/878/07-swell-at-golden-hour-png.png",
+    "https://media.forgecdn.net/attachments/2024/880/09-thunderstorm-png.png",
+    "https://media.forgecdn.net/attachments/2024/881/10-moonrise-png.png",
+    "https://media.forgecdn.net/attachments/2024/870/02-without-and-with-png.png"
+   ],
+   "category": "weather",
+   "side": "client",
+   "checked": "2026-12-15",
+   "builds": [
+    {
+     "loader": "neoforge",
+     "versions": [
+      "1.21.1",
+      "26.2",
+      "26.3"
+     ]
+    },
+    {
+     "loader": "fabric",
+     "versions": [
+      "1.20.1",
+      "1.21.1",
+      "1.21.11",
+      "26.2",
+      "26.3"
+     ]
+    },
+    {
+     "loader": "forge",
+     "versions": [
+      "1.20.1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "living-horizons",
+   "title": "Living Horizons",
+   "cfwidget": "living-horizons",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/living-horizons",
+   "summary": "Vanilla-style atmosphere without shaders: depth haze, sun glare, swaying grass, water ripples and ambient wildlife.",
+   "icon": "https://media.forgecdn.net/avatars/thumbnails/2155/999/256/256/639288048287203418.png",
+   "gallery": [
+    "https://media.forgecdn.net/attachments/2114/377/3-sunset-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2122/64/1-taiga-sunrise-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2114/371/2-depth-haze-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2114/372/1-sun-glare-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2114/378/4-flower-forest-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2122/65/2-badlands-haze-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2122/67/4-snowy-cliffs-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2122/69/6-pale-garden-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2122/70/7-shore-surf-jpg.jpg"
+   ],
+   "category": "weather",
+   "side": "client",
+   "checked": "2026-12-15",
+   "builds": [
+    {
+     "loader": "forge",
+     "versions": [
+      "1.12.2",
+      "1.16.5",
+      "1.18.2",
+      "1.19.2",
+      "1.20.1",
+      "1.21.1",
+      "1.7.10",
+      "26.3"
+     ]
+    },
+    {
+     "loader": "neoforge",
+     "versions": [
+      "1.20.1",
+      "1.21.1",
+      "26.3"
+     ]
+    },
+    {
+     "loader": "fabric",
+     "versions": [
+      "1.16.5",
+      "1.18.2",
+      "1.19.2",
+      "1.20.1",
+      "1.21.1",
+      "26.3"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "immersivevfx",
+   "title": "ImmersiveVFX",
+   "cfwidget": "immersivevfx",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/immersivevfx",
+   "summary": "A light vanilla-plus visual overhaul: gentle shader effects, particles and animations that keep the vanilla feel and your frame rate.",
+   "icon": "https://media.forgecdn.net/avatars/thumbnails/2148/993/256/256/639285601353372862.png",
+   "gallery": [
+    "https://i.imgur.com/QhMjJ55.jpeg",
+    "https://i.imgur.com/lLN3ewH.png",
+    "https://i.imgur.com/ZaOBO2h.png",
+    "https://i.imgur.com/1ndGKl8.png"
+   ],
+   "category": "weather",
+   "side": "client",
+   "checked": "2026-12-15",
+   "builds": [
+    {
+     "loader": "fabric",
+     "versions": [
+      "26.3"
+     ]
+    },
+    {
+     "loader": "neoforge",
+     "versions": [
+      "26.3"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "living-wind",
+   "title": "Living Wind",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/living-wind",
+   "summary": "A full wind system: gusts and breezy days, drifting leaves and petals, wind-blown particles, pinwheels, kites and flags.",
+   "icon": "https://media.forgecdn.net/avatars/1070/13/638605220544214742.webp",
+   "gallery": [
+    "https://i.ibb.co/Pz6wQKt7/Living-Wind-Showcase-Cozy-Indoor.webp",
+    "https://i.ibb.co/HDmLY7SL/Living-Wind-Showcase-Blocks.webp",
+    "https://i.ibb.co/ZRB1Q5nR/Showcase-Items-Pinwheels.webp",
+    "https://i.ibb.co/bjtq9fGx/Showcase-Items-Balloons.webp",
+    "https://i.ibb.co/NdmcyWFS/Showcase-Items-Kite.webp",
+    "https://i.ibb.co/7t76LHST/Showcase-Items-Flag.webp"
+   ],
+   "category": "weather",
+   "side": "both",
+   "checked": "2026-12-15",
+   "builds": [
+    {
+     "loader": "fabric",
+     "versions": [
+      "1.20.1",
+      "1.21.1",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    },
+    {
+     "loader": "neoforge",
+     "versions": [
+      "1.21.1",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    },
+    {
+     "loader": "forge",
+     "versions": [
+      "1.20.1"
+     ]
+    }
+   ],
+   "updated": "2026-12-15",
+   "downloads": 338300
+  },
+  {
+   "modrinth": "envelope",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/envelope",
+   "category": "qol",
+   "logo": "media/envelope-logo.png"
+  },
+  {
+   "modrinth": "scholar",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/scholar",
+   "category": "qol",
+   "logo": "media/scholar-logo.png"
+  },
+  {
+   "modrinth": "hadean-breathe",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/hadean-breathe",
+   "category": "adventure"
+  },
+  {
+   "modrinth": "sizeable-foliage",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/sizeable-foliage",
+   "category": "worldgen"
+  },
+  {
+   "modrinth": "craft-find",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/craft-find",
+   "category": "gear"
+  },
+  {
+   "modrinth": "betterend",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/betterend",
+   "category": "worldgen"
+  },
+  {
+   "modrinth": "oneconfig",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/oneconfig",
+   "category": "qol"
+  },
+  {
+   "modrinth": "entityculling",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/entityculling",
+   "category": "performance"
+  },
+  {
+   "modrinth": "show-me-your-skin",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/show-me-your-skin",
+   "category": "visuals"
+  },
+  {
+   "slug": "popping-leaves",
+   "title": "Popping Leaves",
+   "cfwidget": "1824283",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/popping-leaves",
+   "summary": "Cut a tree and its leaves pop away in a fast wave: each leaf squashes out in a spray of pixel chips instead of lingering for a minute.",
+   "icon": "https://media.forgecdn.net/avatars/2232/343/639309658144993968.webp",
+   "gallery": [
+    "https://media.forgecdn.net/attachments/2257/254/banner-webp.webp",
+    "https://media.forgecdn.net/attachments/2257/255/oak-plain-webp.webp",
+    "https://media.forgecdn.net/attachments/2257/256/giant-spruce-webp.webp",
+    "https://media.forgecdn.net/attachments/2257/257/birch-fell-webp.webp",
+    "https://media.forgecdn.net/attachments/2257/258/oak-fell-webp.webp"
+   ],
+   "category": "visuals",
+   "side": "client",
+   "checked": "2026-12-16",
+   "builds": [
+    {
+     "loader": "forge",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    },
+    {
+     "loader": "neoforge",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    },
+    {
+     "loader": "fabric",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "tidy-pockets",
+   "title": "Tidy Pockets",
+   "cfwidget": "1709849",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/tidy-pockets",
+   "summary": "Instant inventory sorting, slot locking, hotbar refill, tool-break protection and mouse shortcuts, all client-side, with quick cartoon animations.",
+   "icon": "https://media.forgecdn.net/avatars/2099/53/639269549862271754.webp",
+   "gallery": [
+    "https://media.forgecdn.net/attachments/1972/555/banner-animated-gif.gif",
+    "https://media.forgecdn.net/attachments/1979/783/tp_sort-gif.gif",
+    "https://media.forgecdn.net/attachments/1979/781/tp_refill-gif.gif",
+    "https://media.forgecdn.net/attachments/1979/780/tp_protect-gif.gif",
+    "https://media.forgecdn.net/attachments/1979/784/tp_locks-gif.gif",
+    "https://media.forgecdn.net/attachments/1979/786/tp_drag-gif.gif",
+    "https://media.forgecdn.net/attachments/1979/787/tp_hotbar-gif.gif",
+    "https://media.forgecdn.net/attachments/1979/791/tp_open-gif.gif"
+   ],
+   "category": "qol",
+   "side": "both",
+   "checked": "2026-12-16",
+   "builds": [
+    {
+     "loader": "forge",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    },
+    {
+     "loader": "neoforge",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    },
+    {
+     "loader": "fabric",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "1.21.4",
+      "1.21.7",
+      "1.21.8",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    }
+   ],
+   "modrinthPage": "https://modrinth.com/mod/tidy-pockets",
+   "modrinthNote": "fewer versions"
+  },
+  {
+   "slug": "let-it-snow",
+   "title": "Let it snow!",
+   "cfwidget": "1868173",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/let-it-snow",
+   "summary": "Snow that settles on everything: caps, drifts, icicles, frosted windows, snowy animals, footprints and cold breath.",
+   "icon": "https://media.forgecdn.net/avatars/2292/249/639326184424855872.webp",
+   "gallery": [
+    "https://media.forgecdn.net/attachments/2381/298/banner-webp.webp",
+    "https://media.forgecdn.net/attachments/2381/299/aurora-webp.webp",
+    "https://media.forgecdn.net/attachments/2381/301/settings-webp.webp"
+   ],
+   "category": "weather",
+   "side": "client",
+   "checked": "2026-12-16",
+   "builds": [
+    {
+     "loader": "forge",
+     "versions": [
+      "1.20.1",
+      "1.21.1",
+      "26.3",
+      "26.4"
+     ]
+    },
+    {
+     "loader": "neoforge",
+     "versions": [
+      "1.20.1",
+      "1.21.1",
+      "26.3",
+      "26.4"
+     ]
+    },
+    {
+     "loader": "fabric",
+     "versions": [
+      "1.20.1",
+      "1.21.1",
+      "26.3",
+      "26.4"
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "title": "Fabric API (Fabric only)",
+     "slug": "fabric-api"
+    }
+   ]
+  },
+  {
+   "slug": "harvest-sweep",
+   "title": "Harvest Sweep",
+   "cfwidget": "1844526",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/harvest-sweep",
+   "summary": "Right-click a ripe crop to pick and replant it; swing a hoe and a band of the field falls in one scythe pass.",
+   "icon": "https://media.forgecdn.net/avatars/2259/788/639317287153470740.webp",
+   "gallery": [
+    "https://media.forgecdn.net/attachments/2311/963/gallery-banner-webp.webp",
+    "https://media.forgecdn.net/attachments/2311/964/gallery-hero-webp.webp",
+    "https://media.forgecdn.net/attachments/2311/965/gallery-hoes-webp.webp",
+    "https://media.forgecdn.net/attachments/2311/966/gallery-hand-webp.webp",
+    "https://media.forgecdn.net/attachments/2311/967/gallery-cane-webp.webp"
+   ],
+   "category": "food",
+   "side": "both",
+   "checked": "2026-12-16",
+   "builds": [
+    {
+     "loader": "fabric",
+     "versions": [
+      "1.20.1",
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    },
+    {
+     "loader": "forge",
+     "versions": [
+      "1.20.1",
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    },
+    {
+     "loader": "neoforge",
+     "versions": [
+      "1.20.1",
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "travelers-lantern",
+   "title": "Traveler's Lantern",
+   "cfwidget": "1717907",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/travelers-lantern",
+   "summary": "Hang a lantern on your belt: it lights your way hands-free with smooth moving light and swings as you move. Works client-only on any server.",
+   "icon": "https://media.forgecdn.net/avatars/2099/22/639269541561442186.webp",
+   "gallery": [
+    "https://media.forgecdn.net/attachments/1989/614/banner-gif.gif",
+    "https://raw.githubusercontent.com/ProfetGit/travelers-lantern/main/docs/page/hero-95440168.webp"
+   ],
+   "category": "gear",
+   "side": "both",
+   "checked": "2026-12-16",
+   "builds": [
+    {
+     "loader": "fabric",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    },
+    {
+     "loader": "forge",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2",
+      "26.3"
+     ]
+    },
+    {
+     "loader": "neoforge",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    }
+   ],
+   "modrinthPage": "https://modrinth.com/mod/travelers-lantern",
+   "modrinthNote": "fewer versions"
+  },
+  {
+   "slug": "far-out-zoom",
+   "title": "Far Out Zoom",
+   "cfwidget": "1717893",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/far-out-zoom",
+   "summary": "Zoom into the horizon with C: springy zoom, scroll up to 64x, steady aim, far mobs that stay visible and a rangefinder. Client-side.",
+   "icon": "https://media.forgecdn.net/avatars/2099/55/639269550211060394.webp",
+   "gallery": [
+    "https://media.forgecdn.net/attachments/1989/606/banner-gif.gif",
+    "https://media.forgecdn.net/attachments/1989/607/camp-gif.gif",
+    "https://media.forgecdn.net/attachments/1989/608/creeper-gif.gif",
+    "https://media.forgecdn.net/attachments/1989/609/village-gif.gif"
+   ],
+   "category": "qol",
+   "side": "client",
+   "checked": "2026-12-16",
+   "builds": [
+    {
+     "loader": "fabric",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    },
+    {
+     "loader": "forge",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    },
+    {
+     "loader": "neoforge",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    }
+   ],
+   "modrinthPage": "https://modrinth.com/mod/far-out-zoom",
+   "modrinthNote": "fewer versions"
+  },
+  {
+   "slug": "profets-timber",
+   "title": "Profet's Timber",
+   "cfwidget": "1709833",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/profets-timber",
+   "summary": "Chop one log and the whole tree comes down, cartoon style: it creaks, tips over, bursts into leaves and pops apart into its drops. Only needed on the server.",
+   "icon": "https://media.forgecdn.net/avatars/2098/897/639269479294806095.webp",
+   "gallery": [
+    "https://media.forgecdn.net/attachments/1972/527/banner-animated-gif.gif",
+    "https://media.forgecdn.net/attachments/1974/845/timber_spruce-gif.gif",
+    "https://media.forgecdn.net/attachments/1974/849/timber_cherry-gif.gif",
+    "https://media.forgecdn.net/attachments/1974/850/timber_birch-gif.gif",
+    "https://media.forgecdn.net/attachments/1974/851/timber_oak-gif.gif"
+   ],
+   "category": "qol",
+   "side": "both",
+   "checked": "2026-12-16",
+   "builds": [
+    {
+     "loader": "fabric",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "1.21.4",
+      "1.21.7",
+      "1.21.8",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    },
+    {
+     "loader": "forge",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "1.21.4",
+      "1.21.7",
+      "1.21.8",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    },
+    {
+     "loader": "neoforge",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "1.21.4",
+      "1.21.7",
+      "1.21.8",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "enchanted-timber",
+   "title": "Enchanted Timber",
+   "cfwidget": "1709840",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/enchanted-timber",
+   "summary": "Add-on for Timber: only axes with the new Timber enchantment fell the whole tree. Find it at the enchanting table, from librarians or in loot.",
+   "icon": "https://media.forgecdn.net/avatars/2099/28/639269542798617743.webp",
+   "gallery": [
+    "https://media.forgecdn.net/attachments/1972/536/banner-animated-gif.gif",
+    "https://media.forgecdn.net/attachments/1974/861/timber_spruce-gif.gif",
+    "https://media.forgecdn.net/attachments/1974/862/timber_cherry-gif.gif",
+    "https://media.forgecdn.net/attachments/1974/863/timber_birch-gif.gif",
+    "https://media.forgecdn.net/attachments/1974/864/timber_oak-gif.gif"
+   ],
+   "category": "qol",
+   "side": "both",
+   "checked": "2026-12-16",
+   "builds": [
+    {
+     "loader": "forge",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "1.21.4",
+      "1.21.7",
+      "1.21.8",
+      "26.1.2",
+      "26.2",
+      "26.3"
+     ]
+    },
+    {
+     "loader": "neoforge",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "1.21.4",
+      "1.21.7",
+      "1.21.8",
+      "26.1.2",
+      "26.2",
+      "26.3"
+     ]
+    },
+    {
+     "loader": "fabric",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "1.21.4",
+      "1.21.7",
+      "1.21.8",
+      "26.1.2",
+      "26.2",
+      "26.3"
+     ]
+    }
+   ],
+   "modrinthPage": "https://modrinth.com/mod/enchanted-timber",
+   "modrinthNote": "fewer versions",
+   "requires": [
+    {
+     "title": "Profet's Timber",
+     "url": "https://www.curseforge.com/minecraft/mc-mods/profets-timber"
+    }
+   ]
+  },
+  {
+   "slug": "profets-veinminer",
+   "title": "Profet's Veinminer",
+   "cfwidget": "1709829",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/profets-veinminer",
+   "summary": "Sneak, mine one ore, and the whole vein comes out in a chain reaction. Respects Fortune, Silk Touch, tool tier and durability. Only needed on the server.",
+   "icon": "https://media.forgecdn.net/avatars/2099/4/639269534237128443.webp",
+   "gallery": [
+    "https://media.forgecdn.net/attachments/1972/469/banner-animated-gif.gif",
+    "https://media.forgecdn.net/attachments/1978/355/veinminer_diamond-gif.gif",
+    "https://media.forgecdn.net/attachments/1978/356/veinminer_copper-gif.gif",
+    "https://media.forgecdn.net/attachments/2190/497/settings-screen-png.png"
+   ],
+   "category": "qol",
+   "side": "both",
+   "checked": "2026-12-16",
+   "builds": [
+    {
+     "loader": "forge",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "1.21.4",
+      "1.21.7",
+      "1.21.8",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    },
+    {
+     "loader": "neoforge",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "1.21.4",
+      "1.21.7",
+      "1.21.8",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    },
+    {
+     "loader": "fabric",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "1.21.4",
+      "1.21.7",
+      "1.21.8",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "enchanted-veinminer",
+   "title": "Enchanted Veinminer",
+   "cfwidget": "1709837",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/enchanted-veinminer",
+   "summary": "Add-on for Veinminer: only pickaxes with the new Veinminer enchantment break the whole vein. Find it at the enchanting table, from librarians or in loot.",
+   "icon": "https://media.forgecdn.net/avatars/2099/26/639269542588277700.webp",
+   "gallery": [
+    "https://media.forgecdn.net/attachments/1972/530/banner-animated-gif.gif",
+    "https://media.forgecdn.net/attachments/1978/358/veinminer_diamond-gif.gif",
+    "https://media.forgecdn.net/attachments/1978/359/veinminer_copper-gif.gif"
+   ],
+   "category": "qol",
+   "side": "both",
+   "checked": "2026-12-16",
+   "builds": [
+    {
+     "loader": "forge",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "1.21.4",
+      "1.21.7",
+      "1.21.8",
+      "26.1.2",
+      "26.2",
+      "26.3"
+     ]
+    },
+    {
+     "loader": "neoforge",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "1.21.4",
+      "1.21.7",
+      "1.21.8",
+      "26.1.2",
+      "26.2",
+      "26.3"
+     ]
+    },
+    {
+     "loader": "fabric",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "1.21.4",
+      "1.21.7",
+      "1.21.8",
+      "26.1.2",
+      "26.2",
+      "26.3"
+     ]
+    }
+   ],
+   "modrinthPage": "https://modrinth.com/mod/enchanted-veinminer",
+   "modrinthNote": "fewer versions",
+   "requires": [
+    {
+     "title": "Profet's Veinminer",
+     "url": "https://www.curseforge.com/minecraft/mc-mods/profets-veinminer"
+    }
+   ]
+  },
+  {
+   "slug": "profets-build-buddy",
+   "title": "Profet's Build Buddy",
+   "cfwidget": "1742553",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/profets-build-buddy",
+   "summary": "Blueprints, made easy. See a build as a ghost in your world and put it up block by block, with hints that tell you what to do next. Client side.",
+   "icon": "https://media.forgecdn.net/avatars/2114/880/639274683499135114.webp",
+   "gallery": [
+    "https://media.forgecdn.net/attachments/2047/703/01-finished-house-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2047/704/02-ghost-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2047/715/ghost-lock-webp.webp",
+    "https://media.forgecdn.net/attachments/2047/716/auto-build-webp.webp",
+    "https://media.forgecdn.net/attachments/2047/705/03-tool-wheel-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2047/706/04-materials-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2047/708/06-library-jpg.jpg"
+   ],
+   "category": "building",
+   "side": "client",
+   "checked": "2026-12-16",
+   "builds": [
+    {
+     "loader": "fabric",
+     "versions": [
+      "26.2",
+      "26.3"
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "title": "Fabric API (Fabric only)",
+     "slug": "fabric-api"
+    }
+   ]
+  },
+  {
+   "slug": "having-a-blast",
+   "title": "Having a Blast",
+   "cfwidget": "1715908",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/having-a-blast",
+   "summary": "Cartoon explosions: blasted blocks fly, bounce and pop into their drops, and craters can rebuild themselves.",
+   "icon": "https://media.forgecdn.net/avatars/2099/33/639269543707156221.webp",
+   "gallery": [
+    "https://media.forgecdn.net/attachments/1984/817/banner-animated-gif.gif",
+    "https://media.forgecdn.net/attachments/1985/588/hab_boom-gif.gif",
+    "https://media.forgecdn.net/attachments/1985/589/hab_repair-gif.gif"
+   ],
+   "category": "visuals",
+   "side": "both",
+   "checked": "2026-12-16",
+   "builds": [
+    {
+     "loader": "forge",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    },
+    {
+     "loader": "neoforge",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    },
+    {
+     "loader": "fabric",
+     "versions": [
+      "1.20.1",
+      "1.21",
+      "1.21.1",
+      "1.21.11",
+      "1.21.4",
+      "1.21.7",
+      "1.21.8",
+      "26.1.2",
+      "26.2",
+      "26.3",
+      "26.4"
+     ]
+    }
+   ],
+   "modrinthPage": "https://modrinth.com/mod/having-a-blast",
+   "modrinthNote": "fewer versions"
+  },
+  {
+   "modrinth": "weskersons-torches",
+   "category": "visuals"
+  },
+  {
+   "modrinth": "fresh-flowers-and-plants",
+   "curseforge": "https://www.curseforge.com/minecraft/texture-packs/fresh-flowers-and-plants",
+   "category": "visuals"
+  },
+  {
+   "modrinth": "fresh-animations",
+   "curseforge": "https://www.curseforge.com/minecraft/texture-packs/fresh-animations",
+   "category": "visuals"
+  },
+  {
+   "modrinth": "3d-crops",
+   "category": "visuals"
+  },
+  {
+   "modrinth": "fairy-lights-fabric",
+   "curseforge": [
+    {
+     "label": "CurseForge (Fabric & NeoForge port)",
+     "url": "https://www.curseforge.com/minecraft/mc-mods/fairy-lights-fabric"
+    },
+    {
+     "label": "CurseForge (original, Forge up to 1.20.1)",
+     "url": "https://www.curseforge.com/minecraft/mc-mods/fairy-lights"
+    }
+   ],
+   "category": "building"
+  },
+  {
+   "modrinth": "crops-love-rain",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/crops-love-rain",
+   "category": "food"
+  },
+  {
+   "modrinth": "working-dogs",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/working-dogs",
+   "category": "mobs"
+  },
+  {
+   "modrinth": "cluttered",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/cluttered",
+   "category": "building"
+  },
+  {
+   "modrinth": "hd-skins",
+   "category": "visuals"
+  },
+  {
+   "modrinth": "visualkeys",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/visualkeys",
+   "category": "qol",
+   "gallery": [
+    "https://raw.githubusercontent.com/DimasKama/VisualKeys/master/preview/screen.png",
+    "https://raw.githubusercontent.com/DimasKama/VisualKeys/master/preview/keyboard.png"
+   ]
+  },
+  {
+   "modrinth": "irissearch",
+   "category": "qol"
+  },
+  {
+   "modrinth": "starcatcher",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/starcatcher",
+   "category": "food"
+  },
+  {
+   "modrinth": "voxy",
+   "category": "performance"
+  },
+  {
+   "modrinth": "voxy-worldgen",
+   "category": "performance",
+   "requires": [
+    {
+     "title": "Voxy",
+     "slug": "voxy"
+    }
+   ]
+  },
+  {
+   "modrinth": "leadphysics",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/leadphysics",
+   "category": "visuals"
+  },
+  {
+   "modrinth": "screenshot-overhaul",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/screenshot-overhaul",
+   "category": "qol"
+  },
+  {
+   "modrinth": "punchymoves",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/punchy-moves",
+   "category": "visuals"
+  },
+  {
+   "modrinth": "jagms-kiwis",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/jagms-kiwis",
+   "category": "mobs"
+  },
+  {
+   "modrinth": "waddles",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/waddles",
+   "category": "mobs"
+  },
+  {
+   "modrinth": "ydms-fennec-fox",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/ydms-fennec-fox",
+   "category": "mobs"
+  },
+  {
+   "modrinth": "just-enough-structures",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/just-enough-structures",
+   "category": "qol"
+  },
+  {
+   "modrinth": "bebpm",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/bebpm",
+   "category": "qol"
+  },
+  {
+   "modrinth": "jacaranda",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/jacaranda",
+   "category": "visuals",
+   "requires": [
+    {
+     "title": "Punchy! (first-person animations)",
+     "slug": "punchy-fpa"
+    }
+   ]
+  },
+  {
+   "modrinth": "the-slopstrosity",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/the-slopstrosity",
+   "category": "adventure"
+  },
+  {
+   "modrinth": "spooky-doors",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/spooky-doors",
+   "category": "building"
+  },
+  {
+   "modrinth": "swinging-hanging-signs",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/swinging-hanging-signs",
+   "category": "visuals"
+  },
+  {
+   "modrinth": "handson-vanilla",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/hands-on-vanilla",
+   "category": "qol",
+   "gallery": [
+    "https://raw.githubusercontent.com/Pocky-l/handson-vanilla/main/docs/showcase/title.gif",
+    "https://raw.githubusercontent.com/Pocky-l/handson-vanilla/main/docs/showcase/table.gif",
+    "https://raw.githubusercontent.com/Pocky-l/handson-vanilla/main/docs/showcase/furnace.gif"
+   ]
+  },
+  {
+   "modrinth": "handson-letsdo",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/hands-on-lets-do",
+   "category": "food",
+   "gallery": [
+    "https://raw.githubusercontent.com/Pocky-l/handson-letsdo/main/docs/showcase/title.gif",
+    "https://raw.githubusercontent.com/Pocky-l/handson-letsdo/main/docs/showcase/cooking_pot.gif",
+    "https://raw.githubusercontent.com/Pocky-l/handson-letsdo/main/docs/showcase/mincer.gif",
+    "https://raw.githubusercontent.com/Pocky-l/handson-letsdo/main/docs/showcase/crafting_bowl.gif",
+    "https://raw.githubusercontent.com/Pocky-l/handson-letsdo/main/docs/showcase/tea_kettle.gif"
+   ],
+   "requires": [
+    {
+     "title": "Any [Let's Do] mod",
+     "slug": "lets-do-vinery"
+    }
+   ]
+  },
+  {
+   "modrinth": "lets-do-beachparty",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/lets-do-beachparty",
+   "category": "food",
+   "logo": "media/lets-do-beachparty-logo.png"
+  },
+  {
+   "modrinth": "lets-do-hearth-timber",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/lets-do-hearth-timber",
+   "category": "building",
+   "logo": "media/lets-do-hearth-timber-logo.png"
+  },
+  {
+   "modrinth": "lets-do-candlelight",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/lets-do-candlelight",
+   "category": "food",
+   "logo": "media/lets-do-candlelight-logo.png"
+  },
+  {
+   "modrinth": "lets-do-wok-bowl",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/lets-do-wok-bowl",
+   "category": "food",
+   "logo": "media/lets-do-wok-bowl-logo.png"
+  },
+  {
+   "modrinth": "lets-do-bakery",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/lets-do-bakery",
+   "category": "food",
+   "logo": "media/lets-do-bakery-logo.png"
+  },
+  {
+   "modrinth": "lets-do-vinery",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/lets-do-vinery",
+   "category": "food",
+   "logo": "media/lets-do-vinery-logo.png"
+  },
+  {
+   "modrinth": "lets-do-herbalbrews",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/lets-do-herbal-brews",
+   "category": "food",
+   "logo": "media/lets-do-herbalbrews-logo.png"
+  },
+  {
+   "modrinth": "lets-do-lilis-pottery",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/lets-do-lilis-pottery",
+   "category": "building",
+   "logo": "media/lets-do-lilis-pottery-logo.png"
+  },
+  {
+   "slug": "touch-and-motion",
+   "title": "Touch'n Motion",
+   "cfwidget": "1734204",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/touch-and-motion",
+   "summary": "Uncompromising player interaction with the world and improved movement physics: leaning, reaching into plants, pushing levers and fences by hand.",
+   "icon": "https://media.forgecdn.net/avatars/thumbnails/2102/977/256/256/639270972748022861.png",
+   "gallery": [
+    "https://raw.githubusercontent.com/victorkozhokin/emf-compat/main/resources/previews/touch_and_motion/touch_and_motion_fear.webp",
+    "https://raw.githubusercontent.com/victorkozhokin/emf-compat/main/resources/previews/touch_and_motion/touch_and_motion_lever.webp",
+    "https://raw.githubusercontent.com/victorkozhokin/emf-compat/main/resources/previews/touch_and_motion/touch_and_motion_fence.webp",
+    "https://raw.githubusercontent.com/victorkozhokin/emf-compat/main/resources/previews/touch_and_motion/touch_and_motion_plant_reach.webp",
+    "https://raw.githubusercontent.com/victorkozhokin/emf-compat/main/resources/previews/touch_and_motion/touch_and_motion_fishing.webp",
+    "https://raw.githubusercontent.com/victorkozhokin/emf-compat/main/resources/previews/touch_and_motion/touch_and_motion_afterwater.webp",
+    "https://img.youtube.com/vi/29HQZcHLYbU/maxresdefault.jpg"
+   ],
+   "category": "visuals",
+   "side": "client",
+   "checked": "2026-12-16",
+   "builds": [
+    {
+     "loader": "fabric",
+     "versions": [
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2",
+      "26.3"
+     ]
+    },
+    {
+     "loader": "neoforge",
+     "versions": [
+      "1.21.1"
+     ]
+    },
+    {
+     "loader": "forge",
+     "versions": [
+      "1.20.1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "afterwear",
+   "title": "Afterwear",
+   "cfwidget": "1740524",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/afterwear",
+   "summary": "Makes durability matter with gradual item degradation, reworked breakage, and improved repairs!",
+   "icon": "https://media.forgecdn.net/avatars/2114/524/639274524843794501.webp",
+   "gallery": [
+    "https://media.forgecdn.net/attachments/2045/881/1-2-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2045/951/2-1-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2045/952/3-1-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2045/953/4-1-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2045/954/5-1-jpg.jpg",
+    "https://media.forgecdn.net/attachments/2045/955/6-1-jpg.jpg"
+   ],
+   "category": "gear",
+   "side": "both",
+   "checked": "2026-12-16",
+   "builds": [
+    {
+     "loader": "fabric",
+     "versions": [
+      "1.20.1",
+      "1.21.1"
+     ]
+    },
+    {
+     "loader": "forge",
+     "versions": [
+      "1.20.1"
+     ]
+    },
+    {
+     "loader": "neoforge",
+     "versions": [
+      "1.21.1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "hands-on-fishing",
+   "title": "Hands-On Fishing",
+   "cfwidget": "1845118",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/hands-on-fishing",
+   "summary": "Build your fishing rod by hand, then reel in a live fish that fights back. Even better with Aquaculture 2, Tide 2 or Starcatcher.",
+   "icon": "https://media.forgecdn.net/avatars/thumbnails/2260/615/256/256/639317470197776849.png",
+   "gallery": [
+    "https://raw.githubusercontent.com/Pocky-l/handson-fishing/main/docs/showcase/title_standalone.png",
+    "https://raw.githubusercontent.com/Pocky-l/handson-fishing/main/docs/showcase/rods.gif",
+    "https://raw.githubusercontent.com/Pocky-l/handson-fishing/main/docs/showcase/life.gif"
+   ],
+   "category": "food",
+   "side": "both",
+   "checked": "2026-12-16",
+   "builds": [
+    {
+     "loader": "neoforge",
+     "versions": [
+      "1.21.1",
+      "1.21.11",
+      "26.1.2",
+      "26.2",
+      "26.3"
+     ]
+    },
+    {
+     "loader": "forge",
+     "versions": [
+      "1.20.1"
+     ]
+    }
+   ]
+  }
+ ]
 }
