@@ -250,3 +250,5 @@ button.btn{border:1px solid var(--line2);cursor:pointer;font-family:inherit}
 .active .fcopy::after{display:none}
 @media (hover:none){.fav{opacity:1;transform:none}}
 .card .dots{top:33px;right:68px}
+.logo.sq{max-height:118px}
+.big .logo.sq{max-height:160px}

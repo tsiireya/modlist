@@ -335,6 +335,11 @@ function shotsHTML(m, big) {
 const nameHTML = (m, tag) => m.logo
   ? `<img class="logo" src="${esc(m.logo)}" alt="${esc(m.title)}" data-title="${esc(m.title)}" data-tag="${tag}">`
   : `<span class="titlebar">${m.icon ? `<img class="ico" src="${esc(m.icon)}" alt="" loading="lazy">` : ''}<${tag}>${esc(m.title)}</${tag}></span>`;
+// Squarish logos (badge-style art) get more height so they read as well as wide wordmarks.
+document.addEventListener('load', e => {
+  const img = e.target;
+  if (img.classList?.contains('logo') && img.naturalWidth / img.naturalHeight < 1.6) img.classList.add('sq');
+}, true);
 document.addEventListener('error', e => {
   const img = e.target;
   if (img.classList?.contains('logo')) {

@@ -283,11 +283,6 @@
       "category": "building"
     },
     {
-      "modrinth": "having-a-blast",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/having-a-blast",
-      "category": "visuals"
-    },
-    {
       "modrinth": "fwa",
       "curseforge": "https://www.curseforge.com/minecraft/mc-mods/fwa",
       "category": "visuals"
@@ -579,11 +574,6 @@
       "curseforge": "https://www.curseforge.com/minecraft/mc-mods/too-many-bows",
       "category": "adventure",
       "logo": "media/too-many-bows-logo.png"
-    },
-    {
-      "modrinth": "tree-harvester",
-      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/tree-harvester",
-      "category": "qol"
     },
     {
       "slug": "cinematic-interactions",
@@ -946,6 +936,779 @@
       ],
       "updated": "2026-12-15",
       "downloads": 338300
+    },
+    {
+      "modrinth": "envelope",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/envelope",
+      "category": "qol",
+      "logo": "media/envelope-logo.png"
+    },
+    {
+      "modrinth": "scholar",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/scholar",
+      "category": "qol",
+      "logo": "media/scholar-logo.png"
+    },
+    {
+      "modrinth": "hadean-breathe",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/hadean-breathe",
+      "category": "adventure"
+    },
+    {
+      "modrinth": "sizeable-foliage",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/sizeable-foliage",
+      "category": "worldgen"
+    },
+    {
+      "modrinth": "craft-find",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/craft-find",
+      "category": "gear"
+    },
+    {
+      "modrinth": "betterend",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/betterend",
+      "category": "worldgen"
+    },
+    {
+      "modrinth": "oneconfig",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/oneconfig",
+      "category": "qol"
+    },
+    {
+      "modrinth": "entityculling",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/entityculling",
+      "category": "performance"
+    },
+    {
+      "modrinth": "show-me-your-skin",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/show-me-your-skin",
+      "category": "visuals"
+    },
+    {
+      "slug": "popping-leaves",
+      "title": "Popping Leaves",
+      "cfwidget": "1824283",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/popping-leaves",
+      "summary": "Cut a tree and its leaves pop away in a fast wave: each leaf squashes out in a spray of pixel chips instead of lingering for a minute.",
+      "icon": "https://media.forgecdn.net/avatars/2232/343/639309658144993968.webp",
+      "gallery": [
+        "https://media.forgecdn.net/attachments/2257/254/banner-webp.webp",
+        "https://media.forgecdn.net/attachments/2257/255/oak-plain-webp.webp",
+        "https://media.forgecdn.net/attachments/2257/256/giant-spruce-webp.webp",
+        "https://media.forgecdn.net/attachments/2257/257/birch-fell-webp.webp",
+        "https://media.forgecdn.net/attachments/2257/258/oak-fell-webp.webp"
+      ],
+      "category": "visuals",
+      "side": "client",
+      "checked": "2026-12-16",
+      "builds": [
+        {
+          "loader": "forge",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        },
+        {
+          "loader": "fabric",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tidy-pockets",
+      "title": "Tidy Pockets",
+      "cfwidget": "1709849",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/tidy-pockets",
+      "summary": "Instant inventory sorting, slot locking, hotbar refill, tool-break protection and mouse shortcuts, all client-side, with quick cartoon animations.",
+      "icon": "https://media.forgecdn.net/avatars/2099/53/639269549862271754.webp",
+      "gallery": [
+        "https://media.forgecdn.net/attachments/1972/555/banner-animated-gif.gif",
+        "https://media.forgecdn.net/attachments/1979/783/tp_sort-gif.gif",
+        "https://media.forgecdn.net/attachments/1979/781/tp_refill-gif.gif",
+        "https://media.forgecdn.net/attachments/1979/780/tp_protect-gif.gif",
+        "https://media.forgecdn.net/attachments/1979/784/tp_locks-gif.gif",
+        "https://media.forgecdn.net/attachments/1979/786/tp_drag-gif.gif",
+        "https://media.forgecdn.net/attachments/1979/787/tp_hotbar-gif.gif",
+        "https://media.forgecdn.net/attachments/1979/791/tp_open-gif.gif"
+      ],
+      "category": "qol",
+      "side": "both",
+      "checked": "2026-12-16",
+      "builds": [
+        {
+          "loader": "forge",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        },
+        {
+          "loader": "fabric",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "1.21.4",
+            "1.21.7",
+            "1.21.8",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        }
+      ],
+      "modrinthPage": "https://modrinth.com/mod/tidy-pockets",
+      "modrinthNote": "fewer versions"
+    },
+    {
+      "slug": "let-it-snow",
+      "title": "Let it snow!",
+      "cfwidget": "1868173",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/let-it-snow",
+      "summary": "Snow that settles on everything: caps, drifts, icicles, frosted windows, snowy animals, footprints and cold breath.",
+      "icon": "https://media.forgecdn.net/avatars/2292/249/639326184424855872.webp",
+      "gallery": [
+        "https://media.forgecdn.net/attachments/2381/298/banner-webp.webp",
+        "https://media.forgecdn.net/attachments/2381/299/aurora-webp.webp",
+        "https://media.forgecdn.net/attachments/2381/301/settings-webp.webp"
+      ],
+      "category": "weather",
+      "side": "client",
+      "checked": "2026-12-16",
+      "builds": [
+        {
+          "loader": "forge",
+          "versions": [
+            "1.20.1",
+            "1.21.1",
+            "26.3",
+            "26.4"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "versions": [
+            "1.20.1",
+            "1.21.1",
+            "26.3",
+            "26.4"
+          ]
+        },
+        {
+          "loader": "fabric",
+          "versions": [
+            "1.20.1",
+            "1.21.1",
+            "26.3",
+            "26.4"
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "title": "Fabric API (Fabric only)",
+          "slug": "fabric-api"
+        }
+      ]
+    },
+    {
+      "slug": "harvest-sweep",
+      "title": "Harvest Sweep",
+      "cfwidget": "1844526",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/harvest-sweep",
+      "summary": "Right-click a ripe crop to pick and replant it; swing a hoe and a band of the field falls in one scythe pass.",
+      "icon": "https://media.forgecdn.net/avatars/2259/788/639317287153470740.webp",
+      "gallery": [
+        "https://media.forgecdn.net/attachments/2311/963/gallery-banner-webp.webp",
+        "https://media.forgecdn.net/attachments/2311/964/gallery-hero-webp.webp",
+        "https://media.forgecdn.net/attachments/2311/965/gallery-hoes-webp.webp",
+        "https://media.forgecdn.net/attachments/2311/966/gallery-hand-webp.webp",
+        "https://media.forgecdn.net/attachments/2311/967/gallery-cane-webp.webp"
+      ],
+      "category": "food",
+      "side": "both",
+      "checked": "2026-12-16",
+      "builds": [
+        {
+          "loader": "fabric",
+          "versions": [
+            "1.20.1",
+            "1.21.1",
+            "1.21.11",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        },
+        {
+          "loader": "forge",
+          "versions": [
+            "1.20.1",
+            "1.21.1",
+            "1.21.11",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "versions": [
+            "1.20.1",
+            "1.21.1",
+            "1.21.11",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "travelers-lantern",
+      "title": "Traveler's Lantern",
+      "cfwidget": "1717907",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/travelers-lantern",
+      "summary": "Hang a lantern on your belt: it lights your way hands-free with smooth moving light and swings as you move. Works client-only on any server.",
+      "icon": "https://media.forgecdn.net/avatars/2099/22/639269541561442186.webp",
+      "gallery": [
+        "https://media.forgecdn.net/attachments/1989/614/banner-gif.gif",
+        "https://raw.githubusercontent.com/ProfetGit/travelers-lantern/main/docs/page/hero-95440168.webp"
+      ],
+      "category": "gear",
+      "side": "both",
+      "checked": "2026-12-16",
+      "builds": [
+        {
+          "loader": "fabric",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        },
+        {
+          "loader": "forge",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        }
+      ],
+      "modrinthPage": "https://modrinth.com/mod/travelers-lantern",
+      "modrinthNote": "fewer versions"
+    },
+    {
+      "slug": "far-out-zoom",
+      "title": "Far Out Zoom",
+      "cfwidget": "1717893",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/far-out-zoom",
+      "summary": "Zoom into the horizon with C: springy zoom, scroll up to 64x, steady aim, far mobs that stay visible and a rangefinder. Client-side.",
+      "icon": "https://media.forgecdn.net/avatars/2099/55/639269550211060394.webp",
+      "gallery": [
+        "https://media.forgecdn.net/attachments/1989/606/banner-gif.gif",
+        "https://media.forgecdn.net/attachments/1989/607/camp-gif.gif",
+        "https://media.forgecdn.net/attachments/1989/608/creeper-gif.gif",
+        "https://media.forgecdn.net/attachments/1989/609/village-gif.gif"
+      ],
+      "category": "qol",
+      "side": "client",
+      "checked": "2026-12-16",
+      "builds": [
+        {
+          "loader": "fabric",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        },
+        {
+          "loader": "forge",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        }
+      ],
+      "modrinthPage": "https://modrinth.com/mod/far-out-zoom",
+      "modrinthNote": "fewer versions"
+    },
+    {
+      "slug": "profets-timber",
+      "title": "Profet's Timber",
+      "cfwidget": "1709833",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/profets-timber",
+      "summary": "Chop one log and the whole tree comes down, cartoon style: it creaks, tips over, bursts into leaves and pops apart into its drops. Only needed on the server.",
+      "icon": "https://media.forgecdn.net/avatars/2098/897/639269479294806095.webp",
+      "gallery": [
+        "https://media.forgecdn.net/attachments/1972/527/banner-animated-gif.gif",
+        "https://media.forgecdn.net/attachments/1974/845/timber_spruce-gif.gif",
+        "https://media.forgecdn.net/attachments/1974/849/timber_cherry-gif.gif",
+        "https://media.forgecdn.net/attachments/1974/850/timber_birch-gif.gif",
+        "https://media.forgecdn.net/attachments/1974/851/timber_oak-gif.gif"
+      ],
+      "category": "qol",
+      "side": "both",
+      "checked": "2026-12-16",
+      "builds": [
+        {
+          "loader": "fabric",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "1.21.4",
+            "1.21.7",
+            "1.21.8",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        },
+        {
+          "loader": "forge",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "1.21.4",
+            "1.21.7",
+            "1.21.8",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "1.21.4",
+            "1.21.7",
+            "1.21.8",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "enchanted-timber",
+      "title": "Enchanted Timber",
+      "cfwidget": "1709840",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/enchanted-timber",
+      "summary": "Add-on for Timber: only axes with the new Timber enchantment fell the whole tree. Find it at the enchanting table, from librarians or in loot.",
+      "icon": "https://media.forgecdn.net/avatars/2099/28/639269542798617743.webp",
+      "gallery": [
+        "https://media.forgecdn.net/attachments/1972/536/banner-animated-gif.gif",
+        "https://media.forgecdn.net/attachments/1974/861/timber_spruce-gif.gif",
+        "https://media.forgecdn.net/attachments/1974/862/timber_cherry-gif.gif",
+        "https://media.forgecdn.net/attachments/1974/863/timber_birch-gif.gif",
+        "https://media.forgecdn.net/attachments/1974/864/timber_oak-gif.gif"
+      ],
+      "category": "qol",
+      "side": "both",
+      "checked": "2026-12-16",
+      "builds": [
+        {
+          "loader": "forge",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "1.21.4",
+            "1.21.7",
+            "1.21.8",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "1.21.4",
+            "1.21.7",
+            "1.21.8",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ]
+        },
+        {
+          "loader": "fabric",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "1.21.4",
+            "1.21.7",
+            "1.21.8",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ]
+        }
+      ],
+      "modrinthPage": "https://modrinth.com/mod/enchanted-timber",
+      "modrinthNote": "fewer versions",
+      "requires": [
+        {
+          "title": "Profet's Timber",
+          "url": "https://www.curseforge.com/minecraft/mc-mods/profets-timber"
+        }
+      ]
+    },
+    {
+      "slug": "profets-veinminer",
+      "title": "Profet's Veinminer",
+      "cfwidget": "1709829",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/profets-veinminer",
+      "summary": "Sneak, mine one ore, and the whole vein comes out in a chain reaction. Respects Fortune, Silk Touch, tool tier and durability. Only needed on the server.",
+      "icon": "https://media.forgecdn.net/avatars/2099/4/639269534237128443.webp",
+      "gallery": [
+        "https://media.forgecdn.net/attachments/1972/469/banner-animated-gif.gif",
+        "https://media.forgecdn.net/attachments/1978/355/veinminer_diamond-gif.gif",
+        "https://media.forgecdn.net/attachments/1978/356/veinminer_copper-gif.gif",
+        "https://media.forgecdn.net/attachments/2190/497/settings-screen-png.png"
+      ],
+      "category": "qol",
+      "side": "both",
+      "checked": "2026-12-16",
+      "builds": [
+        {
+          "loader": "forge",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "1.21.4",
+            "1.21.7",
+            "1.21.8",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "1.21.4",
+            "1.21.7",
+            "1.21.8",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        },
+        {
+          "loader": "fabric",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "1.21.4",
+            "1.21.7",
+            "1.21.8",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "enchanted-veinminer",
+      "title": "Enchanted Veinminer",
+      "cfwidget": "1709837",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/enchanted-veinminer",
+      "summary": "Add-on for Veinminer: only pickaxes with the new Veinminer enchantment break the whole vein. Find it at the enchanting table, from librarians or in loot.",
+      "icon": "https://media.forgecdn.net/avatars/2099/26/639269542588277700.webp",
+      "gallery": [
+        "https://media.forgecdn.net/attachments/1972/530/banner-animated-gif.gif",
+        "https://media.forgecdn.net/attachments/1978/358/veinminer_diamond-gif.gif",
+        "https://media.forgecdn.net/attachments/1978/359/veinminer_copper-gif.gif"
+      ],
+      "category": "qol",
+      "side": "both",
+      "checked": "2026-12-16",
+      "builds": [
+        {
+          "loader": "forge",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "1.21.4",
+            "1.21.7",
+            "1.21.8",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "1.21.4",
+            "1.21.7",
+            "1.21.8",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ]
+        },
+        {
+          "loader": "fabric",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "1.21.4",
+            "1.21.7",
+            "1.21.8",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ]
+        }
+      ],
+      "modrinthPage": "https://modrinth.com/mod/enchanted-veinminer",
+      "modrinthNote": "fewer versions",
+      "requires": [
+        {
+          "title": "Profet's Veinminer",
+          "url": "https://www.curseforge.com/minecraft/mc-mods/profets-veinminer"
+        }
+      ]
+    },
+    {
+      "slug": "profets-build-buddy",
+      "title": "Profet's Build Buddy",
+      "cfwidget": "1742553",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/profets-build-buddy",
+      "summary": "Blueprints, made easy. See a build as a ghost in your world and put it up block by block, with hints that tell you what to do next. Client side.",
+      "icon": "https://media.forgecdn.net/avatars/2114/880/639274683499135114.webp",
+      "gallery": [
+        "https://media.forgecdn.net/attachments/2047/703/01-finished-house-jpg.jpg",
+        "https://media.forgecdn.net/attachments/2047/704/02-ghost-jpg.jpg",
+        "https://media.forgecdn.net/attachments/2047/715/ghost-lock-webp.webp",
+        "https://media.forgecdn.net/attachments/2047/716/auto-build-webp.webp",
+        "https://media.forgecdn.net/attachments/2047/705/03-tool-wheel-jpg.jpg",
+        "https://media.forgecdn.net/attachments/2047/706/04-materials-jpg.jpg",
+        "https://media.forgecdn.net/attachments/2047/708/06-library-jpg.jpg"
+      ],
+      "category": "building",
+      "side": "client",
+      "checked": "2026-12-16",
+      "builds": [
+        {
+          "loader": "fabric",
+          "versions": [
+            "26.2",
+            "26.3"
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "title": "Fabric API (Fabric only)",
+          "slug": "fabric-api"
+        }
+      ]
+    },
+    {
+      "slug": "having-a-blast",
+      "title": "Having a Blast",
+      "cfwidget": "1715908",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/having-a-blast",
+      "summary": "Cartoon explosions: blasted blocks fly, bounce and pop into their drops, and craters can rebuild themselves.",
+      "icon": "https://media.forgecdn.net/avatars/2099/33/639269543707156221.webp",
+      "gallery": [
+        "https://media.forgecdn.net/attachments/1984/817/banner-animated-gif.gif",
+        "https://media.forgecdn.net/attachments/1985/588/hab_boom-gif.gif",
+        "https://media.forgecdn.net/attachments/1985/589/hab_repair-gif.gif"
+      ],
+      "category": "visuals",
+      "side": "both",
+      "checked": "2026-12-16",
+      "builds": [
+        {
+          "loader": "forge",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        },
+        {
+          "loader": "fabric",
+          "versions": [
+            "1.20.1",
+            "1.21",
+            "1.21.1",
+            "1.21.11",
+            "1.21.4",
+            "1.21.7",
+            "1.21.8",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4"
+          ]
+        }
+      ],
+      "modrinthPage": "https://modrinth.com/mod/having-a-blast",
+      "modrinthNote": "fewer versions"
     }
   ]
 }
