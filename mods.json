@@ -2052,6 +2052,30 @@
      ]
     }
    ]
+  },
+  {
+   "slug": "creatures-and-beasts",
+   "title": "Creatures and Beasts",
+   "cfwidget": "creatures-and-beasts",
+   "curseforge": "https://www.curseforge.com/minecraft/mc-mods/creatures-and-beasts",
+   "summary": "Adds friendly and hostile creatures to the world.",
+   "icon": "https://media.forgecdn.net/avatars/thumbnails/958/809/256/256/638453398013381338.png",
+   "category": "mobs",
+   "side": "both",
+   "builds": [
+    {
+     "loader": "forge",
+     "versions": [
+      "1.19.2",
+      "1.19.1",
+      "1.19",
+      "1.18.2",
+      "1.16.5",
+      "1.16.4",
+      "1.16.3"
+     ]
+    }
+   ]
   }
  ]
 }
